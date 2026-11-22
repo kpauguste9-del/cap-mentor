@@ -13,7 +13,7 @@ php artisan serve
 
 Ouvrir `http://127.0.0.1:8000`. Les ressources CSS et JavaScript sont servies par Laravel depuis `public/assets`. La démo utilise des sessions sur fichiers.
 
-Le menu de Yassine Benali regroupe le retour, le thème et la déconnexion de démonstration. Le thème est mémorisé dans le navigateur. La connexion de démonstration ne demande aucun identifiant.
+Le cercle YB en bas à gauche ouvre le menu de profil avec le retour et la déconnexion de démonstration. Le soleil et la lune en haut à droite changent le thème, qui est mémorisé dans le navigateur. La connexion de démonstration ne demande aucun identifiant.
 
 ## Vérifier
 

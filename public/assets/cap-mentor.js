@@ -21,6 +21,29 @@ if (menu) {
   mobile.addEventListener('change', adaptMenu);
 }
 
+const themeChoices = document.querySelectorAll('[data-theme-choice]');
+
+function updateThemeControls() {
+  const theme = document.documentElement.dataset.theme || 'light';
+  for (const choice of themeChoices) {
+    choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === theme));
+  }
+}
+
+updateThemeControls();
+for (const choice of themeChoices) {
+  choice.addEventListener('click', () => {
+    const theme = choice.dataset.themeChoice;
+    document.documentElement.dataset.theme = theme;
+    updateThemeControls();
+    try {
+      localStorage.setItem('cap-mentor-theme', theme);
+    } catch {
+      // Keep the selected theme for the current page.
+    }
+  });
+}
+
 const profile = document.querySelector('#profile-menu');
 if (profile) {
   const trigger = profile.querySelector('summary');
@@ -35,18 +58,6 @@ if (profile) {
       trigger.focus();
     }
   });
-
-  for (const choice of profile.querySelectorAll('[name="theme"]')) {
-    choice.checked = choice.value === (document.documentElement.dataset.theme || 'light');
-    choice.addEventListener('change', () => {
-      document.documentElement.dataset.theme = choice.value;
-      try {
-        localStorage.setItem('cap-mentor-theme', choice.value);
-      } catch {
-        // Keep the selected theme for the current page.
-      }
-    });
-  }
 
   profile.querySelector('[data-back]').addEventListener('click', event => {
     profile.open = false;
