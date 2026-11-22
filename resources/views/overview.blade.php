@@ -1,29 +1,38 @@
 @extends('layouts.cap-mentor', ['pageTitle' => 'Vue d’ensemble', 'dashboard' => true])
 
 @section('content')
-<main>
+<main class="overview">
   <div class="intro">
-    <div><h1>Chaque élève mérite de prendre confiance.</h1><p>Bonjour Yassine. Un petit pas aujourd’hui, un meilleur enseignant demain.</p></div>
-    <time datetime="2026-11-20">Vendredi 20 novembre</time>
+    <div><h1>Bonjour, Yassine.</h1><p>Chaque élève mérite de prendre confiance.</p></div>
   </div>
-  <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow">Votre prochaine victoire</p>
-      <h2 id="hero-title">La confiance commence dès la première rencontre.</h2>
-      <p>Apprenez à rassurer un parent inquiet, sans surpromettre.</p>
-      <div class="hero-actions"><button class="primary" data-screen="Les mots qui rassurent" data-detail="Module 2 sur 5. Entraînez-vous à écouter un parent inquiet et à reformuler sa préoccupation.">Reprendre le module &nbsp; →</button><small>8 min · Module 2 sur 5</small></div>
-    </div>
-    <div class="progress-card">
-      <span>Votre parcours essentiel</span>
+  <div class="featured">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Votre prochaine victoire</p>
+        <h2 id="hero-title">La confiance commence dès la première rencontre.</h2>
+        <p>Apprenez à rassurer un parent inquiet, sans surpromettre.</p>
+        <div class="hero-actions"><button class="primary" data-screen="Les mots qui rassurent" data-detail="Module 2 sur 5. Entraînez-vous à écouter un parent inquiet et à reformuler sa préoccupation.">Reprendre le module &nbsp; →</button><small>8 min · Module 2 sur 5</small></div>
+      </div>
+    </section>
+    <section class="panel progress-card" aria-labelledby="journey-title">
+      <h2 id="journey-title">Votre parcours essentiel</h2>
       <strong>20 <sup>%</sup></strong>
       <small>1 module validé sur 5</small>
       <progress value="1" max="5" aria-label="Modules validés">20 %</progress>
-    </div>
-  </section>
-  <section class="metrics" aria-label="Indicateurs">
-    <article class="panel metric"><h2>Fidélisation des élèves</h2><div><strong>88 %</strong><span>+ 8 pts ce mois-ci</span></div><small>Élèves encore actifs après 30 jours</small></article>
-    <article class="panel metric"><h2>Entraînements réalisés</h2><div><strong>06</strong><span>2 cette semaine</span></div><small>Des situations proches du réel</small></article>
-    <article class="panel metric"><h2>Confiance à l’oral</h2><div><strong>4,2 / 5</strong><span>+ 0,6 point</span></div><small>Bilan de vos entretiens guidés</small></article>
+      <button class="text-button" data-screen="Ma formation" data-detail="Votre parcours compte cinq modules. Vous avez validé le premier et pouvez reprendre le deuxième.">Voir ma formation →</button>
+    </section>
+  </div>
+  <section class="quick-actions" aria-label="Actions rapides">
+    <button class="panel quick-action" data-screen="Agent vocal" data-detail="Aperçu de l’exercice « Rassurer un parent ». Préparez une question ouverte pour accueillir l’inquiétude du parent.">
+      <span class="action-icon voice-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span><strong>S’entraîner avec l’agent vocal</strong><small>Simuler un échange avec un parent</small></span>
+      <span class="action-arrow" aria-hidden="true">→</span>
+    </button>
+    <button class="panel quick-action" data-screen="Préparer le prochain cours" data-detail="Bibliothèque · Retrouvez vos ressources enregistrées pour votre prochain cours.">
+      <span class="action-icon book-icon" aria-hidden="true"><i></i><i></i></span>
+      <span><strong>Préparer le prochain cours</strong><small>Retrouver les ressources enregistrées</small></span>
+      <span class="action-arrow" aria-hidden="true">→</span>
+    </button>
   </section>
   <div class="lower">
     <section class="panel plan" aria-labelledby="plan-title">
@@ -39,9 +48,14 @@
       <h2 id="tip-title">Écouter avant<br> de proposer.</h2>
       <blockquote>« Qu’est-ce qui vous préoccupe le plus dans sa scolarité aujourd’hui ? »</blockquote>
       <p class="meta">Une question ouverte pour accueillir l’inquiétude et construire la confiance.</p>
-      <button class="text-button" data-screen="Boîte à phrases" data-detail="Autre question ouverte à essayer : « À quel moment votre enfant se sent-il le plus à l’aise en classe ? »">Explorer la boîte à phrases ↗</button>
+      <button class="text-button" data-screen="Boîte à phrases" data-detail="Autre question ouverte à essayer : « À quel moment votre enfant se sent-il le plus à l’aise en classe ? »">Explorer la boîte à phrases →</button>
     </section>
   </div>
+  <section class="metrics" aria-label="Indicateurs">
+    <article class="panel metric"><h2>Fidélisation des élèves</h2><div><strong>88 %</strong><span>+ 8 pts ce mois-ci</span></div><small>Élèves encore actifs après 30 jours</small></article>
+    <article class="panel metric"><h2>Entraînements réalisés</h2><div><strong>06</strong><span>2 cette semaine</span></div><small>Des situations proches du réel</small></article>
+    <article class="panel metric"><h2>Confiance à l’oral</h2><div><strong>4,2 / 5</strong><span>+ 0,6 point</span></div><small>Bilan de vos entretiens guidés</small></article>
+  </section>
   <section class="panel shortcuts" aria-label="Raccourcis">
     <div><h3>Ne restez pas seul face aux premières séances.</h3><p class="meta">Échangez entre régions et préparez vos cours avec un mentor.</p><button class="text-button" data-screen="Communauté">Ouvrir la communauté →</button></div>
     <div><h3>Votre salle, à votre rythme.</h3><p class="meta">Reliez élèves, établissements et chapitres, puis actualisez leur avancement.</p><button class="text-button" data-screen="Mes classes">Organiser mes classes →</button></div>

@@ -17,7 +17,7 @@
       <div class="encourage">
         <p class="eyebrow meta">Un peu chaque jour</p>
         <h3>10 minutes pour faire la différence.</h3>
-        <button class="text-button" data-screen="Ma formation">Reprendre mon parcours ↗</button>
+        <button class="text-button" data-screen="Ma formation">Reprendre mon parcours →</button>
       </div>
       <button class="text-button" data-screen="Besoin d’un conseil ?" data-detail="Les ressources de la bibliothèque vous aident à préparer vos prochaines séances.">ⓘ &nbsp; Besoin d’un conseil ?</button>
       <small>Fait pour enseigner, au Maroc.</small>

@@ -265,3 +265,187 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
     overflow: auto;
   }
 }
+
+/* Vue d’ensemble */
+:root:has(.overview) {
+  color: #20282a;
+  background: #f6f4ef;
+  --surface: #fffdf9;
+  --surface-muted: #f0ede5;
+  --muted: #505b5b;
+  --line: #e4ded2;
+  --accent: #99401e;
+  --peach: #f6e8db;
+  --warm: #f4ebe1;
+  --hover: #f3eee5;
+}
+:root[data-theme="dark"]:has(.overview) {
+  color: #f7eee1;
+  background: #171e22;
+  --surface: #222a2e;
+  --surface-muted: #2c3639;
+  --muted: #bac4bd;
+  --line: #3a4749;
+  --accent: #ffbc91;
+  --peach: #46332d;
+  --warm: #302a27;
+  --hover: #313b3f;
+}
+.dashboard:has(.overview) header {
+  min-height: 72px;
+}
+.dashboard:has(.overview) header time {
+  background: var(--surface-muted);
+}
+.overview {
+  gap: 20px;
+  padding-block: 25px 40px;
+}
+.overview h1, .overview .hero h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.overview h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+.overview .intro p { margin-top: 4px; }
+.overview .featured {
+  display: grid;
+  grid-template-columns: minmax(0, 3.2fr) minmax(190px, 1fr);
+  gap: 14px;
+}
+.overview .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 265px;
+  padding: clamp(20px, 3vw, 35px);
+  background: linear-gradient(90deg, #122326 0%, #122326ed 28%, #12232665 73%, #12232624 100%),
+    #122326 url('./tutorat.webp') center 46% / cover;
+  color: #fff9ee;
+}
+.overview .hero h2 {
+  font-size: clamp(2rem, 3.35vw, 3.3rem);
+  line-height: 1.05;
+  max-width: 16ch;
+  margin: 9px 0 12px;
+  text-wrap: balance;
+}
+.overview .hero p:not(.eyebrow) { max-width: 36ch; }
+.overview .hero small { color: #f5ebe1; }
+.overview .primary {
+  background: #ffc293;
+  color: #29201c;
+}
+.overview .primary:hover { background: #ffd6b6; }
+.overview .progress-card {
+  align-content: center;
+  gap: 8px;
+  background: var(--surface);
+}
+.overview .progress-card h2 { font-size: 1rem; }
+.overview .progress-card strong { font-size: clamp(2.6rem, 5vw, 4rem); }
+.overview .progress-card sup { color: var(--accent); }
+.overview progress { width: 100%; background: var(--line); }
+.overview progress::-webkit-progress-bar { background: var(--line); }
+.overview progress::-webkit-progress-value { background: var(--accent); }
+.overview progress::-moz-progress-bar { background: var(--accent); }
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+}
+.quick-action {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 80px;
+  padding: 12px 16px;
+  text-align: left;
+  color: inherit;
+}
+.quick-action:hover { border-color: var(--accent); background: var(--hover); }
+.quick-action small { display: block; margin-top: 4px; }
+.action-arrow { color: var(--accent); padding-left: 3px; }
+.action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--peach);
+}
+.voice-icon i { width: 2px; height: 8px; background: currentColor; border-radius: 3px; }
+.voice-icon i:nth-child(2n) { height: 13px; }
+.voice-icon i:nth-child(3) { height: 18px; }
+.book-icon { gap: 0; }
+.book-icon i { width: 9px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px 3px 2px 2px; }
+.book-icon i + i { margin-left: -1px; }
+.bell-icon {
+  display: inline-block;
+  position: relative;
+  width: 12px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 7px 7px 2px 2px;
+}
+.bell-icon::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 1.5px;
+  background: currentColor;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.overview .lower { gap: 14px; }
+.overview .metrics { gap: 14px; }
+.overview .tip h2 { text-wrap: balance; }
+.profile-caption { display: none; }
+
+@media (min-width: 761px) {
+  .dashboard:has(.overview) #profile-menu { align-self: stretch; }
+  .dashboard:has(.overview) .profile-menu summary {
+    grid-template-columns: 40px 1fr;
+    gap: 9px;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    padding: 5px;
+    background: var(--surface-muted);
+  }
+  .dashboard:has(.overview) .avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--peach);
+  }
+  .dashboard:has(.overview) .profile-caption {
+    display: block;
+    justify-self: start;
+    color: var(--muted);
+  }
+}
+@media (max-width: 1040px) {
+  .dashboard header .crumb, .dashboard header .slash { display: none; }
+}
+@media (max-width: 760px) {
+  .dashboard:has(.overview) header { min-height: 53px; }
+  .dashboard:has(.overview) header .badge { display: none; }
+  .dashboard:has(.overview) header .header-group:first-child { display: grid; gap: 2px; }
+  .dashboard:has(.overview) header time { background: none; padding: 0; }
+  .overview { gap: 14px; padding-top: 16px; }
+  .overview .featured, .quick-actions { grid-template-columns: 1fr; gap: 10px; }
+  .overview .hero {
+    min-height: 255px;
+    background-position: 64% center;
+    background-image: linear-gradient(90deg, #122326f5, #1223269c), url('./tutorat.webp');
+  }
+  .overview .progress-card { gap: 4px; }
+  .quick-action { min-height: 70px; }
+}
