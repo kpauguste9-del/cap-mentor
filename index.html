@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue d’ensemble · Cap Mentor</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:#222;background:#f6f6f6;--muted:#565961;--line:#e2dfdc;--peach:#faece2;--accent:#a92e00;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #b42e00;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+small,.meta{color:var(--muted);font-size:.83rem}
+.sidebar{grid-row:1/3;background:white;border-right:1px solid var(--line);padding:24px 25px;display:flex;flex-direction:column;gap:22px}
+.brand{font-size:1.65rem;font-weight:750;margin:1px 0 25px}
+.brand span{color:#c33900}
+.eyebrow{font-size:.72rem;font-weight:750;text-transform:uppercase}
+.sidebar details{margin:0}
+.sidebar summary{list-style:none;color:var(--muted);margin-bottom:24px;cursor:default}
+nav{display:grid;gap:8px}
+nav button{border:0;background:none;text-align:left;border-radius:10px;color:var(--muted);min-height:48px;padding:10px 12px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+nav [aria-current]{background:var(--peach);color:var(--accent);font-weight:700}
+.icon{display:inline-grid;place-items:center;width:20px;flex:none;font-size:1.25rem}
+.sidebar-bottom{margin-top:auto;display:grid;gap:16px}
+.encourage{background:#fbf0e9;padding:16px;border-radius:14px}
+.encourage h3{margin-top:10px;font-size:1.05rem}
+.text-button{min-height:44px;border:0;background:none;color:var(--accent);font-size:.85rem;font-weight:700;text-align:left;padding:0}
+header{background:white;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:83px;padding:12px 3.3vw}
+.header-group{display:flex;gap:18px;align-items:center}
+.header-group button{border:0;background:none;min-width:44px;min-height:44px;color:var(--muted)}
+.crumb{color:var(--muted)}
+.badge,time{background:#f5f5f5;color:var(--muted);border-radius:8px;padding:7px 8px;font-size:.79rem;white-space:nowrap}
+main{padding:43px 3.3vw 48px;display:grid;align-content:start;gap:28px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(1.65rem,2.15vw,2.15rem);line-height:1.2}
+.intro p{margin-top:8px;color:var(--muted)}
+time{background:white}
+.hero{background:#222;color:white;border-radius:15px;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:24px;padding:16px 29px}
+.hero .eyebrow{color:#ffc5ac}
+.hero h2{font-size:clamp(1.6rem,2.1vw,2.15rem);line-height:1.35;max-width:24ch;margin:13px 0 14px}
+.hero p,.hero small{color:#e5e2e0}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.primary{min-height:44px;border:0;border-radius:7px;background:#f45b19;color:#19110c;padding:0 14px;font-weight:750}
+.progress-card{background:#333;border-radius:12px;padding:20px;display:grid;gap:12px}
+.progress-card strong{font-size:2.8rem;line-height:1.25}
+.progress-card sup{font-size:1.25rem;color:#ffb18d}
+progress{display:block;width:75%;height:6px;border:0;border-radius:6px;overflow:hidden;background:#5d5755;appearance:none}
+progress::-webkit-progress-bar{background:#5d5755}
+progress::-webkit-progress-value{background:#ff8950;border-radius:6px}
+progress::-moz-progress-bar{background:#ff8950;border-radius:6px}
+.metrics,.lower,.shortcuts{display:grid;gap:16px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}
+.metric{display:grid;gap:8px}
+.metric h2{color:var(--muted);font-size:.88rem;font-weight:600}
+.metric div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.metric strong{font-size:2.1rem;line-height:1.2}
+.metric span{background:var(--peach);color:var(--accent);border-radius:7px;padding:6px;font-size:.78rem}
+.lower{grid-template-columns:1.53fr 1fr;gap:20px}
+.plan-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plan h2{font-size:1.3rem}
+ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:3px}
+.plan button{width:100%;min-height:53px;border:0;background:none;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px;text-align:left;padding:5px 0;color:inherit}
+.step{display:grid;place-items:center;width:38px;height:38px;background:var(--peach);border-radius:10px;color:var(--accent);font-weight:700;font-size:.87rem}
+li:nth-child(2) .step{background:#f0eae0}
+li:nth-child(3) .step{background:#edebf5}
+.step-text{display:grid;gap:3px}
+.tip{background:#fbefe8;border-color:transparent}
+.tip .eyebrow{color:var(--accent)}
+.tip h2{font-size:1.6rem;margin:15px 0}
+.tip blockquote{margin:0 0 15px;font-weight:650}
+.shortcuts{grid-template-columns:1fr 1fr;padding:18px}
+.shortcuts h3{font-size:1rem;margin-bottom:4px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;color:inherit;max-width:min(440px,calc(100% - 32px))}
+dialog::backdrop{background:#0008}
+dialog p{margin:10px 0;color:var(--muted)}
+nav button:hover,.plan button:hover,.header-group button:hover{background:#f5f0ed}
+.primary:hover{background:#ff783d}
+.text-button:hover{text-decoration:underline}
+@media(max-width:1150px) and (min-width:761px){body{grid-template-columns:200px minmax(0,1fr)}.sidebar{padding-inline:17px}header,main{padding-inline:24px}.hero{grid-template-columns:1.55fr 1fr}}
+@media(max-width:760px){
+body{display:block}.sidebar{padding:12px 16px;gap:0;border:0;border-bottom:1px solid var(--line)}.brand{margin:0 0 4px}.sidebar summary{cursor:pointer;min-height:44px;margin:0;display:flex;align-items:center;gap:8px}.sidebar summary::after{content:'▾'}.sidebar-bottom{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:6px}nav button{white-space:normal;padding:6px;gap:7px}header{min-height:60px;padding:4px 16px;font-size:.85rem}.header-group{gap:6px}.crumb,.slash,.profile{display:none}main{padding:22px 16px 28px;gap:16px}.intro{align-items:start;flex-direction:column}.intro p{font-size:.92rem}.hero,.lower,.shortcuts{grid-template-columns:1fr}.hero{padding:20px;gap:17px}.hero-actions{gap:9px}.progress-card{gap:7px;padding:14px}.metrics{grid-template-columns:1fr;gap:10px}.panel{padding:16px}.lower{gap:14px}.plan button{gap:8px}.step{width:32px;height:32px}.duration{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" aria-label="Navigation de Cap Mentor">
+  <p class="brand">Cap <span>Mentor</span></p>
+  <details id="menu" open>
+    <summary class="eyebrow">L’académie des profs</summary>
+    <nav aria-label="Sections">
+      <button aria-current="page"><span class="icon" aria-hidden="true">⌂</span>Vue d’ensemble</button>
+      <button data-screen="Ma formation"><span class="icon" aria-hidden="true">▤</span>Ma formation</button>
+      <button data-screen="Agent vocal"><span class="icon" aria-hidden="true">◉</span>Agent vocal</button>
+      <button data-screen="Bibliothèque"><span class="icon" aria-hidden="true">▱</span>Bibliothèque</button>
+      <button data-screen="Mes classes"><span class="icon" aria-hidden="true">⌁</span>Mes classes</button>
+      <button data-screen="Communauté"><span class="icon" aria-hidden="true">♧</span>Communauté</button>
+      <button data-screen="Cas du terrain"><span class="icon" aria-hidden="true">▣</span>Cas du terrain</button>
+    </nav>
+  </details>
+  <div class="sidebar-bottom">
+    <div class="encourage">
+      <p class="eyebrow meta">Un peu chaque jour</p>
+      <h3>10 minutes pour faire la différence.</h3>
+      <button class="text-button" data-screen="Ma formation">Reprendre mon parcours ↗</button>
+    </div>
+    <button class="text-button" data-screen="Besoin d’un conseil ?" data-detail="Les ressources de la bibliothèque vous aident à préparer vos prochaines séances.">ⓘ &nbsp; Besoin d’un conseil ?</button>
+    <small>Fait pour enseigner, au Maroc.</small>
+  </div>
+</aside>
+<header>
+  <div class="header-group"><span class="crumb">Espace professeur</span><span class="slash" aria-hidden="true">/</span><strong>Vue d’ensemble</strong></div>
+  <div class="header-group"><span class="badge">Espace démo</span>
+    <button aria-label="Notifications" data-screen="Notifications" data-detail="Vous n’avez aucune notification dans cet espace de démonstration.">♧</button>
+    <strong class="profile">Yassine Benali</strong>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Chaque élève mérite de prendre confiance.</h1><p>Bonjour Yassine. Un petit pas aujourd’hui, un meilleur enseignant demain.</p></div>
+    <time datetime="2026-11-20">Vendredi 20 novembre</time>
+  </div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Votre prochaine victoire</p>
+      <h2 id="hero-title">La confiance commence dès la première rencontre.</h2>
+      <p>Apprenez à rassurer un parent inquiet, sans surpromettre.</p>
+      <div class="hero-actions"><button class="primary" data-screen="Les mots qui rassurent" data-detail="Module 2 sur 5. Entraînez-vous à écouter un parent inquiet et à reformuler sa préoccupation.">Reprendre le module &nbsp; →</button><small>8 min · Module 2 sur 5</small></div>
+    </div>
+    <div class="progress-card">
+      <span>Votre parcours essentiel</span>
+      <strong>20 <sup>%</sup></strong>
+      <small>1 module validé sur 5</small>
+      <progress value="1" max="5" aria-label="Modules validés">20 %</progress>
+    </div>
+  </section>
+  <section class="metrics" aria-label="Indicateurs">
+    <article class="panel metric"><h2>Fidélisation des élèves</h2><div><strong>88 %</strong><span>+ 8 pts ce mois-ci</span></div><small>Élèves encore actifs après 30 jours</small></article>
+    <article class="panel metric"><h2>Entraînements réalisés</h2><div><strong>06</strong><span>2 cette semaine</span></div><small>Des situations proches du réel</small></article>
+    <article class="panel metric"><h2>Confiance à l’oral</h2><div><strong>4,2 / 5</strong><span>+ 0,6 point</span></div><small>Bilan de vos entretiens guidés</small></article>
+  </section>
+  <div class="lower">
+    <section class="panel plan" aria-labelledby="plan-title">
+      <div class="plan-heading"><h2 id="plan-title">Votre plan du jour</h2><small>Environ 15 min</small></div>
+      <ol>
+        <li><button data-screen="Les mots qui rassurent" data-detail="Formation express · La première rencontre. Exercez-vous à reformuler ce qu’un parent vous confie."><span class="step" aria-hidden="true">01</span><span class="step-text"><strong>Les mots qui rassurent</strong><small>Formation express · La première rencontre</small></span><small class="duration">8 min →</small></button></li>
+        <li><button data-screen="Rassurer un parent" data-detail="Réunion guidée. Le parent vous dit que son enfant a perdu confiance. Quelle question lui poseriez-vous ?"><span class="step" aria-hidden="true">02</span><span class="step-text"><strong>« Mon enfant a perdu confiance. »</strong><small>Réunion guidée · Rassurer un parent</small></span><small class="duration">5 min →</small></button></li>
+        <li><button data-screen="Préparer le prochain cours" data-detail="Bibliothèque · Retrouvez vos ressources enregistrées pour votre prochain cours."><span class="step" aria-hidden="true">03</span><span class="step-text"><strong>Préparer le prochain cours</strong><small>Bibliothèque · Vos ressources enregistrées</small></span><small class="duration">2 min →</small></button></li>
+      </ol>
+    </section>
+    <section class="panel tip" aria-labelledby="tip-title">
+      <p class="eyebrow">Le réflexe relationnel</p>
+      <h2 id="tip-title">Écouter avant<br> de proposer.</h2>
+      <blockquote>« Qu’est-ce qui vous préoccupe le plus dans sa scolarité aujourd’hui ? »</blockquote>
+      <p class="meta">Une question ouverte pour accueillir l’inquiétude et construire la confiance.</p>
+      <button class="text-button" data-screen="Boîte à phrases" data-detail="Autre question ouverte à essayer : « À quel moment votre enfant se sent-il le plus à l’aise en classe ? »">Explorer la boîte à phrases ↗</button>
+    </section>
+  </div>
+  <section class="panel shortcuts" aria-label="Raccourcis">
+    <div><h3>Ne restez pas seul face aux premières séances.</h3><p class="meta">Échangez entre régions et préparez vos cours avec un mentor.</p><button class="text-button" data-screen="Communauté">Ouvrir la communauté →</button></div>
+    <div><h3>Votre salle, à votre rythme.</h3><p class="meta">Reliez élèves, établissements et chapitres, puis actualisez leur avancement.</p><button class="text-button" data-screen="Mes classes">Organiser mes classes →</button></div>
+  </section>
+</main>
+<dialog aria-labelledby="preview-title">
+  <h2 id="preview-title"></h2>
+  <p id="preview-description"></p>
+  <form method="dialog"><button class="primary">Fermer</button></form>
+</dialog>
+<script>
+const dialog = document.querySelector('dialog');
+const title = document.querySelector('#preview-title');
+const description = document.querySelector('#preview-description');
+for (const button of document.querySelectorAll('[data-screen]')) {
+  button.addEventListener('click', () => {
+    title.textContent = button.dataset.screen;
+    description.textContent = button.dataset.detail || 'Cette section sera disponible dans une prochaine étape du prototype.';
+    dialog.showModal();
+  });
+}
+const mobile = matchMedia('(max-width: 760px)');
+const menu = document.querySelector('#menu');
+function adaptMenu() {
+  menu.open = !mobile.matches;
+}
+adaptMenu();
+mobile.addEventListener('change', adaptMenu);
+</script>
+</body>
+</html>
