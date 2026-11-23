@@ -1,0 +1,28 @@
+# Secrets — jamais versionnés
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+
+# Artefacts générés par Laravel Boost (régénérés par boost:install / boost:update)
+.mcp.json
+boost.json
+.ai/rules/*.generated.md
+
+# Configuration locale de Codex (mémoire, sessions, journaux)
+.codex/memory.json
+.codex/sessions/
+.codex/log/
+
+# Données de test / résultats d'éval
+results/
+evals/**/output/
+*.sqlite
+*.dump
+
+# Node / PHP
+node_modules/
+vendor/
+.DS_Store
