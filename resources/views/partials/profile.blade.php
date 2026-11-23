@@ -8,7 +8,7 @@
         </summary>
         <div class="profile-panel">
             <p class="profile-name">Yassine Benali</p>
-            <a class="profile-action" href="{{ route('overview') }}" data-back>← Retour</a>
+            <a class="profile-action" href="{{ route('overview') }}" data-back><x-icon name="arrow-left" /> Retour</a>
             @include('partials.sign-out', ['formClass' => 'sign-out-mobile'])
         </div>
     </details>

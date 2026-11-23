@@ -22,3 +22,5 @@ php artisan test
 ```
 
 Les rendus sur ordinateur et mobile sont dans le dossier `captures`.
+
+Les icônes utilisent Lucide 0.468.0 via un sprite SVG local. La licence figure dans `public/assets/lucide-LICENSE.txt`.

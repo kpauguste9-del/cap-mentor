@@ -8,14 +8,14 @@
     <div class="header-group">
         <span class="badge">Espace démo</span>
         <button class="notification" aria-label="Notifications" data-screen="Notifications" data-detail="Vous n’avez aucune notification dans cet espace de démonstration.">
-            <span class="bell-icon" aria-hidden="true"></span>
+            <x-icon name="bell" />
         </button>
         <div class="theme-control" role="group" aria-label="Apparence">
             <button type="button" data-theme-choice="light" aria-label="Mode clair" aria-pressed="true" title="Mode clair">
-                <span class="sun-icon" aria-hidden="true"></span>
+                <x-icon name="sun" />
             </button>
             <button type="button" data-theme-choice="dark" aria-label="Mode sombre" aria-pressed="false" title="Mode sombre">
-                <span class="moon-icon" aria-hidden="true"></span>
+                <x-icon name="moon" />
             </button>
         </div>
     </div>
