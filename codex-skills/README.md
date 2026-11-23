@@ -43,7 +43,7 @@ bash codex-skills/install.sh
 
 | Skill | Déclencheur | Rôle |
 |---|---|---|
-| `simulation-tiers` | paliers, nombre d'interlocuteurs, déblocage | la difficulté est un contexte, pas un curseur |
+| `simulation-tiers` | paliers, nombre d'interlocuteurs, ordre conseillé | la difficulté est un contexte, pas un curseur |
 | `turn-arbiter` | qui parle, interruption, adressage, silence | le composant différenciant |
 | `pedagogical-rubric` | critères, bilan, liaison formation | la grille métier |
 | `voice-stack` | STT/TTS, latence, langues, protocole de test | la décision vocale |

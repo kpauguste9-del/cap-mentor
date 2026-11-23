@@ -20,6 +20,25 @@ Trois surfaces, une seule application :
 | **Communauté** | Enseignants | Forum par région/matière, meet vidéo entre profs, mentorat nouveaux ↔ expérimentés, partage d'épreuves |
 | **Espace élève** | Élève (+ parent) | Séries d'exercices adaptées au niveau réel, ressources ciblées, suivi de progression |
 
+> **Qui est l'apprenant ? — question piège, à ne jamais se tromper.**
+> Dans **l'entraînement**, l'apprenant est le **professeur**. Il n'y a pas
+> d'élève apprenant dans la boucle de simulation : les élèves n'y apparaissent
+> que comme **personas** (un élève qui décroche, un camarade moqueur, un parent).
+> L'élève est apprenant dans **une autre partie du produit** — les séries
+> d'exercices — et ses données de progression alimentent la préparation de cours
+> du professeur. Voir §« Deux boucles ».
+
+**Deux boucles distinctes, ne jamais les confondre :**
+
+- **Boucle A — entraînement du professeur (le cœur).** Le professeur s'exerce à
+  voix haute face à des interlocuteurs simulés, puis reçoit un bilan chiffré et
+  une grille pédagogique. L'apprenant, c'est lui. Objectif : l'habituer au
+  contexte réel avant qu'il y soit confronté.
+- **Boucle B — préparation de l'épreuve.** Les progrès réels des élèves
+  alimentent un agent qui propose au professeur **l'épreuve idéale** et l'aide à
+  bâtir sa fiche de cours. Ici l'élève est apprenant, et le professeur reste
+  décideur.
+
 **Deux moteurs IA distincts, ne jamais les confondre :**
 
 1. **Agents conversationnels** (voix + texte) : `Mentor` (jeu de rôle entretien

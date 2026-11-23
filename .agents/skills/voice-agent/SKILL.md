@@ -1,15 +1,22 @@
 ---
 name: voice-agent
-description: Utiliser quand la tâche touche l'agent vocal Mentor, une session d'entretien, la transcription en direct, le barge-in, la latence audio, le STT/TTS, la difficulté d'un scénario ou le bilan d'entretien.
+description: Utiliser quand la tâche touche l'agent vocal Mentor, une session d'entretien, la transcription en direct, le barge-in, la latence audio, le STT/TTS, ou le bilan d'entretien.
 ---
 
 # Agent vocal d'entraînement (Mentor)
 
+> **Révisé le 2026-11-23.** Deux corrections de fond :
+> 1. La **difficulté n'est pas un paramètre de cette skill** : elle vit dans
+>    `simulation-tiers` (nombre d'interlocuteurs simultanés, en données).
+> 2. L'**apprenant est le professeur**, jamais l'élève. Les élèves n'existent ici
+>    que comme personas. Voir `AGENTS.md`, §« Deux boucles ».
+
 ## Quand m'utiliser
 
 Session vocale, pipeline audio, transcription live, barge-in, latence, bilan.
-Pour une room entre humains → `realtime-livekit`. Pour un agent texte →
-`llm-agent-tools`.
+Pour une room entre humains → `realtime-livekit`. Pour l'arbitrage du tour de
+parole entre plusieurs personas → `turn-arbiter`. Pour les paliers →
+`simulation-tiers`. Pour la persistance et le replay → `simulation-engine`.
 
 ## Le modèle mental
 
@@ -22,9 +29,16 @@ Micro → WebRTC → LiveKit room → Agent (VAD → STT → LLM → TTS) → au
 ```
 
 **Laravel possède la session ; l'agent possède le tour de parole.**
-Ce que Laravel décide : scénario, difficulté, budget de tours, système de
-prompt, critères de fin, persistance, bilan. Ce que l'agent fait : écouter,
-répondre, se taire au bon moment.
+Ce que Laravel décide : scénario, palier, budget de tours, system prompt,
+critères de fin, persistance, bilan. Ce que l'agent fait : écouter, répondre,
+se taire au bon moment. **Qui parle** est décidé par l'arbitre, pas par le LLM
+(cf. `turn-arbiter`).
+
+**Architecture imposée : cascade (STT → LLM → TTS), pas speech-to-speech.**
+Décision consignée dans `docs/adr/0001-couche-vocale.md`. Une session S2S ne
+porte qu'une seule voix, or un palier à plusieurs interlocuteurs exige plusieurs
+personas distinctes dans la même conversation. Ne pas rouvrir ce débat sans
+élément nouveau.
 
 ## Procédure
 
@@ -47,9 +61,15 @@ turn     : interruption activée (barge-in), silence max 8 s → relance
 ### 3. System prompt — la persona, pas les règles du produit
 
 Le prompt de `simulated_parent` décrit **qui parle** : un parent inquiet, avec
-son niveau de langue, son degré d'insistance selon la difficulté, ce qu'il ne
-sait pas dire, ce qui le fait se fermer. Les règles de sécurité et de budget ne
-sont **pas** dans ce prompt : elles sont dans les garde-fous serveur.
+son niveau de langue, son degré de résistance, ce qu'il ne sait pas dire, ce qui
+le fait se fermer. Les règles de sécurité et de budget ne sont **pas** dans ce
+prompt : elles sont dans les garde-fous serveur.
+
+**Un prompt par persona, jamais un prompt pour le groupe.** Dans un palier à
+plusieurs interlocuteurs, chaque persona a son propre `system_prompt` et son
+propre historique. Un seul appel LLM par tour, pour une seule persona : c'est
+l'arbitre qui a désigné qui parle (`turn-arbiter`), le prompt ne doit pas
+contenir « vous jouez le père et la mère ».
 
 ### 4. Latence — le budget est une exigence produit
 

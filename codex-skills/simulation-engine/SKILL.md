@@ -120,8 +120,8 @@ classe.
 ## Pièges connus
 
 1. **LLM dans la transaction.** Verrou tenu 8 s, tout le monde attend.
-2. **Bilan dans la requête.** La session « termine » pendant 12 s et l'élève
-   croit que c'est cassé.
+2. **Bilan dans la requête.** La session « termine » pendant 12 s et le
+   professeur croit que c'est cassé.
 3. **Métriques générées par le LLM.** Non reproductibles, non contestables.
 4. **Transcript modifié après coup sans nouvelle version.** Les métriques ne
    correspondent plus à ce qui a été dit.

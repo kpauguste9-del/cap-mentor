@@ -91,9 +91,19 @@ scenario_tiers      id, scenario_id, tier(unsigned int), label,
                     persona_keys(jsonb),            -- quelles personas parlent
                     resistance(1..5), interruptions(bool), time_budget_s,
                     success_criteria(jsonb),        -- critères du palier
-                    unlock_rule(jsonb),             -- ex. score >= 70 au palier n-1
+                    sort_order(unsigned int),       -- ordre de progression conseillé
+                    recommended_after(jsonb),       -- ex. {tier: 2, min_score: 70}
+                                                    -- CONSEIL, jamais un verrou
                     is_baseline(bool), created_at
                     -- UNIQUE(scenario_id, tier)
+
+-- TOUS les paliers d'un scénario sont accessibles au professeur dès le départ.
+-- Il n'y a AUCUN déblocage, AUCUNE Policy de blocage, AUCUN 403.
+-- `recommended_after` ne sert qu'à ordonner l'affichage et à afficher un
+-- conseil (« le palier 3 se joue plus sereinement après le 2 »). Un professeur
+-- est un professionnel : il choisit sa difficulté, il ne la mérite pas.
+-- L'ordre conseillé est semé depuis les retours réels des professeurs du vivier
+-- (voir docs/TIERS.md).
 
 sim_sessions        id, public_id, user_id, scenario_id, tier, mode(text|voice),
                     state(briefing|running|debriefing|done|abandoned),
@@ -198,16 +208,22 @@ pas en dur dans le code. Chaque ajout de métrique = un test.
 - Commande artisan `simulation:replay {scenario} {tier} {path.json}` : rejoue un
   transcript scripté et calcule métriques + bilan. C'est la base du harnais
   d'éval et du futur CI.
-- Seeds : 3 scénarios réels, chacun avec 3 paliers et les personas
-  correspondantes. S'appuyer sur la maquette (`docs/UI-REFERENCE.md`) :
-  1. *Première rencontre avec un parent inquiet* (parent anxieux → parent +
-     élève → parent + élève + second parent)
-  2. *Un élève qui n'ose plus participer* (élève replié → élève + un camarade
-     moqueur → petit groupe)
-  3. *Annoncer un mauvais résultat* (parent déçu → parent + élève → parent
-     exigeant + direction)
+- Seeds : 3 scénarios réels, chacun avec **4 paliers** et les personas
+  correspondantes. **La source de vérité du contenu est `docs/TIERS.md`** §6 :
+  lis-la avant d'écrire une seule seed, et n'invente aucun palier.
+  1. *Première rencontre avec un parent inquiet* (1 parent → 2 parents → parents
+     + grand frère → parents + classe qui attend)
+  2. *Un élève qui n'ose plus participer* (élève replié → élève + camarade
+     moqueur → petit groupe → groupe + professeur principal)
+  3. *Annoncer un mauvais résultat* (père déçu → père + élève → parents +
+     direction → direction + parent qui conteste publiquement)
   Textes en français, réalistes, ton juste. **Pas de contenu inventé sur des
   personnes réelles.**
+
+  ⚠️ **L'apprenant est le professeur.** Les élèves des scénarios 2 et 3 sont des
+  **personas**, pas des apprenants. Aucune seed ne doit contenir de progression
+  d'élève, de note d'élève ou de parcours d'élève : ce sont des données de la
+  boucle B (`docs/TIERS.md` §5), hors périmètre de cette mission.
 
 ## 3. Interface minimale
 

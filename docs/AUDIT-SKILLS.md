@@ -101,7 +101,7 @@ m'arrête donc ici.
 
 | Skill | Contenu | Pourquoi |
 |---|---|---|
-| `simulation-tiers` | Le modèle des paliers : structure en données, 1 → N interlocuteurs, règles de déblocage, critères de réussite par palier, comment ajouter un palier sans code | Le cœur du produit, aujourd'hui absent |
+| `simulation-tiers` | Le modèle des paliers : structure en données, 1 → N interlocuteurs, accès libre sans déblocage, critères de réussite par palier, comment ajouter un palier sans code | Le cœur du produit, aujourd'hui absent |
 | `turn-arbiter` | L'arbitre : machine à états, adressage, rotation par tempérament, interruptions, silence, raisons traçables, cas de test | Le composant différenciant, aujourd'hui absent |
 | `voice-stack` | Décision de pile vocale : cascade vs S2S, routage FR/Darija, candidats STT/TTS, protocole de test, seuils go/no-go | Ta vraie inconnue technique |
 
