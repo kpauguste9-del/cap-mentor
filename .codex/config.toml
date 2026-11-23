@@ -2,177 +2,160 @@
 # Codex CLI — configuration projet Cap Mentor
 # Emplacement : <repo>/.codex/config.toml
 #
-# Prise en compte : Codex applique la config projet UNIQUEMENT si le dépôt est
-# marqué comme fiable (trusted). Sinon, ajouter dans ~/.codex/config.toml :
-#   [projects."/chemin/absolu/vers/cap-mentor"]
-#   trust_level = "trusted"
+# ⚠️ VERSION MINIMALE FONCTIONNELLE (corrigée le 2026-11-23)
 #
-# Rappels :
-#   - ce fichier ne contient AUCUN secret : seulement des noms de variables
-#   - vérifier l'état des serveurs en session avec /mcp
-#   - la doc de référence : https://developers.openai.com/codex/config-reference
+# Cette version ne déclare AUCUN serveur MCP obligatoire. Elle démarre donc
+# sur n'importe quelle machine, même sans PHP, sans Laravel installé, sans
+# clé API. C'est volontaire : le dépôt est un kit de conception, il ne
+# contient pas encore d'application Laravel.
+#
+# La version complète (10 serveurs MCP) est conservée dans :
+#   .codex/config.full-reference.toml
+# Elle sert de catalogue de référence, à activer au fur et à mesure.
+#
+# Cause de la panne corrigée ici : `required = true` sur laravel-boost.
+# Codex refuse de démarrer si un serveur marqué "required" ne se lance pas.
+# Or `php artisan boost:mcp` échoue tant que `laravel/boost` n'est pas
+# installé (composer require laravel/boost --dev).
 # ============================================================================
 
 model = "gpt-5.3-codex"
 model_reasoning_effort = "high"
 approval_policy = "on-request"        # demande avant actions sensibles
 sandbox_mode = "workspace-write"      # écriture limitée au dépôt
-web_search = "cached"                 # "live" si tu veux la doc fraîche
 
 # AGENTS.md est volumineux : on relève la limite de lecture (défaut 32 KiB).
 project_doc_max_bytes = 262144
 
 [features]
-multi_agent = true
+skills = true                         # indispensable : charge ~/.agents/skills
 shell_tool = true
 
 # ============================================================================
-# MCP — socle « technicité suprême »
-# Chaque serveur = une capacité que Codex n'a pas seul.
+# MCP — AUCUN serveur actif au départ.
+#
+# Décommente un bloc quand son prérequis est réellement installé.
+# Un serveur MCP qui échoue au démarrage casse TOUTE la session Codex :
+# on n'active donc rien "pour plus tard".
 # ============================================================================
 
 # ---------------------------------------------------------------------------
-# 1. LARAVEL BOOST — le plus important, à activer en premier.
-#    Donne : schéma de base, requêtes SQL, versions de l'écosystème, logs
-#    applicatifs, logs navigateur, docs Laravel (17k entrées, recherche sémantique),
-#    et enregistrement de règles durables dans .ai/rules.
-#    Installation : composer require laravel/boost --dev && php artisan boost:install
-#    (boost:install génère AGENTS.md ; le fusionner avec le nôtre, ne pas écraser)
+# 1. CONTEXT7 — aucun prérequis local (Node suffit), le plus sûr.
+#    Documentation à jour des libs : Laravel, Livewire, LiveKit, Pest.
+#    Prérequis : node/npm installés. Clé gratuite sur context7.com.
+#    Sans CONTEXT7_API_KEY le serveur démarre quand même (quota réduit).
 # ---------------------------------------------------------------------------
-[mcp_servers.laravel-boost]
-command = "php"
-args = ["artisan", "boost:mcp"]
-required = true
-startup_timeout_sec = 30
-tool_timeout_sec = 120
-
-# ---------------------------------------------------------------------------
-# 2. CONTEXT7 — documentation à jour des libs (Laravel, Livewire, LiveKit,
-#    Prism, Pest, pgvector…). Tue les hallucinations d'API.
-#    Obtenir une clé gratuite sur context7.com et l'exporter.
-# ---------------------------------------------------------------------------
-[mcp_servers.context7]
-command = "npx"
-args = ["-y", "@upstash/context7-mcp@latest"]
-env_vars = ["CONTEXT7_API_KEY", "PATH", "HOME"]
-startup_timeout_sec = 30
-tool_timeout_sec = 60
-
-# ---------------------------------------------------------------------------
-# 3. POSTGRES (lecture seule) — pour comprendre les données réelles de dev,
-#    examiner les plans d'exécution, vérifier les index pgvector.
-#    OBLIGATOIRE : role PostgreSQL dédié, lecture seule, JAMAIS la prod.
-#    Exemple : CREATE ROLE cap_ai_readonly LOGIN PASSWORD '...';
-#              GRANT CONNECT ON DATABASE cap_mentor TO cap_ai_readonly;
-#              GRANT USAGE ON SCHEMA public TO cap_ai_readonly;
-#              GRANT SELECT ON ALL TABLES IN SCHEMA public TO cap_ai_readonly;
-#    Utiliser une base de dev/staging uniquement.
-# ---------------------------------------------------------------------------
-[mcp_servers.postgres-dev]
-command = "uvx"
-args = ["postgres-mcp", "--access-mode=restricted"]
-env_vars = ["DATABASE_URI", "PATH", "HOME"]
-startup_timeout_sec = 45
-tool_timeout_sec = 60
-
-[mcp_servers.postgres-dev.tools.execute_sql]
-approval_mode = "prompt"     # toute requête est soumise à validation
-
-# ---------------------------------------------------------------------------
-# 4. PLAYWRIGHT — piloter un vrai navigateur : reproduire un bug d'UI,
-#    écrire un test E2E, vérifier la salle d'appel et la transcription live.
-# ---------------------------------------------------------------------------
-[mcp_servers.playwright]
-command = "npx"
-args = ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
-startup_timeout_sec = 60
-tool_timeout_sec = 120
-
-# ---------------------------------------------------------------------------
-# 5. CHROME DEVTOOLS — performance, Core Web Vitals, accessibilité, réseau.
-#    Indispensable pour tenir les budgets de la section 7 d'AGENTS.md.
-# ---------------------------------------------------------------------------
-[mcp_servers.chrome-devtools]
-command = "npx"
-args = ["-y", "chrome-devtools-mcp@latest", "--isolated"]
-startup_timeout_sec = 60
-tool_timeout_sec = 120
-
-# ---------------------------------------------------------------------------
-# 6. SENTRY — lire les erreurs et traces de production sans copier-coller.
-#    Auth via OAuth (`codex mcp login sentry`) ou SENTRY_AUTH_TOKEN.
-# ---------------------------------------------------------------------------
-[mcp_servers.sentry]
-command = "npx"
-args = ["-y", "@sentry/mcp-server@latest"]
-env_vars = ["SENTRY_AUTH_TOKEN", "SENTRY_HOST", "PATH", "HOME"]
-startup_timeout_sec = 45
-tool_timeout_sec = 60
-
-# ---------------------------------------------------------------------------
-# 7. FIGMA — traduire la maquette Cap Mentor en composants Blade/Livewire
-#    fidèles (variables de design, espacements, couleurs, textes).
-#    Remplacer FIGMA_API_KEY par ta clé (variable d'environnement, jamais ici).
-# ---------------------------------------------------------------------------
-[mcp_servers.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp@latest", "--stdio"]
-env_vars = ["FIGMA_API_KEY", "PATH", "HOME"]
-startup_timeout_sec = 45
-tool_timeout_sec = 60
-
-# ---------------------------------------------------------------------------
-# 8. GITHUB — PR, revues, CI, issues. Le serveur distant officiel évite de
-#    stocker un token local.
-#    `codex mcp login github` au premier usage (OAuth).
-# ---------------------------------------------------------------------------
-[mcp_servers.github]
-url = "https://api.githubcopilot.com/mcp/"
-startup_timeout_sec = 30
-tool_timeout_sec = 60
-
-# ---------------------------------------------------------------------------
-# 9. FETCH — lire une page de doc/un article ponctuel et le convertir en texte.
-# ---------------------------------------------------------------------------
-[mcp_servers.fetch]
-command = "uvx"
-args = ["mcp-server-fetch"]
-startup_timeout_sec = 30
-tool_timeout_sec = 60
-
-# ---------------------------------------------------------------------------
-# 10. SÉQUENTIEL (optionnel) — raisonnement structuré multi-étapes pour les
-#     tâches d'architecture. Coûteux en tokens : ne pas laisser activé en
-#     permanence sur des tâches simples. Décommenter au besoin.
-# ---------------------------------------------------------------------------
-# [mcp_servers.sequential-thinking]
+# [mcp_servers.context7]
 # command = "npx"
-# args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+# args = ["-y", "@upstash/context7-mcp@latest"]
+# env_vars = ["CONTEXT7_API_KEY", "PATH", "HOME"]
 # startup_timeout_sec = 30
 # tool_timeout_sec = 60
 
 # ---------------------------------------------------------------------------
-# 11. MÉMOIRE (optionnel) — graphe de connaissances local pour les décisions
-#     durables. Redondant avec .ai/rules (Boost) et docs/adr/ : à n'activer
-#     que si tu constates des pertes de contexte entre sessions.
+# 2. LARAVEL BOOST — À ACTIVER SEULEMENT APRÈS avoir créé l'app Laravel.
+#    Prérequis, dans cet ordre :
+#      1. php + composer installés
+#      2. composer require laravel/boost --dev
+#      3. php artisan boost:install      (génère un AGENTS.md : FUSIONNER,
+#                                         ne jamais écraser le nôtre)
+#      4. tester à la main : php artisan boost:mcp   (doit rester en attente)
+#    Puis décommenter ce bloc. `required` reste volontairement absent.
 # ---------------------------------------------------------------------------
-# [mcp_servers.memory]
+# [mcp_servers.laravel-boost]
+# command = "php"
+# args = ["artisan", "boost:mcp"]
+# startup_timeout_sec = 30
+# tool_timeout_sec = 120
+
+# ---------------------------------------------------------------------------
+# 3. POSTGRES (lecture seule) — après création de la base.
+#    Prérequis : uv/uvx installés, et un rôle PostgreSQL DÉDIÉ en lecture
+#    seule, JAMAIS la prod :
+#      CREATE ROLE cap_ai_readonly LOGIN PASSWORD '...';
+#      GRANT CONNECT ON DATABASE cap_mentor TO cap_ai_readonly;
+#      GRANT USAGE ON SCHEMA public TO cap_ai_readonly;
+#      GRANT SELECT ON ALL TABLES IN SCHEMA public TO cap_ai_readonly;
+# ---------------------------------------------------------------------------
+# [mcp_servers.postgres-dev]
+# command = "uvx"
+# args = ["postgres-mcp", "--access-mode=restricted"]
+# env_vars = ["DATABASE_URI", "PATH", "HOME"]
+# startup_timeout_sec = 45
+# tool_timeout_sec = 60
+#
+# [mcp_servers.postgres-dev.tools.execute_sql]
+# approval_mode = "prompt"
+
+# ---------------------------------------------------------------------------
+# 4. PLAYWRIGHT — piloter un navigateur : reproduire un bug d'UI, écrire un
+#    test E2E. Prérequis : node/npm. Activer quand il y a une UI à tester.
+# ---------------------------------------------------------------------------
+# [mcp_servers.playwright]
 # command = "npx"
-# args = ["-y", "@modelcontextprotocol/server-memory"]
-# env = { "MEMORY_FILE_PATH" = "./.codex/memory.json" }
+# args = ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
+# startup_timeout_sec = 60
+# tool_timeout_sec = 120
+
+# ---------------------------------------------------------------------------
+# 5. CHROME DEVTOOLS — Core Web Vitals, réseau, accessibilité.
+#    Prérequis : node/npm + un Chrome installé.
+# ---------------------------------------------------------------------------
+# [mcp_servers.chrome-devtools]
+# command = "npx"
+# args = ["-y", "chrome-devtools-mcp@latest", "--isolated"]
+# startup_timeout_sec = 60
+# tool_timeout_sec = 120
+
+# ---------------------------------------------------------------------------
+# 6. SENTRY — lire les erreurs de prod. Prérequis : compte Sentry + token.
+#    `codex mcp login sentry` pour l'OAuth, ou SENTRY_AUTH_TOKEN.
+# ---------------------------------------------------------------------------
+# [mcp_servers.sentry]
+# command = "npx"
+# args = ["-y", "@sentry/mcp-server@latest"]
+# env_vars = ["SENTRY_AUTH_TOKEN", "SENTRY_HOST", "PATH", "HOME"]
+# startup_timeout_sec = 45
+# tool_timeout_sec = 60
+
+# ---------------------------------------------------------------------------
+# 7. FIGMA — traduire la maquette en composants Blade/Livewire fidèles.
+#    Prérequis : FIGMA_API_KEY en variable d'environnement (jamais ici).
+# ---------------------------------------------------------------------------
+# [mcp_servers.figma]
+# command = "npx"
+# args = ["-y", "figma-developer-mcp@latest", "--stdio"]
+# env_vars = ["FIGMA_API_KEY", "PATH", "HOME"]
+# startup_timeout_sec = 45
+# tool_timeout_sec = 60
+
+# ---------------------------------------------------------------------------
+# 8. GITHUB — PR, revues, CI. Serveur distant officiel, pas de token local.
+#    Prérequis : `codex mcp login github` (OAuth) au premier usage.
+# ---------------------------------------------------------------------------
+# [mcp_servers.github]
+# url = "https://api.githubcopilot.com/mcp/"
 # startup_timeout_sec = 30
 # tool_timeout_sec = 60
 
 # ---------------------------------------------------------------------------
-# 12. À CONSTRUIRE PLUS TARD — MCP métier Cap Mentor (voir docs/MCP.md §6).
-#     Un serveur MCP maison, exposé par `php artisan mcp:serve`, qui donne à
-#     Codex les capacités spécifiques du produit :
-#       - search_exam_bank(query, level, discipline, chapter) → retrieval hybride
-#       - get_student_mastery(pseudo_id) → modèle de maîtrise
-#       - run_agent_eval(agent, dataset) → évals en local
-#       - recent_llm_traces(agent, hours) → debug des agents
-#       - room_diagnostics(room_id) → santé LiveKit (join rate, jitter, egress)
-#     Ne PAS l'exposer publiquement : stdio local uniquement, scopes en lecture.
+# 9. FETCH — lire une page de doc et la convertir en texte.
+#    Prérequis : uv/uvx.
+# ---------------------------------------------------------------------------
+# [mcp_servers.fetch]
+# command = "uvx"
+# args = ["mcp-server-fetch"]
+# startup_timeout_sec = 30
+# tool_timeout_sec = 60
+
+# ---------------------------------------------------------------------------
+# 10. MCP MÉTIER Cap Mentor — à construire (voir docs/MCP.md §6).
+#     Un serveur maison `php artisan mcp:serve --stdio`, en lecture seule :
+#       - search_exam_bank(query, level, discipline, chapter)
+#       - get_student_mastery(pseudo_id)
+#       - run_agent_eval(agent, dataset)
+#       - recent_llm_traces(agent, hours)
+#       - room_diagnostics(room_id)
 # ---------------------------------------------------------------------------
 # [mcp_servers.cap-mentor]
 # command = "php"
