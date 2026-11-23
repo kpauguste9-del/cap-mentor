@@ -1,4 +1,19 @@
-:root{font:15px system-ui,sans-serif;color:#222;background:#f6f6f6;--muted:#565961;--line:#e2dfdc;--peach:#faece2;--accent:#a92e00;--white:#fff}
+@font-face {
+  font-family: Geist;
+  src: url('./fonts/geist-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('./fonts/fraunces-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 650;
+  font-display: swap;
+}
+
+:root{font:15px Geist,system-ui,sans-serif;color:#222;background:#f6f6f6;--muted:#565961;--line:#e2dfdc;--peach:#faece2;--accent:#a92e00;--white:#fff}
 *{box-sizing:border-box}
 body.dashboard{margin:0;display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}
 button{font:inherit;cursor:pointer}
@@ -254,19 +269,26 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   min-height: 72px;
 }
 .dashboard:has(.overview) header time {
-  background: var(--surface-muted);
+  background: transparent;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding-block: 2px;
+  padding-left: 14px;
 }
+.dashboard:has(.overview) header .crumb,
+.dashboard:has(.overview) header .slash { font-size: .88rem; }
+.dashboard:has(.overview) header strong { font-weight: 650; }
 .overview {
   gap: 20px;
   padding-block: 25px 40px;
 }
 .overview h1, .overview .hero h2 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 600;
-  letter-spacing: -.035em;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 550;
+  letter-spacing: -.045em;
 }
-.overview h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
-.overview .intro p { margin-top: 4px; }
+.overview h1 { font-size: clamp(2.2rem, 4.2vw, 3.5rem); line-height: 1.06; }
+.overview .intro p { margin-top: 8px; line-height: 1.5; }
 .overview .featured {
   display: grid;
   grid-template-columns: minmax(0, 3.2fr) minmax(190px, 1fr);
@@ -373,7 +395,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   .dashboard:has(.overview) header { min-height: 53px; }
   .dashboard:has(.overview) header .badge { display: none; }
   .dashboard:has(.overview) header .header-group:first-child { display: grid; gap: 2px; }
-  .dashboard:has(.overview) header time { background: none; padding: 0; }
+  .dashboard:has(.overview) header time { background: none; border: 0; padding: 0; }
   .overview { gap: 14px; padding-top: 16px; }
   .overview .featured, .quick-actions { grid-template-columns: 1fr; gap: 10px; }
   .overview .hero {
@@ -521,7 +543,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   pointer-events: none;
   border: 2px solid #ffc69f;
   border-radius: 14px;
-  box-shadow: 0 0 0 100vmax #111a20b8, 0 0 0 5px #ffc69f36;
+  box-shadow: 0 0 0 100vmax #111a2099, 0 0 0 5px #ffc69f36;
 }
 .tour-card {
   --tour-ink: #2f2420;
@@ -580,7 +602,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .tour-previous:disabled { opacity: .55; cursor: default; }
 .tour-card h2 {
   margin: 12px 0 7px;
-  font: 600 1.75rem/1.08 Georgia, 'Times New Roman', serif;
+  font: 550 1.75rem/1.12 Fraunces, Georgia, serif;
   letter-spacing: -.025em;
 }
 .tour-card h2:focus { outline: none; }
