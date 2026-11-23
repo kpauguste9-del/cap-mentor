@@ -449,3 +449,77 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   .overview .progress-card { gap: 4px; }
   .quick-action { min-height: 70px; }
 }
+
+:root:has(.overview) {
+  --frame-rail: #eee7dc;
+  --frame-inner: #ddd2c4;
+  --frame-shadow: #57371513;
+}
+:root[data-theme="dark"]:has(.overview) {
+  --frame-rail: #293337;
+  --frame-inner: #455155;
+  --frame-shadow: #080c0e4d;
+}
+.overview .panel,
+.overview .hero,
+.overview .quick-action {
+  position: relative;
+  box-shadow:
+    inset 0 0 0 4px var(--frame-rail),
+    inset 0 0 0 5px var(--frame-inner),
+    0 5px 12px var(--frame-shadow);
+}
+.overview .hero {
+  --frame-rail: #152b2eaa;
+  --frame-inner: #f8e1c233;
+}
+.overview .tip { --frame-rail: color-mix(in srgb, var(--warm), var(--accent) 8%); }
+.theme-control {
+  padding: 3px;
+  background: var(--surface-muted);
+  box-shadow: inset 0 0 0 1px var(--surface);
+}
+.account-controls {
+  display: grid;
+  gap: 8px;
+}
+.sign-out-desktop { display: none; }
+.sign-out-mobile .sign-out {
+  justify-content: flex-start;
+}
+.sign-out-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-right: 7px;
+  border: 1px solid currentColor;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+}
+@media (min-width: 761px) {
+  .sign-out-mobile { display: none; }
+  .sign-out-desktop {
+    display: block;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--frame-rail);
+    box-shadow: 0 3px 8px var(--frame-shadow);
+  }
+  .sign-out-desktop .sign-out {
+    width: 100%;
+    border: 1px solid var(--frame-inner);
+    background: var(--peach);
+    color: var(--accent);
+    font-weight: 700;
+    text-align: left;
+  }
+  .sign-out-desktop .sign-out:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .dashboard:has(.overview) .profile-menu summary {
+    box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--frame-inner);
+  }
+}
