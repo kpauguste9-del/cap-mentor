@@ -3,7 +3,7 @@
     <p class="brand"><span class="brand-mark"><x-icon name="graduation-cap" /></span><span class="brand-name">Cap <span>Mentor</span></span></p>
     <details id="menu" open>
       <summary class="eyebrow">L’académie des profs <x-icon name="chevron-down" class="navigation-chevron" /></summary>
-      <nav aria-label="Sections">
+      <nav aria-label="Sections" data-tour-target="navigation">
         <button aria-current="page"><x-icon name="layout-dashboard" />Vue d’ensemble</button>
         <button data-screen="Ma formation"><x-icon name="graduation-cap" />Ma formation</button>
         <button data-screen="Agent vocal"><x-icon name="mic" />Agent vocal</button>

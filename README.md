@@ -24,3 +24,5 @@ php artisan test
 Les rendus sur ordinateur et mobile sont dans le dossier `captures`.
 
 Les icônes utilisent Lucide 0.468.0 via un sprite SVG local. La licence figure dans `public/assets/lucide-LICENSE.txt`.
+
+La visite guidée s’ouvre lors de la première visite dans le navigateur. Le bouton d’aide dans l’en-tête permet de la relancer.

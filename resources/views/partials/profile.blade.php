@@ -1,4 +1,4 @@
-<div class="account-controls">
+<div class="account-controls" data-tour-target="compte">
     @include('partials.sign-out', ['formClass' => 'sign-out-desktop'])
 
     <details class="profile-menu" id="profile-menu">

@@ -7,10 +7,13 @@
     </div>
     <div class="header-group">
         <span class="badge">Espace démo</span>
+        <button type="button" class="tour-help" aria-label="Relancer la visite guidée" title="Relancer la visite guidée" data-tour-launch hidden>
+            <x-icon name="circle-help" />
+        </button>
         <button class="notification" aria-label="Notifications" data-screen="Notifications" data-detail="Vous n’avez aucune notification dans cet espace de démonstration.">
             <x-icon name="bell" />
         </button>
-        <div class="theme-control" role="group" aria-label="Apparence">
+        <div class="theme-control" data-tour-target="apparence" role="group" aria-label="Apparence">
             <button type="button" data-theme-choice="light" aria-label="Mode clair" aria-pressed="true" title="Mode clair">
                 <x-icon name="sun" />
             </button>

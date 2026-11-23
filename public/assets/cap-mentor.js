@@ -1,4 +1,4 @@
-const preview = document.querySelector('dialog');
+const preview = document.querySelector('#screen-preview');
 
 if (preview) {
   for (const button of document.querySelectorAll('[data-screen]')) {
