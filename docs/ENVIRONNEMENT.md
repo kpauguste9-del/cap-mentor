@@ -229,3 +229,42 @@ Il contrôle : les fichiers Sail, que le service `pgsql` construit bien depuis
 > Une regex avait produit `context:` décalé de 6 espaces au lieu de 12 : YAML
 > invalide, Sail refuse de démarrer. L'indentation d'un YAML se copie, elle ne
 > se devine pas.
+
+---
+
+## 9. Sail 1.71+ génère `compose.yaml`, pas `docker-compose.yml`
+
+Changement de comportement constaté sur la machine (Sail **v1.71.0**). Le code
+source de `sail:install` déclare :
+
+```php
+protected $composePaths = [
+    'compose.yaml',        // ← nouveau défaut
+    'compose.yml',
+    'docker-compose.yaml',
+    'docker-compose.yml',
+];
+```
+
+`sail:install` annonce « Sail scaffolding installed successfully » et écrit
+`compose.yaml`. Un script qui cherche `docker-compose.yml` conclut à tort que
+l'installation a échoué.
+
+**Règle** : ne jamais coder un nom de fichier compose en dur. Les scripts du
+dépôt détectent les quatre noms, dans l'ordre de Sail.
+
+```bash
+bash scripts/installer-sail.sh   # detecte + patche le bon fichier
+bash scripts/verifier-sail.sh    # verifie
+```
+
+Deux bibliothèques Python font le travail, testées sur des compose réels :
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/lib/patch-compose-pgsql.py` | remplace l'`image:` de `pgsql` par `build: ./docker/pgsql`, en copiant l'indentation |
+| `scripts/lib/check-compose-pgsql.py` | vérifie que `pgsql` construit bien localement |
+
+> Une regex multi-ligne sur un YAML produit des indentations fausses
+> (`context:` à 6 espaces au lieu de 12) et Sail refuse de démarrer.
+> Le YAML se traite ligne par ligne.

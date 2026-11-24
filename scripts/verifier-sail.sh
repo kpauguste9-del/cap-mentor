@@ -9,16 +9,25 @@ say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 KO=0
 
 say "1. Fichiers Sail"
-for f in docker-compose.yml vendor/laravel/sail docker/pgsql/Dockerfile; do
-  if [[ -e "$f" ]]; then echo "  ✅ $f"; else echo "  ❌ MANQUE : $f"; KO=1; fi
+COMPOSE=""
+for c in compose.yaml compose.yml docker-compose.yaml docker-compose.yml; do
+  if [[ -f "$c" ]]; then COMPOSE="$c"; break; fi
 done
 
-say "2. docker-compose : pgsql construit localement ?"
-if grep -A2 "^    pgsql:" docker-compose.yml | grep -q "build:"; then
-  echo "  ✅ pgsql utilise build: ./docker/pgsql"
+[[ -d vendor/laravel/sail ]] && echo "  ✅ vendor/laravel/sail" || { echo "  ❌ MANQUE : vendor/laravel/sail"; KO=1; }
+[[ -f docker/pgsql/Dockerfile ]] && echo "  ✅ docker/pgsql/Dockerfile" || { echo "  ❌ MANQUE : docker/pgsql/Dockerfile"; KO=1; }
+if [[ -n "$COMPOSE" ]]; then
+  echo "  ✅ fichier compose : $COMPOSE"
 else
-  echo "  ❌ pgsql utilise encore une image directe (pas de pgvector)"
+  echo "  ❌ aucun fichier compose (compose.yaml, compose.yml, docker-compose.yaml, docker-compose.yml)"
   KO=1
+fi
+
+say "2. le service pgsql construit-il localement ?"
+if [[ -z "$COMPOSE" ]]; then
+  echo "  ⏭  sans fichier compose, impossible a verifier"
+else
+  COMPOSE="$COMPOSE" python3 scripts/lib/check-compose-pgsql.py || KO=1
 fi
 
 say "3. Syntaxe du compose"
