@@ -72,7 +72,9 @@ choix compatible avec plusieurs voix contrôlées.
   marocain (open source, code-switching AR/FR/EN) pour l'arabe et la Darija.
   Routage par langue détectée.
 - **TTS** : `kyutai/tts-1.6b-en_fr` avec conditionnement sur voix marocaine de
-  référence — une couleur de voix **par persona**.
+  référence — une couleur de voix **par persona**. **Fournisseur de référence
+  modifié par l'ADR 0002** : Azure Speech (`ar-MA`) en production, Kyutai
+  conservé comme option auto-hébergée à l'échelle.
 - **LLM** : API hébergée, modèle rapide pour le tour, modèle fort pour le bilan
   (job séparé, hors session).
 - **Tout l'arbitrage, les paliers, les métriques et la grille** : dans notre
@@ -118,6 +120,12 @@ Sans ces quatre conditions, la réponse est non.
 | Kyutai TTS 1.6B EN/FR : ~220 ms, conditionnement de voix | carte modèle HuggingFace |
 
 ## Suivi
+
+> **Complété par l'ADR 0002** (2026-11-23) : le choix des fournisseurs STT/TTS
+> est désormais fixé là-bas (Azure Speech d'abord, ElevenLabs Scribe en plan B),
+> ainsi que la stratégie de voix, la contrainte de concurrence du palier gratuit
+> et le mode d'arbitrage entre l'agent et Laravel. Cet ADR reste la référence
+> pour **l'architecture** (cascade), pas pour les fournisseurs.
 
 - **Métrique de décision** : WER et latence mesurés sur 3 enseignants réels
   (protocole de test STT). Si le WER dépasse 15 %, la cascade est reconsidérée

@@ -116,3 +116,39 @@ Textes en français, ton juste, réalistes. **Aucune personne réelle.**
 - [ ] Confirmer la résistance (1–5) attendue par palier.
 - [ ] Récupérer les retours du vivier pour `sort_order`.
 - [ ] Décider si un palier 5 est nécessaire pour les cas extrêmes.
+
+## 8. Quatre personas, six voix (une seule clé API)
+
+Les voix sont un **catalogue global** : une clé API ne limite pas le nombre de
+voix disponibles. Une deuxième clé n'ajoute que du quota (et ne sert à rien).
+
+Six voix maghrébines couvrent quatre paliers, sans second compte :
+
+| Voix | Locale | Genre | Persona type |
+|---|---|---|---|
+| `ar-MA-MounaNeural` | Maroc | F | la mère, la professeure |
+| `ar-MA-JamalNeural` | Maroc | H | le père, le principal |
+| `ar-DZ-AminaNeural` | Algérie | F | la tante, la collègue |
+| `ar-DZ-IsmaelNeural` | Algérie | H | l'oncle, le grand frère |
+| `ar-TN-ReemNeural` | Tunisie | F | la direction adjointe |
+| `ar-LY-OmarNeural` | Libye | H | un parent d'élève |
+
+**Règle d'honnêteté :** seules `ar-MA` sont réellement marocaines. Les autres
+locales ne sont attribuées qu'à des personas qui peuvent légitimement ne pas être
+de Casablanca. Jamais à « la mère » d'un élève local.
+
+Démultiplication par SSML (`style`, `role` jeune/âgé, `rate`, `pitch`) : six voix
+donnent une quinzaine de timbres crédibles.
+Voir `docs/adr/0002-fournisseurs-vocaux.md`.
+
+## 9. Combien de personnes par palier
+
+| Palier | Personas simultanées | Voix distinctes nécessaires |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 2 | 2 |
+| 3 | 3 à 5 | 3 à 5 |
+| 4 | 2+ fronts | 2 à 4 (une persona peut revenir sur deux fronts) |
+
+**Une seule persona parle à la fois** : le nombre de voix distinctes nécessaires
+égale le nombre de personas, jamais plus. C'est ce qui rend six voix suffisantes.
