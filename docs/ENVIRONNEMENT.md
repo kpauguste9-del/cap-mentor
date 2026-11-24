@@ -362,13 +362,34 @@ par Laravel 13 et sert précisément à rendre la sortie des tests lisible par
 Codex. **On ne le retire pas.** Il impose Pest ≥ 4.6.3, mais Pest 4 refuse
 phpunit 12.5.45 (la version installée). Seule combinaison possible :
 
+**Deux étapes sont nécessaires**, et c'est le piège :
+
 ```bash
 bash scripts/installer-pest.sh
-# -> composer require pestphp/pest:^5.0 --dev --with-all-dependencies
+#  1. composer require phpunit/phpunit:^13.0 --dev -W
+#  2. composer require pestphp/pest:^5.0    --dev -W
 ```
 
-`-W` est indispensable : composer doit faire **monter** phpunit de 12.5.45 à
-13.4.x. PHP 8.5.13 satisfait le `^8.4` de Pest 5.
+La première est indispensable : `composer.json` contient une contrainte
+**racine** `"phpunit/phpunit": "^12.5.12"`. Composer peut faire monter un
+paquet verrouillé, mais **il ne peut pas violer une exigence écrite à la
+racine**. `--with-all-dependencies` seul échoue donc toujours, avec ce message :
+
+```
+Root composer.json requires pestphp/pest ^5.0
+  ... it conflicts with your root composer.json require (^12.5.12)
+```
+
+Il faut d'abord réécrire la contrainte racine vers `^13.0`, puis installer
+Pest 5.
+
+Compatibilités vérifiées pour la cible :
+
+| Paquet cible | Contrainte | Projet |
+|---|---|---|
+| `phpunit/phpunit` 13.4.8 | php `>=8.4.1` | 8.5.13 ✅ |
+| `nunomaduro/collision` 8.9.6 | conflict phpunit `>=14.0.0` | 13.4.x ✅ |
+| `laravel/framework` 13.x | require-dev phpunit `^13.0.3` | ✅ |
 
 > Ne jamais lancer `composer require pestphp/pest` sans contrainte de version :
 > composer essaie la dernière 4.x et échoue sur un mur de conflits illisible,
