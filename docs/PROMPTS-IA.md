@@ -94,7 +94,7 @@ Pour chaque fichier :
    Colle la sortie.
 
 2. DÉPENDANCES
-   Ce fichier appelle-il des programmes, des variables d'environnement ou des
+   Ce fichier appelle-t-il des programmes, des variables d'environnement ou des
    fichiers ? Pour chacun, dis comment on sait qu'il existe. Si tu ne sais pas,
    c'est un échec : ne pousse pas.
 

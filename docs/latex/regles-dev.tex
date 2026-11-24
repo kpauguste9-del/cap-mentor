@@ -1,0 +1,267 @@
+% ============================================================================
+% Cap Mentor — Règles : ne jamais donner un code faux
+%
+% Source LaTeX du PDF envoyé dans Google Drive.
+% Composé par docs/latex/compiler.py (pas de distribution TeX sur la machine) :
+%     python3 docs/latex/compiler.py regles
+% Recompilable tel quel avec pdflatex une fois TeX Live installé.
+%
+% Le lecteur de référence est docs/REGLES-DEV.md : ce document en est la
+% version imprimable. La source de vérité reste le .md.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage[margin=2.2cm]{geometry}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+
+\title{\textbf{Cap Mentor}\\[4pt]
+\large Règles : ne jamais donner un code faux\\[2pt]
+\normalsize Quatorze règles, chacune née d'un échec réel}
+\author{Document de travail — 24 novembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{quote}
+\textbf{Origine de ce document.} Chaque règle ci-dessous vient d'un échec réel,
+pas d'un principe général. La mention « ce qui est arrivé » n'est pas une
+illustration : c'est la preuve que la règle a un coût.
+
+\textbf{Comment l'utiliser.} À lire avant d'écrire une commande, un script ou
+une configuration pour quelqu'un d'autre — et à faire lire à tout agent avant
+qu'il ne code.
+\end{quote}
+
+\section{La carte des quatorze règles}
+
+\begin{center}
+\begin{tabular}{@{}cl p{9.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Règle} & \textbf{L'échec qui l'a produite} \\
+\midrule
+R1 & Rien de codé en dur & \cmd{docker-compose.yml} cherché, \cmd{compose.yaml} écrit \\
+R2 & Lire les contraintes amont & Pest 4, \cmd{pao} et phpunit s'excluaient \\
+R3 & Tester avant de donner & un vérificateur disait OUI sans conteneur \\
+R4 & Rien pour une machine non inspectée & \cmd{create-project} dans un dépôt rempli \\
+R5 & Ne pas sacrifier un composant sans le dire & \cmd{pao}, qui rend les tests lisibles \\
+R6 & Relire la source avant d'affirmer & « Pest 3 » écrit dans trois documents \\
+R7 & Script relançable & un \cmd{trap} effaçait le téléchargement \\
+R8 & \cmd{docker run} avec \cmd{-u} & fichiers à \cmd{root}, git bloqué \\
+R9 & Pas de YAML à la regex & \cmd{context:} à 6 espaces au lieu de 12 \\
+R10 & Vérifier un fichier généré & \cmd{AGENTS.md} et \cmd{CLAUDE.md} \\
+R11 & « Vert » seulement sur la cible & 2 tests verts, PostgreSQL éteint \\
+R12 & Regarder le rendu & PDF valide au texte, illisible à l'écran \\
+R13 & Un push refusé ne se force pas & jamais \cmd{--force}, jamais \cmd{reset --hard} \\
+R14 & Corriger la cause & \cmd{git pull} refusé trois fois sur \cmd{.gitignore} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Les quatorze règles, en détail}
+
+\subsection{R1 — Ne jamais coder en dur un nom de fichier qu'un outil amont choisit}
+
+\textbf{Ce qui est arrivé.} \cmd{installer-sail.sh} cherchait
+\cmd{docker-compose.yml}. Sail 1.71+ écrit \cmd{compose.yaml}. Résultat :
+\cmd{FileNotFoundError} alors que Sail venait d'annoncer « installed
+successfully ». Les deux étaient vrais.
+
+\textbf{Règle.} Avant de référencer un fichier produit par un outil, lire la
+source de l'outil. Si l'outil a une liste de candidats, utiliser la même liste,
+dans le même ordre.
+
+\subsection{R2 — Lire les contraintes amont avant de proposer une commande}
+
+\textbf{Ce qui est arrivé.} \cmd{composer require pestphp/pest} a échoué deux
+fois. Cause réelle : \cmd{laravel/pao} exige Pest $\geq$ 4.6.3, Pest 4 refuse
+phpunit $>$ 12.5.33, et le projet avait 12.5.45. Aucune version de Pest 4
+n'était installable. Il fallait passer à Pest 5, et changer la contrainte
+racine \cmd{phpunit}.
+
+\textbf{Règle.} Avant de proposer \cmd{require}, \cmd{install} ou
+\cmd{upgrade} : ouvrir les fichiers de dépendances des paquets concernés et
+vérifier que les contraintes peuvent coexister. Une commande qui ne peut pas
+marcher ne doit jamais être donnée.
+
+\subsection{R3 — Tester le script avant de le donner, sur un faux environnement}
+
+\textbf{Ce qui est arrivé.} Un vérificateur extrayait le bloc \cmd{pgsql} en
+\cmd{awk} et ne sortait qu'une ligne : il aurait dit NON sur une installation
+correcte. Un autre affichait « OUI Sail opérationnel » alors qu'aucun conteneur
+ne tournait.
+
+\textbf{Règle.} Tout script livré est exécuté d'abord dans un répertoire
+factice, avec un faux \cmd{docker} sur le \cmd{PATH} qui journalise ses
+arguments et son entrée standard. On couvre au moins trois cas : nominal,
+prérequis absent, état déjà correct. On colle la sortie réelle, pas la sortie
+espérée.
+
+\subsection{R4 — Ne jamais écrire de configuration pour une machine qu'on n'a pas inspectée}
+
+\textbf{Ce qui est arrivé.} Le brief de mission demandait
+\cmd{composer create-project} dans un dépôt déjà rempli : l'exécuter aurait
+écrasé le squelette installé la veille. Un \cmd{.env.example} annonçait
+\cmd{sqlite} et \cmd{127.0.0.1} sur une machine qui tourne en conteneurs.
+
+\textbf{Règle.} Une configuration se dérive d'un état constaté
+(\cmd{php -v}, \cmd{composer show}, \cmd{docker compose ps}, \cmd{git log}).
+Jamais d'un souvenir ni d'un modèle par défaut.
+
+\subsection{R5 — Ne pas inventer une valeur de substitution quand une commande échoue}
+
+\textbf{Ce qui est arrivé.} Devant un conflit de dépendances, le réflexe
+naturel était de retirer \cmd{laravel/pao}. Or \cmd{pao} est
+« agent-optimized output for PHP testing tools » : c'est précisément ce qui rend
+les tests lisibles par l'agent. Le retirer aurait cassé la cible du projet pour
+faire passer une commande.
+
+\textbf{Règle.} Quand une contrainte bloque, identifier quel composant porte la
+valeur métier avant d'en sacrifier un. Écrire la raison du choix dans le commit.
+
+\subsection{R6 — Relire une source amont avant de l'affirmer}
+
+\textbf{Ce qui est arrivé.} J'ai annoncé « larastan n'a peut-être pas de version
+Laravel 13 ». Faux : la version 3.15.0 déclare \cmd{illuminate/support \^{}13}.
+J'ai aussi annoncé « Pest 3 » dans trois documents, alors que Pest 3 exige
+phpunit \cmd{\^{}11.5.56} et que Laravel 13 impose \cmd{\^{}12.5.12}.
+
+\textbf{Règle.} Toute affirmation sur une version se vérifie dans le fichier de
+dépendances ou la source du paquet, et le résultat est cité. Pas de
+« peut-être », pas de « probablement ».
+
+\subsection{R7 — Un script doit être relançable sans rien détruire}
+
+\textbf{Ce qui est arrivé.} Un \cmd{trap EXIT} supprimait le dossier téléchargé
+quand le script mourait à mi-parcours : tout était à reprendre. Un réparateur a
+supprimé un squelette Laravel complet.
+
+\textbf{Règle.} Trois états explicites et aucun destructif : déjà fait (sortie
+0), partiel (reprendre au bon endroit), vierge (tout faire). Jamais de
+\cmd{rm -rf} sur un artefact qu'on a produit.
+
+\subsection{R8 — \cmd{docker run} toujours avec l'utilisateur courant}
+
+\textbf{Ce qui est arrivé.} Les fichiers créés appartenaient à \cmd{root}. Git
+refusait d'écrire son index. Le dépôt avait deux propriétaires.
+
+\textbf{Règle.} Tout conteneur qui écrit dans un volume monté reçoit
+\cmd{-u "\$(id -u):\$(id -g)"} et \cmd{-e COMPOSER\_HOME=/tmp}. Le vérificateur
+contrôle la propriété des fichiers.
+
+\subsection{R9 — Ne pas écrire de YAML avec une expression régulière multi-ligne}
+
+\textbf{Ce qui est arrivé.} Une expression régulière a produit \cmd{context:} à
+6 espaces au lieu de 12. YAML invalide, message d'erreur illisible.
+
+\textbf{Règle.} Traiter le YAML ligne par ligne, en copiant l'indentation de la
+ligne remplacée, puis valider avec un parseur et comparer l'arborescence
+avant/après.
+
+\subsection{R10 — Vérifier un fichier généré par un outil, pas seulement son absence}
+
+\textbf{Ce qui est arrivé.} Deux fichiers livrés par Laravel 13 :
+\cmd{AGENTS.md} écrasait un contrat de 333 lignes, et \cmd{CLAUDE.md}
+demandait à l'agent de lancer \cmd{boost:install}, qui régénère le premier. Le
+second était invisible tant qu'on ne lisait que les noms de fichiers.
+
+\textbf{Règle.} Après une installation, lire le contenu de tout fichier de
+configuration généré, en particulier ceux qui portent un nom qu'on utilise
+déjà.
+
+\subsection{R11 — Ne pas conclure « vert » depuis un test qui ne touche pas la cible}
+
+\textbf{Ce qui est arrivé.} \cmd{Tests: 2 passed} alors que PostgreSQL était
+éteint. Les deux tests livrés ne touchent aucune table.
+
+\textbf{Règle.} Un contrôle nomme ce qu'il prouve. Un test qui passe sans la
+dépendance ne prouve rien sur elle ; il faut une requête réelle.
+
+\subsection{R12 — Regarder le rendu, pas seulement le texte extrait}
+
+\textbf{Ce qui est arrivé.} Un PDF validé à l'extraction de texte contenait en
+réalité des marqueurs internes visibles et des colonnes d'une lettre de large.
+Techniquement valide, illisible.
+
+\textbf{Règle.} Pour tout livrable visuel, produire une image des pages et la
+regarder. L'absence d'erreur n'est pas la preuve d'un résultat correct.
+
+\subsection{R13 — Un échec de push n'autorise pas un contournement}
+
+\textbf{Ce qui est arrivé.} Un \cmd{git push} refusé, avec un diff qui
+« ajoutait » douze fichiers déjà présents. Le réflexe tentant : \cmd{--force}.
+Le bon geste : comprendre que l'espace de travail local avait divergé,
+\cmd{git fetch}, comparer, puis réaligner.
+
+\textbf{Règle.} Jamais de \cmd{push --force} ni de \cmd{reset --hard} sur un
+dépôt dont on ne maîtrise pas l'état. Toujours \cmd{git status --short},
+\cmd{git diff --cached --stat} et \cmd{git log --oneline -3} avant et après.
+
+\subsection{R14 — Corriger la cause, pas le symptôme}
+
+\textbf{Ce qui est arrivé.} Chaque \cmd{git pull} refusait sur
+\cmd{.gitignore}. La réponse facile était de le signaler à l'utilisateur. La
+vraie correction : le script fusionnait le \cmd{.gitignore} de Laravel, qui
+contient \cmd{/.codex}, et masquait ainsi la configuration de l'agent.
+
+\textbf{Règle.} Connaître le compte complet de ses corrections. Si la même
+panne revient sous une autre forme, la cause n'a pas été trouvée.
+
+\section{Les trois défauts de forme}
+
+Ces règles portent sur le code. Trois défauts de communication ont coûté autant
+de temps.
+
+\subsection{Ne pas annoncer un succès avant la preuve}
+
+« L'environnement est terminé » s'est révélé faux deux fois. Formulation juste :
+« voici ce que le contrôle a affiché ; s'il affiche NON, voici quoi faire ».
+
+\subsection{Ne pas répondre par des excuses}
+
+Une excuse n'ajoute aucune information. La remplacer par : ce qui a échoué,
+pourquoi, ce qui a été changé pour que ça ne revienne pas, et le test qui le
+prouve.
+
+\subsection{Ne pas empiler les commandes}
+
+Une commande par bloc, avec le résultat attendu écrit juste en dessous. Si
+l'utilisateur doit retenir cinq commandes, il en oubliera trois.
+
+\section{Tableau de correspondance}
+
+\begin{center}
+\begin{tabular}{@{}lp{4.2cm}@{}}
+\toprule
+\textbf{Incident réel} & \textbf{Règles} \\
+\midrule
+\cmd{FileNotFoundError: docker-compose.yml} & R1 \\
+Conflit Pest / pao / phpunit & R2, R5, R6 \\
+Vérificateur qui dit OUI sans conteneur & R3, R11 \\
+\cmd{composer create-project} dans un dépôt rempli & R4 \\
+Larastan et Pest 3 annoncés à tort & R6 \\
+\cmd{trap} qui efface le téléchargement & R7 \\
+Fichiers à \cmd{root}, git bloqué & R8 \\
+YAML invalide après expression régulière & R9 \\
+\cmd{AGENTS.md} et \cmd{CLAUDE.md} & R10 \\
+\cmd{Tests: 2 passed} sans base & R11 \\
+PDF illisible, validé au texte & R12 \\
+Push refusé, commit local orphelin & R13 \\
+\cmd{git pull} refusé sur \cmd{.gitignore} & R14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{quote}
+
+Version complète : \cmd{docs/REGLES-DEV.md}. Prompts qui appliquent ces règles :
+\cmd{docs/PROMPTS-IA.md}. Version imprimable composée le 24 novembre 2026.
+\end{quote}
+
+\end{document}

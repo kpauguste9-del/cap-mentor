@@ -42,8 +42,24 @@ from reportlab.platypus import (
 )
 
 ICI = Path(__file__).resolve().parent
-SOURCE = ICI / "manuel-reparations.tex"
-SORTIE = ICI / "Cap-Mentor-Manuel-Reparations.pdf"
+# Documents composés : (source .tex, nom du PDF)
+DOCUMENTS = {
+    "reparations": (
+        "manuel-reparations.tex",
+        "Cap-Mentor-Manuel-Reparations.pdf",
+        "Manuel de réparation de l'environnement",
+    ),
+    "regles": (
+        "regles-dev.tex",
+        "Cap-Mentor-Regles-Dev.pdf",
+        "Règles : ne jamais donner un code faux",
+    ),
+    "prompts": (
+        "prompts-ia.tex",
+        "Cap-Mentor-Prompts-IA.pdf",
+        "Prompts pour travailler sans code faux",
+    ),
+}
 
 VERT = colors.HexColor("#2E7D32")
 ROUGE = colors.HexColor("#C62828")
@@ -95,7 +111,7 @@ _B_OUVRE = "\x01BO\x01"
 _B_FERME = "\x01/BF\x01"
 _I_OUVRE = "\x01IO\x01"
 _I_FERME = "\x01/IF\x01"
-_MONO_TAG = '<font face="Mono" size="8.6">'
+_MONO_TAG = '<font name="Mono" size="8.6">'
 _B_TAG = "<b>"
 _I_TAG = "<i>"
 
@@ -133,9 +149,26 @@ def inline(texte: str) -> str:
     texte = texte.replace(r"\hfill", "\u00a0\u00a0")
     texte = texte.replace(r"\noindent", "")
     texte = texte.replace(r"\small", "").replace(r"\color{capgrey}", "")
-    texte = texte.replace(r"$\geq$", "≥").replace(r"$\leq$", "≤")
+    # Comparateurs isoles : non traduits, ils sortaient tels quels dans le PDF
+    # (« phpunit $>$ 12.5.33 »). Toute macro mathematique non listee echoue.
+    for latex, rendu in (
+        (r"$\geq$", "≥"), (r"$\leq$", "≤"), (r"$>$", ">"), (r"$<$", "<"),
+        (r"$\geqslant$", "≥"), (r"$\leqslant$", "≤"),
+        (r"$\approx$", "≈"), (r"$\neq$", "≠"), (r"$\pm$", "±"),
+        (r"$\rightarrow$", "→"), (r"$\to$", "→"), (r"$\times$", "×"),
+        (r"$\Rightarrow$", "⇒"), (r"$\infty$", "∞"),
+    ):
+        texte = texte.replace(latex, rendu)
     texte = texte.replace(r"$\blacksquare$", "■")
     texte = texte.replace("\\^{}", "").replace("^{}", "").replace("{}", "")
+
+    if "$" in texte:
+        debut = texte.index("$")
+        raise SystemExit(
+            "Formule mathematique non traduite dans le PDF : "
+            f"{texte[max(0, debut - 40):debut + 40]!r}\n"
+            "Ajoutez-la au tableau de inline() dans compiler.py."
+        )
 
     reste = sorted(set(re.findall(r"\\[a-zA-Z]+", texte)))
     if reste:
@@ -167,7 +200,24 @@ def echapper(texte: str) -> str:
     ]
     for marqueur, balise in retour:
         texte = texte.replace(marqueur, balise)
-    return texte
+    return _proteger_espaces_mono(texte)
+
+
+def _proteger_espaces_mono(texte: str) -> str:
+    """Remplace les espaces internes d'un passage monospace par des insecables.
+
+    ReportLab ecrase les espaces successifs hors balise : sans cela,
+    « -u "$(id -u):$(id -g)" » se lit « -u "$(id -u):$(id -g)" » colle, et un
+    alignement de YAML devient illisible.
+    """
+    def proteger(m: re.Match) -> str:
+        # Seules les series de deux espaces ou plus sont figees : une espace
+        # simple doit rester un point de coupure, sinon une longue commande
+        # depasse la marge.
+        interieur = re.sub(r" {2,}", lambda r: "\u00a0" * len(r.group(0)), m.group(1))
+        return m.group(0).replace(m.group(1), interieur)
+
+    return re.sub(r'<font name="Mono"[^>]*>(.*?)</font>', proteger, texte, flags=re.S)
 
 
 def _nettoyer_mono(texte: str) -> str:
@@ -192,10 +242,10 @@ def _nettoyer_mono(texte: str) -> str:
 # ---------------------------------------------------------------------------
 # Découpage du .tex
 # ---------------------------------------------------------------------------
-def lire_source() -> list[tuple[str, object]]:
+def lire_source(source: Path) -> list[tuple[str, object]]:
     """Retourne une liste d'éléments : ('titre'|'section'|'subsection'|
     'paragraph'|'quote'|'item'|'table'|'pagebreak', valeur)."""
-    brut = SOURCE.read_text(encoding="utf-8")
+    brut = source.read_text(encoding="utf-8")
 
     # Le corps commence après \begin{document}.
     corps = brut.split(r"\begin{document}", 1)[1]
@@ -234,6 +284,27 @@ def lire_source() -> list[tuple[str, object]]:
         flags=re.S,
     )
 
+    def capture_verbatim(m: re.Match) -> str:
+        cle = f"@@VERB{len(marqueurs)}@@"
+        marqueurs[cle] = m.group(1)
+        return f"\n{cle}\n"
+
+    corps = re.sub(
+        r"\\begin\{(?:lstlisting|verbatim)\}(.*?)\\end\{(?:lstlisting|verbatim)\}",
+        capture_verbatim,
+        corps,
+        flags=re.S,
+    )
+
+    def capture_desc(m: re.Match) -> str:
+        cle = f"@@DESC{len(marqueurs)}@@"
+        marqueurs[cle] = m.group(1)
+        return f"\n{cle}\n"
+
+    corps = re.sub(
+        r"\\begin\{description\}(.*?)\\end\{description\}", capture_desc, corps, flags=re.S
+    )
+
     def capture_enum(m: re.Match) -> str:
         cle = f"@@ENUM{len(marqueurs)}@@"
         marqueurs[cle] = m.group(1)
@@ -255,11 +326,23 @@ def lire_source() -> list[tuple[str, object]]:
                 tampon = ""
             continue
         depouille = brute.strip()
+        # Seule une commande de structure ouvre un nouveau bloc. Une ligne qui
+        # commence par \cmd{...} est la SUITE de la phrase precedente : la
+        # traiter comme un bloc coupe le paragraphe en deux et perd le lien.
+        STRUCTURES = (
+            "\\section", "\\subsection", "\\paragraph", "\\begin", "\\end",
+            "\\maketitle", "\\newpage", "\\tableofcontents", "\\item",
+            "\\title", "\\author", "\\date",
+        )
         debut_de_bloc = (
-            depouille.startswith("\\")
+            depouille.startswith(STRUCTURES)
             or depouille.startswith("%")
             or "@@" in depouille
         )
+        # \textbf{...} ouvre un paragraphe (le libelle « Ce qui est arrive »),
+        # mais seulement apres une ponctuation forte. Sinon, c'est du texte.
+        if depouille.startswith("\\textbf{") and tampon:
+            debut_de_bloc = tampon.rstrip()[-1:] in ".!:?»"
         if tampon and debut_de_bloc:
             recollé.append(tampon)
             tampon = depouille
@@ -299,6 +382,10 @@ def lire_source() -> list[tuple[str, object]]:
                 elements.append(("table", contenu))
             elif cle.startswith("@@ENUM"):
                 elements.append(("enum", contenu))
+            elif cle.startswith("@@VERB"):
+                elements.append(("verbatim", contenu))
+            elif cle.startswith("@@DESC"):
+                elements.append(("desc", contenu))
             continue
         if ligne.startswith("\\title") or ligne.startswith("\\author") or ligne.startswith("\\date"):
             continue
@@ -414,7 +501,7 @@ def tableau_flowable(bloc: str, largeur: float) -> Table:
 # Styles
 # ---------------------------------------------------------------------------
 from reportlab.lib.styles import ParagraphStyle  # noqa: E402
-from reportlab.lib.enums import TA_JUSTIFY  # noqa: E402
+from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT  # noqa: E402
 
 STYLE_TITRE = ParagraphStyle(
     "titre", fontName="Sans-Bold", fontSize=20, leading=25, alignment=1, textColor=colors.HexColor("#1A1A1A")
@@ -424,14 +511,15 @@ STYLE_SOUS_TITRE = ParagraphStyle(
 )
 STYLE_H1 = ParagraphStyle(
     "h1", fontName="Sans-Bold", fontSize=15, leading=19, textColor=colors.HexColor("#1A1A1A"),
-    spaceBefore=16, spaceAfter=8
+    # keepWithNext : un titre ne doit jamais rester seul en bas de page.
+    spaceBefore=16, spaceAfter=8, keepWithNext=1
 )
 STYLE_H2 = ParagraphStyle(
     "h2", fontName="Sans-Bold", fontSize=11.5, leading=15, textColor=colors.HexColor("#2E4A2E"),
-    spaceBefore=12, spaceAfter=6
+    spaceBefore=11, spaceAfter=5, keepWithNext=1
 )
 STYLE_PAR = ParagraphStyle(
-    "par", fontName="Serif", fontSize=9.8, leading=14.2, alignment=TA_JUSTIFY, spaceAfter=4
+    "par", fontName="Serif", fontSize=9.6, leading=13.4, alignment=TA_LEFT, spaceAfter=4
 )
 STYLE_CELLULE = ParagraphStyle("cell", fontName="Sans", fontSize=8.4, leading=11)
 STYLE_CITATION = ParagraphStyle(
@@ -445,26 +533,53 @@ STYLE_MONO = ParagraphStyle(
 )
 
 
-def construire_flowables(doc: BaseDocTemplate) -> list:
+def lire_titre(source: Path) -> tuple[list[str], str]:
+    """Extrait les lignes du \\title{...} et la ligne \\author{...}.
+
+    Le titre n'est pas code en dur : chaque document porte le sien dans sa
+    source. Une seule formulation fausse ici produirait un PDF qui ment sur
+    son propre sujet.
+    """
+    brut = source.read_text(encoding="utf-8")
+    m = re.search(r"\\title\{(.*?)\}\s*\n\s*\\author", brut, re.S)
+    if not m:
+        raise SystemExit(f"Titre introuvable dans {source}")
+    lignes = []
+    for morceau in re.split(r"\\\\\[\d+pt\]", m.group(1)):
+        morceau = morceau.replace("\\large", "").replace("\\normalsize", "")
+        morceau = morceau.replace("\\small", "").strip()
+        interieur = re.search(r"\\textbf\{(.*?)\}", morceau, re.S)
+        if interieur:
+            lignes.append(interieur.group(1).strip())
+        elif morceau:
+            lignes.append(morceau.strip())
+    auteur = re.search(r"\\author\{(.*?)\}", brut, re.S)
+    return lignes, (auteur.group(1).strip() if auteur else "")
+
+
+def construire_flowables(doc: BaseDocTemplate, source: Path) -> list:
     largeur_utile = doc.width
     flow: list = []
-    for genre, valeur in lire_source():
+    for genre, valeur in lire_source(source):
         if genre == "maketitle":
+            lignes, auteur = lire_titre(source)
             flow.append(Spacer(1, 6 * mm))
-            flow.append(Paragraph("Cap Mentor", STYLE_TITRE))
-            flow.append(Paragraph(
-                "Manuel de réparation de l'environnement", STYLE_SOUS_TITRE))
-            flow.append(Paragraph(
-                "Les huit pannes rencontrées, et la commande qui les répare",
-                STYLE_SOUS_TITRE))
-            flow.append(Spacer(1, 3 * mm))
-            flow.append(Paragraph(
-                '<font name="Sans" size="9" color="#777777">Document de travail — 24 novembre 2026</font>',
-                STYLE_SOUS_TITRE))
+            flow.append(Paragraph(echapper(lignes[0]), STYLE_TITRE))
+            for ligne in lignes[1:]:
+                flow.append(Paragraph(echapper(ligne), STYLE_SOUS_TITRE))
+            if auteur:
+                flow.append(Spacer(1, 3 * mm))
+                flow.append(Paragraph(
+                    f'<font name="Sans" size="9" color="#777777">{echapper(auteur)}</font>',
+                    STYLE_SOUS_TITRE))
             flow.append(Spacer(1, 6 * mm))
         elif genre == "pagebreak":
             flow.append(PageBreak())
         elif genre == "section":
+            # spaceBefore est ignore en haut de page : un Spacer explicite
+            # garantit l'air au-dessus du titre dans tous les cas.
+            if flow and not isinstance(flow[-1], PageBreak):
+                flow.append(Spacer(1, 6 * mm))
             contenu, _ = extraire_accolade(valeur, valeur.index("{"))
             flow.append(Paragraph(echapper(inline(contenu)), STYLE_H1))
         elif genre == "subsection":
@@ -479,7 +594,10 @@ def construire_flowables(doc: BaseDocTemplate) -> list:
             flow.append(Paragraph(texte, STYLE_PAR))
         elif genre == "quote":
             contenu = valeur.strip()
-            if "\\ttfamily" in contenu or "\\cmd{" in contenu:
+            # Un bloc de code se reconnait a \ttfamily. La presence de \cmd ne
+            # suffit pas : un paragraphe de prose peut en contenir, et il serait
+            # alors rendu en monospace sans interpretation des macros.
+            if "\\ttfamily" in contenu:
                 contenu = contenu.replace("\\ttfamily", "")
                 lignes = [echapper(l) for l in contenu.split(r"\\")]
                 texte = "<br/>".join(l.strip() for l in lignes)
@@ -491,10 +609,13 @@ def construire_flowables(doc: BaseDocTemplate) -> list:
                 ]
                 for p in paragraphes:
                     flow.append(Paragraph(echapper(inline(p)), STYLE_CITATION))
-                flow.append(Spacer(1, 2 * mm))
+                flow.append(Spacer(1, 1 * mm))
         elif genre == "table":
             flow.append(Spacer(1, 2 * mm))
-            flow.append(tableau_flowable(valeur, largeur_utile))
+            tableau = tableau_flowable(valeur, largeur_utile)
+            # Un tableau coupe en deux est illisible ; il demarre avec son titre.
+            tableau.keepWithNext = 0
+            flow.append(tableau)
             flow.append(Spacer(1, 4 * mm))
         elif genre == "enum":
             from reportlab.platypus import ListFlowable, ListItem
@@ -509,6 +630,30 @@ def construire_flowables(doc: BaseDocTemplate) -> list:
                     Paragraph(echapper(inline(item)), STYLE_PAR), leftIndent=12))
             flow.append(ListFlowable(liste, bulletType="1", leftIndent=14,
                                       bulletFontName="Sans-Bold", bulletFontSize=9))
+            flow.append(Spacer(1, 2 * mm))
+        elif genre == "verbatim":
+            contenu = valeur.strip("\n")
+            lignes = []
+            for l in contenu.splitlines():
+                l = (l.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                      .replace(" ", "&nbsp;"))
+                lignes.append(l if l.strip("&nbsp;") else "&nbsp;")
+            texte = "<br/>".join(lignes)
+            flow.append(Paragraph(texte, STYLE_MONO))
+        elif genre == "desc":
+            from reportlab.platypus import ListFlowable, ListItem
+
+            entrees = re.findall(r"\\item\[([^\]]*)\]", valeur)
+            morceaux = re.split(r"\\item\[[^\]]*\]", valeur)[1:]
+            liste = []
+            for etiquette, corps_item in zip(entrees, morceaux):
+                corps_item = " ".join(corps_item.split())
+                if not corps_item:
+                    continue
+                flow.append(Paragraph(
+                    f'<font name="Sans-Bold" size="9.6">{echapper(inline(etiquette))}</font>',
+                    STYLE_PAR))
+                flow.append(Paragraph(echapper(inline(corps_item)), STYLE_PAR))
             flow.append(Spacer(1, 2 * mm))
         elif genre == "texte":
             contenu = valeur.strip()
@@ -530,11 +675,11 @@ def construire_flowables(doc: BaseDocTemplate) -> list:
     return flow
 
 
-def pied_de_page(canvas, doc):
+def pied_de_page(canvas, doc, titre="Cap Mentor"):
     canvas.saveState()
     canvas.setFont("Sans", 7.6)
     canvas.setFillColor(GRIS)
-    canvas.drawString(doc.leftMargin, 12 * mm, "Cap Mentor — Manuel de réparation de l'environnement")
+    canvas.drawString(doc.leftMargin, 12 * mm, f"Cap Mentor — {titre}")
     canvas.drawRightString(A4[0] - doc.rightMargin, 12 * mm, f"page {doc.page}")
     canvas.setStrokeColor(colors.HexColor("#D8D8D8"))
     canvas.setLineWidth(0.4)
@@ -542,29 +687,47 @@ def pied_de_page(canvas, doc):
     canvas.restoreState()
 
 
-def main() -> int:
-    if not SOURCE.is_file():
-        print(f"ERREUR : {SOURCE} introuvable.", file=sys.stderr)
+def composer(cle: str) -> int:
+    source_nom, sortie_nom, titre = DOCUMENTS[cle]
+    source = ICI / source_nom
+    sortie = ICI / sortie_nom
+    if not source.is_file():
+        print(f"ERREUR : {source} introuvable.", file=sys.stderr)
         return 2
     enregistrer_polices()
 
     doc = BaseDocTemplate(
-        str(SORTIE),
+        str(sortie),
         pagesize=A4,
         leftMargin=20 * mm,
         rightMargin=20 * mm,
         topMargin=18 * mm,
         bottomMargin=22 * mm,
-        title="Cap Mentor — Manuel de réparation de l'environnement",
+        title=f"Cap Mentor — {titre}",
         author="Cap Mentor",
-        subject="Les huit pannes rencontrées, et la commande qui les répare",
+        subject="Document de travail",
     )
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="corps")
-    doc.addPageTemplates([PageTemplate(id="base", frames=[frame], onPage=pied_de_page)])
+    doc.addPageTemplates([PageTemplate(
+        id="base", frames=[frame],
+        onPage=lambda c, d: pied_de_page(c, d, titre))])
 
-    flow = construire_flowables(doc)
+    flow = construire_flowables(doc, source)
     doc.build(flow)
-    print(f"OK {SORTIE} ({SORTIE.stat().st_size // 1024} Ko)")
+    print(f"OK {sortie} ({sortie.stat().st_size // 1024} Ko)")
+    return 0
+
+
+def main() -> int:
+    demandes = sys.argv[1:] or list(DOCUMENTS)
+    inconnus = [d for d in demandes if d not in DOCUMENTS]
+    if inconnus:
+        print(f"Document inconnu : {inconnus}. Choix : {list(DOCUMENTS)}", file=sys.stderr)
+        return 2
+    for cle in demandes:
+        code = composer(cle)
+        if code != 0:
+            return code
     return 0
 
 
