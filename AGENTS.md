@@ -96,7 +96,14 @@ régional, national, contrôle), `session_year`, `resource`, `attempt`, `mastery
   derrière `LlmClient`, `SttClient`, `TtsClient`.
 - **Observabilité** : Sentry (erreurs + traces), Laravel Pulse, logs structurés
   JSON, traçage LLM (Langfuse auto-hébergé ou équivalent).
-- **Tests** : Pest 3 (unit/feature), Playwright (E2E parcours critiques),
+- **Conteneur `laravel.test`** : l'image Sail n'embarque ni Composer v2 ni
+  `docker compose` v2. Le warning au démarrage
+  (« failed to resolve dockerComposeBinary… Docker Compose is configured to
+  build using Bake, but buildx isn't installed ») est **normal et sans effet** :
+  le build se fait côté hôte. Ne jamais lancer `sail composer …` sans Composer
+  installé dans le conteneur — utiliser `sail bin …`, `sail artisan …`, ou
+  installer Composer avec `sail root-shell` si le besoin est confirmé.
+- **Tests** : Pest 4 (unit/feature), Playwright (E2E parcours critiques),
   `promptfoo` (évals IA en CI).
 
 Toute déviation doit être justifiée dans une ADR (`docs/adr/NNNN-*.md`) et

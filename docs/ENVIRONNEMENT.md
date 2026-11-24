@@ -324,3 +324,41 @@ bash scripts/activer-pgvector.sh
 
 Le script vérifie lui-même que `pgsql` tourne, active l'extension, puis relit
 `pg_extension` et refuse de conclure si l'image n'est pas pgvector.
+
+---
+
+## 10. Ce que Laravel 13 ne fournit plus
+
+`laravel/laravel`, branche **13.x**, `composer.json` réel :
+
+```json
+"require":     { "php": "^8.3", "laravel/framework": "^13.17", "laravel/tinker": "^3.0" },
+"require-dev": { "fakerphp/faker", "laravel/pail", "laravel/pao", "laravel/pint",
+                 "mockery/mockery", "nunomaduro/collision", "phpunit/phpunit": "^12.5.12" }
+```
+
+Il n'y a **ni Pest, ni Breeze, ni Fortify**. `sail pest` échoue donc sur une
+installation neuve.
+
+| Besoin | Commande |
+|---|---|
+| Tests | `bash scripts/installer-pest.sh` |
+| Auth | `./vendor/bin/sail composer require laravel/breeze --dev` |
+
+### Pest 4, pas Pest 3
+
+`AGENTS.md` annonçait Pest 3 : c'était faux pour cette stack. `pestphp/pest`
+branche **3.x** exige `phpunit/phpunit ^11.5.56`, or Laravel 13 impose
+`^12.5.12`. La branche **4.x** exige `^12.5.33` — compatible. Corrigé dans
+`AGENTS.md`, `docs/ROADMAP.md` et `docs/BRIEF-CODEX-01.md`.
+
+### Le warning `docker-compose` dans `laravel.test` est normal
+
+```
+! laravel.test  Warning
+WARN[0100] Docker Compose is configured to build using Bake, but buildx isn't installed
+```
+
+L'image Sail n'embarque ni Composer v2 ni le plugin `docker compose` v2. Ce
+warning concerne cette absence **à l'intérieur du conteneur** et n'a aucun
+effet sur le build, qui se déroule côté hôte. **Ne pas installer buildx.**
