@@ -56,10 +56,21 @@ else
 fi
 
 say "4. Conteneurs"
+MANQUANTS=""
 if [[ "$DOCKER_OK" == "1" ]]; then
+  EN_LIGNE="$(docker compose ps --services --status running 2>/dev/null || true)"
   docker compose ps 2>/dev/null || true
+  for svc in laravel.test pgsql redis; do
+    printf '%s\n' "$EN_LIGNE" | grep -qx "$svc" || MANQUANTS="$MANQUANTS $svc"
+  done
+  if [[ -z "$MANQUANTS" ]]; then
+    echo "  ✅ 3 services en ligne (laravel.test, pgsql, redis)"
+  else
+    echo "  ⚠️  services non demarres :$MANQUANTS"
+    echo "     Lance : ./vendor/bin/sail up -d"
+  fi
 else
-  echo "  ⏭"
+  echo "  ⏭  sans demon Docker, impossible a verifier"
 fi
 
 say "5. pgvector dans PostgreSQL"
@@ -69,9 +80,18 @@ elif docker compose exec -T pgsql psql -U sail -d laravel -tAc \
    "SELECT extversion FROM pg_extension WHERE extname='vector';" 2>/dev/null | grep -qE '^[0-9]'; then
   echo "  ✅ extension vector installée"
 else
-  echo "  ⚠️  extension vector absente. Après 'sail up -d' :"
+  echo "  ⚠️  extension vector absente." 
   echo "     bash scripts/activer-pgvector.sh"
 fi
 
 say "Verdict"
-[[ "$KO" == "0" ]] && echo "  ✅ Sail opérationnel" || echo "  ❌ Voir les ❌ ci-dessus"
+if [[ "$KO" != "0" ]]; then
+  echo "  ❌ Voir les ❌ ci-dessus"
+elif [[ "$DOCKER_OK" != "1" ]]; then
+  echo "  ⏭  configuration OK, mais demon Docker injoignable : rien n'a pu etre demarre"
+elif [[ -n "$MANQUANTS" ]]; then
+  echo "  ✅ Configuration Sail valide"
+  echo "  ⚠️  mais les conteneurs ne tournent pas encore : ./vendor/bin/sail up -d"
+else
+  echo "  ✅ Sail opérationnel (configure ET demarre)"
+fi
