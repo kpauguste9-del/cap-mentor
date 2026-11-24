@@ -33,7 +33,20 @@ for f in artisan composer.json app routes config; do
   if [[ -e "$f" ]]; then echo "  ✅ $f"; else echo "  ❌ MANQUE : $f"; KO=1; fi
 done
 
-say "4. .gitignore : nos règles, et pas celles de Laravel ?"
+say "4. CLAUDE.md neutralisé ?"
+if [[ ! -f CLAUDE.md ]]; then
+  echo "  ⚠️  CLAUDE.md absent (Laravel 13 le génère : il reviendra à la réinstallation)"
+elif grep -q '<laravel-boost-guidelines>' CLAUDE.md; then
+  echo "  ❌ CLAUDE.md contient encore le bloc laravel-boost-guidelines"
+  echo "     Il demande d'installer PHP via 'curl | bash' et de lancer"
+  echo "     'php artisan boost:install', qui ÉCRASE AGENTS.md."
+  echo "     Remède : git checkout -- CLAUDE.md"
+  KO=1
+else
+  echo "  ✅ CLAUDE.md neutralisé (aucune instruction exécutable)"
+fi
+
+say "5. .gitignore : nos règles, et pas celles de Laravel ?"
 if [[ ! -f .gitignore ]]; then
   echo "  ❌ .gitignore absent"
   KO=1
@@ -49,19 +62,19 @@ else
   echo "  ✅ .gitignore sans '/.codex', et .codex/config.toml reste suivi"
 fi
 
-say "5. Résidus à nettoyer ?"
+say "6. Résidus à nettoyer ?"
 if [[ -d .laravel-bootstrap ]]; then
   echo "  ⚠️  .laravel-bootstrap/ existe encore : rm -rf .laravel-bootstrap"
 else
   echo "  ✅ aucun résidu"
 fi
 
-say "6. Propriété des fichiers"
+say "7. Propriété des fichiers"
 N="$(find . -path ./.git -prune -o ! -user "$USER" -print 2>/dev/null | wc -l | tr -d ' ')"
 if [[ "$N" == "0" ]]; then echo "  ✅ tout appartient à $USER"
 else echo "  ⚠️  $N fichiers n'appartiennent pas à $USER → bash scripts/reparer-proprietaire.sh"; fi
 
-say "7. Versions"
+say "8. Versions"
 printf '  Laravel : '; grep -m1 '"laravel/framework"' composer.json | sed 's/.*: *"//;s/".*//' || echo "?"
 printf '  PHP requis : '; grep -m1 '"php"' composer.json | sed 's/.*: *"//;s/".*//' || echo "?"
 

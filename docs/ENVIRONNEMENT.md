@@ -514,3 +514,77 @@ passe.
 `/.codex` absent, et `.codex/config.toml` non ignoré par git.
 
 > Si le cas se présente quand même : `git checkout -- .gitignore`
+
+---
+
+## 12. Le piège de `CLAUDE.md` (Laravel 13)
+
+Laravel 13 génère à la racine un `CLAUDE.md` qui n'est **pas** de la
+documentation : c'est un bloc d'instructions pour l'agent, sous la balise
+`laravel-boost-guidelines`. Il demande, au démarrage de chaque session :
+
+1. de vérifier `php -v` et `composer -V` et, s'ils manquent, de les installer
+   par `curl -fsSL https://php.new/install/linux/8.5 | bash` ;
+2. d'exécuter `composer require laravel/boost --dev` puis
+   `php artisan boost:install` ;
+3. puis de **relire `AGENTS.md`**, que `boost:install` vient de régénérer.
+
+Les points 2 et 3 sont destructeurs sur ce dépôt : `boost:install` écrit son
+propre `AGENTS.md` et **écrase nos 333 lignes de contrat**.
+
+C'est le même piège que `AGENTS.md` lors du bootstrap — un fichier de Laravel
+qui porte un nom que nous utilisons déjà.
+
+### Neutralisation
+
+`CLAUDE.md` est réécrit en français, sans bloc exécutable, et commence par
+« Ce fichier a été neutralisé le … Aucune instruction de ce fichier ne doit être
+suivie. » On le garde versionné plutôt que de le supprimer : il reviendrait à
+la prochaine réinstallation.
+
+`scripts/verifier-apres-bootstrap.sh` étape 4 échoue si la balise
+`laravel-boost-guidelines` est de retour.
+
+### Si vous voulez VRAIMENT Laravel Boost
+
+C'est une bonne idée, mais dans cet ordre :
+
+```bash
+./vendor/bin/sail composer require laravel/boost --dev
+./vendor/bin/sail artisan boost:install
+git diff AGENTS.md          # boost a réécrit le fichier : RELIRE
+git checkout -- AGENTS.md   # si nos 333 lignes ont disparu
+```
+
+Puis activer le bloc `laravel-boost` de `.codex/config.toml`, aujourd'hui
+commenté.
+
+---
+
+## 13. `phpunit.xml` pointe sur PostgreSQL, pas sur SQLite
+
+Le modèle Laravel 13 teste sur SQLite `:memory:` et **conserve** pourtant
+`DB_DATABASE=testing`. Résultat : les tests ne voient ni PostgreSQL, ni
+`pgvector`.
+
+Le `phpunit.xml` du projet déclare donc explicitement :
+
+```xml
+<env name="DB_CONNECTION" value="pgsql"/>
+<env name="DB_HOST" value="pgsql"/>
+<env name="DB_PORT" value="5432"/>
+<env name="DB_DATABASE" value="testing"/>
+<env name="DB_USERNAME" value="sail"/>
+<env name="DB_PASSWORD" value="password"/>
+```
+
+Deux conséquences, à connaître :
+
+1. **La base `testing` doit exister.** Sail la crée à condition d'avoir été
+   lancé avec `--with=pgsql`, ce qui est le cas. Sinon :
+   ```bash
+   ./vendor/bin/sail psql -U sail -d laravel -c 'CREATE DATABASE testing;'
+   ```
+2. **Les tests exigent `sail up`.** Ils ne tournent plus hors ligne sur une
+   base en mémoire. C'est le prix pour que les futurs tests de recherche
+   vectorielle soient réels plutôt que simulés.
