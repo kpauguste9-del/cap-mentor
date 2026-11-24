@@ -45,9 +45,16 @@ echo "  chown terminé"
 
 # --- Nettoyage du squelette résiduel --------------------------------------
 if [[ -d .laravel-bootstrap ]]; then
-  say "Suppression du dossier temporaire .laravel-bootstrap"
-  rm -rf .laravel-bootstrap
-  echo "  supprimé"
+  if [[ -f .laravel-bootstrap/artisan && -f .laravel-bootstrap/composer.json ]]; then
+    say "ATTENTION : .laravel-bootstrap/ contient un squelette Laravel COMPLET"
+    echo "  On ne le supprime pas : il n'a pas encore été déplacé à la racine."
+    echo "  Lance : bash scripts/bootstrap-laravel.sh   (il reprendra, sans re-télécharger)"
+    SKIP_CLEAN=1
+  else
+    say "Suppression du dossier temporaire .laravel-bootstrap (incomplet)"
+    rm -rf .laravel-bootstrap
+    echo "  supprimé"
+  fi
 fi
 
 # --- Restauration des documents (au cas où) -------------------------------
@@ -65,9 +72,14 @@ rm -rf "$SAVE"
 say "Vérification"
 if [[ -f artisan && -f composer.json ]]; then
   echo "  ✅ Laravel est bien installé à la racine (artisan + composer.json)"
+elif [[ -f .laravel-bootstrap/artisan && -f .laravel-bootstrap/composer.json ]]; then
+  echo "  ✅ Laravel est complet, mais encore dans .laravel-bootstrap/"
+  echo "     Rien à re-télécharger. Lance :"
+  echo "       bash scripts/bootstrap-laravel.sh"
+  echo "     (il détecte le squelette et le déplace sans retélécharger)"
 else
-  echo "  ⚠️  Laravel incomplet : artisan ou composer.json manque."
-  echo "     Relance : bash scripts/bootstrap-laravel.sh"
+  echo "  ⚠️  Laravel absent. Lance :"
+  echo "       bash scripts/bootstrap-laravel.sh"
 fi
 
 say "Prochaine étape"

@@ -64,25 +64,41 @@ fi
 
 # --- 1. Sauvegarde des fichiers du dépôt qui risquent d'être écrasés -------
 SAVE="$(mktemp -d)"
-trap 'rm -rf "$SAVE" "$ROOT/$TMP"' EXIT
+# IMPORTANT : on ne supprime PAS $TMP à la sortie. Si le script échoue après
+# la création du squelette, le travail (le téléchargement) doit être reprenable.
+# Le nettoyage n'a lieu qu'après la remontée réussie.
+trap 'rm -rf "$SAVE"; if [[ -d "$ROOT/$TMP" && -f "$ROOT/$TMP/artisan" && -f "$ROOT/artisan" ]]; then rm -rf "$ROOT/$TMP"; fi' EXIT
 for f in .gitignore README.md; do
   [[ -f "$f" ]] && cp -a "$f" "$SAVE/"
 done
 say "Sauvegarde temporaire : $SAVE"
 
 # --- 2. Création du squelette via Docker -----------------------------------
+if [[ -f "$TMP/artisan" && -f "$TMP/composer.json" ]]; then
+  say "Squelette déjà présent dans $TMP/ : on reprend sans re-télécharger"
+else
 say "Création du squelette Laravel (téléchargement des images au premier run)"
 docker run --rm \
   -u "$(id -u):$(id -g)" \
   -e COMPOSER_HOME=/tmp/composer \
   -v "$ROOT":/app -w /app composer:2 \
   create-project laravel/laravel "$TMP" --prefer-dist --ignore-platform-reqs
+fi
 
 # --- 3. Sécurité : aucun .git imbriqué ------------------------------------
 rm -rf "$TMP/.git"
 
+# --- 3 bis. Le squelette est-il complet ? ---------------------------------
+if [[ ! -f "$TMP/artisan" || ! -f "$TMP/composer.json" ]]; then
+  echo "ERREUR : $TMP/artisan ou composer.json manquant." >&2
+  echo "         Le squelette n'est pas complet. Dossier conservé :" >&2
+  echo "           $ROOT/$TMP" >&2
+  echo "         Relance ce script : il reprendra sans re-télécharger." >&2
+  exit 1
+fi
+
 # --- 4. Remontée du contenu à la racine -----------------------------------
-say "Déplacement du squelette à la racine"
+say "Déplacement du squelette à la racine (mv, jamais rm)"
 shopt -s dotglob nullglob
 mv "$TMP"/* .
 shopt -u dotglob nullglob
