@@ -89,10 +89,34 @@ directement — PHP n'est pas forcément installé sur l'hôte.
 Ce que la Phase A demande donc réellement :
 
 - Configurer **Pint** (preset `laravel`) et **PHPStan niveau 6**.
-  Un piège connu : `phpstan/phpstan` et `larastan/larastan` n'existent pas
-  encore pour Laravel 13 au moment de ce brief. **Vérifie leurs contraintes
-  avant de les installer** ; s'ils sont incompatibles, signale-le et propose
-  une alternative (ex. `phpstan` seul sur `app/Modules/`) au lieu de forcer.
+
+  `larastan/larastan` **est** compatible Laravel 13 : la branche 3.x courante
+  (`v3.15.0`) déclare `illuminate/support ^11.44.2 || ^12.4.1 || ^13`, et le
+  projet a `laravel/framework` **13.43.0**. Aucun contournement nécessaire.
+
+  ```bash
+  ./vendor/bin/sail composer require larastan/larastan --dev
+  ```
+
+  Puis `phpstan.neon` :
+
+  ```neon
+  includes:
+      - vendor/larastan/larastan/extension.neon
+
+  parameters:
+      level: 6
+      paths:
+          - app
+      excludePaths:
+          - app/Http/Middleware/*.php
+  ```
+
+  Et dans `composer.json`, un script `analyse` pour que la CI et toi lanciez la
+  même chose : `./vendor/bin/sail composer analyse`.
+
+  ⚠️ Ne descends pas le niveau 6 pour faire passer la CI. Si un fichier résiste
+  légitimement, mets un `ignoreErrors` **commenté** avec la raison.
 - Vérifier que `.env.example` est complet (PostgreSQL + Redis, aucune valeur
   secrète) et que `phpunit.xml` est cohérent avec la stack.
   ⚠️ `phpunit.xml` du modèle Laravel 13 pointe sur **SQLite `:memory:`** : les

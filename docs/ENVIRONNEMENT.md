@@ -588,3 +588,36 @@ Deux conséquences, à connaître :
 2. **Les tests exigent `sail up`.** Ils ne tournent plus hors ligne sur une
    base en mémoire. C'est le prix pour que les futurs tests de recherche
    vectorielle soient réels plutôt que simulés.
+
+---
+
+## 14. Les tests n'ont pas encore touché la base
+
+`tests/Unit/ExampleTest.php` teste `true === true`, et
+`tests/Feature/ExampleTest.php` fait un `GET /` sur `welcome.blade.php`, qui
+n'interroge aucune table. **Les deux tests passent que la base `testing`
+existe ou non.**
+
+Preuve que la chaîne PostgreSQL fonctionne réellement :
+
+```bash
+./vendor/bin/sail artisan migrate --database=pgsql
+./vendor/bin/sail artisan db:show
+./vendor/bin/sail psql -U sail -d laravel -c '\l'
+```
+
+Et pour vérifier que la base `testing` existe :
+
+```bash
+./vendor/bin/sail psql -U sail -d laravel -tAc \
+  "SELECT 1 FROM pg_database WHERE datname='testing';"
+```
+
+`1` = elle existe. Vide = à créer :
+
+```bash
+./vendor/bin/sail psql -U sail -d laravel -c 'CREATE DATABASE testing;'
+```
+
+`phpunit.xml` la pointe désormais (voir §13). Le premier test qui utilisera
+`RefreshDatabase` prouvera que tout est branché — pas avant.
