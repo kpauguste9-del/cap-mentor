@@ -178,6 +178,13 @@ et non le premier ?* Sinon, applique l'ADR.
 **Mission :** suis `docs/BRIEF-CODEX-01.md` à la lettre, en commençant par la
 Phase A. Aucune voix dans cette mission — le moteur de simulation en texte.
 
+**L'environnement est DÉJÀ construit** : Laravel 13.43.0, PHP 8.5.13,
+PostgreSQL 17 + pgvector 0.8.7, Redis, Pest 5.3.7, dans trois conteneurs Sail.
+**Ne lance jamais `composer create-project`**, ne réinstalle ni Sail ni Pest.
+Toutes les commandes passent par Sail : `./vendor/bin/sail artisan …`,
+`./vendor/bin/sail pest`, `./vendor/bin/sail composer …`. Si un conteneur est
+arrêté, c'est `./vendor/bin/sail up -d`, et rien d'autre.
+
 **Avant d'écrire du code, réponds par :** (a) ta lecture en 5 lignes, (b) le
 plan de fichiers, (c) tes questions bloquantes.
 

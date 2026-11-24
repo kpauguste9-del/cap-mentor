@@ -48,15 +48,51 @@ Démarrage de Codex sur le dépôt : `docs/GUIDE-DEMARRER-CODEX.md`.
 | **Paliers en données** | ajouter un palier sans migration |
 | **Aucun déblocage** | le professeur choisit sa difficulté |
 
-## 4. La prochaine action
+## 4. L'environnement est construit (2026-11-24)
 
-**Lancer la Mission 01 (Phase A) dans Codex.** Elle est 100 % texte et ne dépend
-d'aucun test vocal, d'aucune clé API, d'aucun serveur MCP.
+| Composant | Version | Conteneur |
+|---|---|---|
+| Laravel | 13.43.0 | `cap-mentor-laravel.test-1` |
+| PHP | 8.5.13 | |
+| PostgreSQL | 17 + **pgvector 0.8.7** | `cap-mentor-pgsql-1` |
+| Redis | 7 | `cap-mentor-redis-1` |
+| Pest / PHPUnit | 5.3.7 / 13.4.7 | |
 
-Le prompt à coller est à la fin de `docs/GUIDE-DEMARRER-CODEX.md` §« Le lancement
-de Codex — le bon message ».
+**Ne jamais relancer `composer create-project` : le squelette est en place.**
 
-## 5. Où est archivé le reste
+Les deux contrôles, à lancer avant de coder quoi que ce soit :
+
+```bash
+bash scripts/verifier-apres-bootstrap.sh
+bash scripts/verifier-sail.sh
+```
+
+## 5. La prochaine action
+
+**Versionner le squelette, puis lancer la Mission 01 dans Codex.**
+
+```bash
+cd ~/cap-mentor
+./vendor/bin/sail up -d
+git add -A
+git status --short | head -20        # relire AVANT de committer
+git commit -m "chore: squelette Laravel 13.43.0 (Sail, PG17+pgvector, Pest 5)"
+git push origin arena/79f4a454-cap-mentor
+```
+
+Puis, dans Codex :
+
+```bash
+codex
+```
+
+et coller le contenu de `docs/BRIEF-CODEX-01.md` à partir de la ligne
+`# MISSION 01`.
+
+La mission est 100 % texte : aucune clé API, aucun serveur MCP, aucun test
+vocal. La voix viendra en mission 02.
+
+## 6. Où est archivé le reste
 
 `docs/archive/` contient ce qui n'est plus actif : les 12 anciennes skills, les
 tests STT darija (protocole et résultat), l'audit des skills, et l'ancien zip.
