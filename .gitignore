@@ -1,28 +1,64 @@
+# ---------------------------------------------------------------------------
 # Secrets — jamais versionnés
+# ---------------------------------------------------------------------------
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 auth.json
+/storage/*.key
 
+# ---------------------------------------------------------------------------
 # Artefacts générés par Laravel Boost (régénérés par boost:install / boost:update)
+# ---------------------------------------------------------------------------
 .mcp.json
 boost.json
 .ai/rules/*.generated.md
 
+# ---------------------------------------------------------------------------
 # Configuration locale de Codex (mémoire, sessions, journaux)
+# ATTENTION : on ne peut PAS écrire `/.codex` ici — le modèle Laravel 13
+# l'ignore en bloc et cela masquerait `.codex/config.toml`, qui doit être
+# versionné. On cible donc les seuls fichiers volatils, un par un.
+# ---------------------------------------------------------------------------
 .codex/memory.json
 .codex/sessions/
 .codex/log/
 
+# ---------------------------------------------------------------------------
 # Données de test / résultats d'éval
+# ---------------------------------------------------------------------------
 results/
 evals/**/output/
 *.sqlite
 *.dump
 
+# ---------------------------------------------------------------------------
 # Node / PHP
+# ---------------------------------------------------------------------------
 node_modules/
 vendor/
 .DS_Store
+*.log
+
+# ---------------------------------------------------------------------------
+# Laravel — repris du modèle laravel/laravel 13.x
+# ---------------------------------------------------------------------------
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/pail
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db

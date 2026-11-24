@@ -429,3 +429,65 @@ effet sur `exec`.
 Les scripts du dépôt sourcent `scripts/lib/compose-env.sh`, qui exporte
 `APP_PORT`, `APP_SERVICE`, `APP_USER`, `DB_PORT`, `WWWUSER`, `WWWGROUP` avec
 les mêmes valeurs par défaut que Sail. La sortie reste propre.
+
+---
+
+## 11. État final vérifié (2026-11-24)
+
+| Composant | Version | Preuve |
+|---|---|---|
+| Laravel | 13.43.0 | `sail artisan --version` |
+| PHP | 8.5.13 (cli, NTS) | `sail php -v` |
+| PostgreSQL | 17 + **pgvector 0.8.7** | `bash scripts/activer-pgvector.sh` |
+| Redis | conteneur `cap-mentor-redis-1` | `docker compose ps` |
+| Sail | 1.71.0 | `composer show laravel/sail` |
+| Pest | **5.3.7** | `sail bin pest --version` |
+| PHPUnit | **13.4.7** | `sail bin phpunit --version` |
+| `laravel/pao` | 1.1.6 | conservé (sortie de test lisible par Codex) |
+
+### `tests/Pest.php` n'existe pas encore
+
+`laravel/laravel` 13.x ne livre que deux tests **en classes PHPUnit**
+(`tests/Unit/ExampleTest.php`, `tests/Feature/ExampleTest.php`), pas de
+`tests/Pest.php`. Ces deux tests passent quand même : Pest exécute les classes
+PHPUnit telles quelles.
+
+Mais tout test Pest **en closure** aura besoin de ce fichier, qui branche Pest
+sur `Tests\TestCase` :
+
+```php
+uses(Tests\TestCase::class)->in('Feature');
+```
+
+Le stub officiel est dans `pestphp/pest-plugin-laravel`, dossier
+`stubs/Laravel/Pest.php`. À installer avec `pest-plugin-laravel` en Phase B,
+ou à écrire à la main dès le premier test Pest.
+
+### `phpunit.xml` teste sur SQLite, pas sur PostgreSQL
+
+Le modèle Laravel 13 déclare :
+
+```xml
+<env name="DB_CONNECTION" value="sqlite"/>
+<env name="DB_DATABASE" value=":memory:"/>
+```
+
+Les tests ne touchent donc **pas** le PostgreSQL du compose. C'est rapide et
+c'est le défaut de Laravel, mais **les tests qui utilisent pgvector
+échoueront** : l'extension `vector` n'existe pas dans SQLite. Le jour où un
+test touche à la recherche vectorielle, il faudra une suite dédiée qui pointe
+sur `pgsql` (base de test séparée), pas `:memory:`.
+
+### `/.codex` ne doit pas être ignoré
+
+Le `.gitignore` du modèle Laravel 13 contient `/.codex`. Recopié tel quel, il
+masquerait `.codex/config.toml`, c'est-à-dire la configuration Codex du projet.
+Le `.gitignore` de Cap Mentor cible donc les seuls fichiers volatils
+(`.codex/memory.json`, `.codex/sessions/`, `.codex/log/`) et laisse
+`config.toml` versionné.
+
+Vérification :
+
+```bash
+git check-ignore -v .codex/config.toml   # doit ne rien afficher
+```
