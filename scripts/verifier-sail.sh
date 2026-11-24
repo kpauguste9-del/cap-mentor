@@ -6,6 +6,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+
+# Sans WWWUSER/WWWGROUP, compose affiche deux WARN inutiles (cf. bin/sail).
+# shellcheck source=scripts/lib/compose-env.sh
+source scripts/lib/compose-env.sh
+
 KO=0
 
 say "0. Acces au demon Docker"

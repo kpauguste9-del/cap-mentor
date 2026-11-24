@@ -362,3 +362,27 @@ WARN[0100] Docker Compose is configured to build using Bake, but buildx isn't in
 L'image Sail n'embarque ni Composer v2 ni le plugin `docker compose` v2. Ce
 warning concerne cette absence **à l'intérieur du conteneur** et n'a aucun
 effet sur le build, qui se déroule côté hôte. **Ne pas installer buildx.**
+
+### Les `WARN WWWGROUP / WWWUSER` ne sont pas une panne
+
+```
+WARN[0000] The "WWWGROUP" variable is not set. Defaulting to a blank string.
+WARN[0000] The "WWWUSER" variable is not set. Defaulting to a blank string.
+```
+
+`bin/sail` exporte ces variables avant d'appeler `docker compose` (lignes
+146-151, v1.71.0) :
+
+```bash
+export WWWUSER=${WWWUSER:-$UID}
+export WWWGROUP=${WWWGROUP:-$(id -g)}
+```
+
+Un script qui appelle `docker compose` **directement** — sans passer par
+`sail` — ne les définit pas, et compose prévient. Les valeurs ne servent qu'au
+`build` (propriétaire des fichiers dans le conteneur) ; elles n'ont aucun
+effet sur `exec`.
+
+Les scripts du dépôt sourcent `scripts/lib/compose-env.sh`, qui exporte
+`APP_PORT`, `APP_SERVICE`, `APP_USER`, `DB_PORT`, `WWWUSER`, `WWWGROUP` avec
+les mêmes valeurs par défaut que Sail. La sortie reste propre.

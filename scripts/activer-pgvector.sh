@@ -20,6 +20,10 @@ cd "$ROOT"
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
+# Sans WWWUSER/WWWGROUP, compose affiche deux WARN inutiles (cf. bin/sail).
+# shellcheck source=scripts/lib/compose-env.sh
+source scripts/lib/compose-env.sh
+
 COMPOSE=""
 for c in compose.yaml compose.yml docker-compose.yaml docker-compose.yml; do
   if [[ -f "$c" ]]; then COMPOSE="$c"; break; fi
