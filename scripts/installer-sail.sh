@@ -30,16 +30,43 @@ cat > docker/pgsql/Dockerfile <<'DOCKER'
 FROM pgvector/pgvector:pg17
 DOCKER
 python3 - <<'PY'
-import re, pathlib
-p = pathlib.Path('docker-compose.yml')
-s = p.read_text()
-# remplace l'image pgsql par un build local
-s2 = re.sub(r'(pgsql:\n(?:.*\n)*?\s+)image:\s*\S+',
-            r'\1build:\n      context: ./docker/pgsql', s, count=1)
-if s2 == s:
-    print("  ⚠️  docker-compose.yml : bloc pgsql non reconnu, édite 'image:' à la main")
-else:
-    p.write_text(s2); print("  ✅ docker-compose.yml : pgsql utilise ./docker/pgsql")
+# Remplacement ligne par ligne du bloc `pgsql:` de docker-compose.yml.
+# Pas de regex : l'indentation d'un YAML doit etre preservee a l'identique.
+import pathlib, sys
+
+path = pathlib.Path('docker-compose.yml')
+lines = path.read_text().splitlines(keepends=True)
+
+out, in_pgsql, done = [], False, False
+for line in lines:
+    stripped = line.strip()
+
+    # entree dans le service pgsql (indentation 4, non commente)
+    if stripped == 'pgsql:' and line.startswith('    ') and not line.startswith('     '):
+        in_pgsql = True
+        out.append(line)
+        continue
+
+    # sortie du service : une autre cle a l'indentation 4
+    if in_pgsql and line[:4] == '    ' and line[4:5] not in (' ', '\n', ''):
+        in_pgsql = False
+
+    if in_pgsql and not done and stripped.startswith('image:'):
+        indent = line[:len(line) - len(line.lstrip())]
+        out.append(f"{indent}build:\n{indent}    context: ./docker/pgsql\n")
+        done = True
+        continue
+
+    out.append(line)
+
+if not done:
+    print("  ⚠️  bloc 'pgsql:' ou 'image:' introuvable.")
+    print("      Edite docker-compose.yml a la main : remplace la ligne image: de")
+    print("      pgsql par 'build: { context: ./docker/pgsql }'.")
+    sys.exit(0)
+
+path.write_text(''.join(out))
+print("  ✅ docker-compose.yml : pgsql construit depuis ./docker/pgsql")
 PY
 
 say "Terminé"

@@ -209,3 +209,23 @@ Laravel « 13.x » non vérifiée. La réalité est Laravel 13.43.0 et PHP 8.5.1
 > ```
 > Il vérifie que `AGENTS.md` contient bien « Cap Mentor », que les documents et
 > les ADR sont intacts, et qu'aucun fichier n'appartient à root.
+
+---
+
+## 8. Vérifier Sail
+
+Après `bash scripts/installer-sail.sh` :
+
+```bash
+bash scripts/verifier-sail.sh
+```
+
+Il contrôle : les fichiers Sail, que le service `pgsql` construit bien depuis
+`./docker/pgsql` (et non une image `postgres:17` nue), la validité du compose
+(`docker compose config`), les conteneurs, et la présence de l'extension
+`vector`.
+
+> **Le `docker-compose.yml` est réécrit ligne par ligne, jamais par regex.**
+> Une regex avait produit `context:` décalé de 6 espaces au lieu de 12 : YAML
+> invalide, Sail refuse de démarrer. L'indentation d'un YAML se copie, elle ne
+> se devine pas.
