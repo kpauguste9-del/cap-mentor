@@ -107,6 +107,12 @@ régional, national, contrôle), `session_year`, `resource`, `attempt`, `mastery
 - **Tests** : Pest 5 (unit/feature), Playwright (E2E parcours critiques),
   `promptfoo` (évals IA en CI).
 
+> **Avant d'écrire du code, lire `docs/REGLES-DEV.md`.** Les 14 règles
+> qu'il contient viennent d'échecs réels de ce dépôt (nom de fichier codé
+> en dur, conflit de dépendances non vérifié, script jamais exécuté,
+> « vert » conclu depuis un test qui ne touche pas la cible). Chacune a
+> coûté du temps une première fois.
+
 Toute déviation doit être justifiée dans une ADR (`docs/adr/NNNN-*.md`) et
 approuvée avant implémentation. Une déviation non documentée est un bug.
 

@@ -92,7 +92,17 @@ et coller le contenu de `docs/BRIEF-CODEX-01.md` à partir de la ligne
 La mission est 100 % texte : aucune clé API, aucun serveur MCP, aucun test
 vocal. La voix viendra en mission 02.
 
-## 6. Quand quelque chose casse
+## 6. Les règles, si tu délègues à une IA
+
+| Fichier | À qui |
+|---|---|
+| `docs/REGLES-DEV.md` | les 14 règles, chacune née d'un échec réel de ce dépôt |
+| `docs/PROMPTS-IA.md` | quatre prompts prêts à coller (contexte, avant push, après échec, version courte) |
+
+**Si un agent doit lire un seul fichier avant de coder, c'est
+`docs/REGLES-DEV.md`.**
+
+## 7. Quand quelque chose casse
 
 Une seule page : **`docs/REPARATIONS.md`** — les huit pannes déjà rencontrées,
 chacune avec son symptôme exact, sa cause vérifiée, la commande qui répare et la
@@ -110,7 +120,7 @@ Et le réflexe qui évite 80 % des problèmes : **les conteneurs s'arrêtent qua
 machine se met en veille.** `Sail is not running.` ne veut pas dire que c'est
 cassé.
 
-## 7. Où est archivé le reste
+## 8. Où est archivé le reste
 
 `docs/archive/` contient ce qui n'est plus actif : les 12 anciennes skills, les
 tests STT darija (protocole et résultat), l'audit des skills, et l'ancien zip.
