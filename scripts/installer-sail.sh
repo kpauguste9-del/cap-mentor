@@ -79,9 +79,9 @@ Prochaines étapes :
   ./vendor/bin/sail artisan migrate
   ./vendor/bin/sail pest
 
-Puis vérifier pgvector :
+Puis activer pgvector :
 
-  ./vendor/bin/sail psql -U sail -d laravel -c "CREATE EXTENSION IF NOT EXISTS vector;"
+  bash scripts/activer-pgvector.sh
 
 Contrôle global :
 

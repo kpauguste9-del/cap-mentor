@@ -70,7 +70,7 @@ elif docker compose exec -T pgsql psql -U sail -d laravel -tAc \
   echo "  ✅ extension vector installée"
 else
   echo "  ⚠️  extension vector absente. Après 'sail up -d' :"
-  echo "     ./vendor/bin/sail psql -U sail -d laravel -c 'CREATE EXTENSION IF NOT EXISTS vector;'"
+  echo "     bash scripts/activer-pgvector.sh"
 fi
 
 say "Verdict"

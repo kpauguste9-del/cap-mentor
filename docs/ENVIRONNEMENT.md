@@ -294,3 +294,33 @@ docker info                     # doit afficher « Server Version: … »
 
 Le groupe `docker` n'est lu qu'à l'ouverture de session : sans reconnexion,
 `docker` continue de refuser l'accès même après un `usermod` réussi.
+
+### `sail psql -c "..."` n'exécute pas le SQL
+
+Piège du binaire Sail (v1.71.0, branche `elif [ "$1" == "psql" ]`) :
+
+```bash
+ARGS+=(pgsql bash -c)
+ARGS+=("PGPASSWORD=\${PGPASSWORD} psql -U \${POSTGRES_USER} \${POSTGRES_DB}")
+```
+
+`docker compose exec pgsql bash -c "<commande>" "$@"` : tout argument ajouté
+après `sail psql` devient `$0`, `$1`, … pour ce `bash`, **jamais une commande**.
+`sail psql -c "CREATE EXTENSION …"` ouvre donc une session `psql` interactive
+sans rien exécuter.
+
+Vérification du comportement bash :
+
+```
+$ bash -c 'echo "argv0=$0"' -c 'CREATE EXTENSION …'
+argv0=-c
+```
+
+**Remède** : passer le SQL sur stdin via `docker compose exec`.
+
+```bash
+bash scripts/activer-pgvector.sh
+```
+
+Le script vérifie lui-même que `pgsql` tourne, active l'extension, puis relit
+`pg_extension` et refuse de conclure si l'image n'est pas pgvector.
