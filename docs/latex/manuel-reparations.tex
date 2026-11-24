@@ -1,0 +1,386 @@
+% ============================================================================
+% Cap Mentor — Manuel de réparation de l'environnement
+%
+% Fichier source LaTeX du document envoyé dans Google Drive.
+% Il n'y a pas de distribution TeX sur cette machine : le PDF livré est
+% composé par docs/latex/compiler.py, qui interprète les macros Cap Mentor
+% ci-dessous. Le source reste du LaTeX lisible et recompilable tel quel avec
+% pdflatex une fois TeX Live installé :
+%
+%     pdflatex manuel-reparations.tex
+%     pdflatex manuel-reparations.tex     % deux passes : sommaire + refs
+%
+% Ce fichier est la référence : pour corriger le PDF, on corrige ce source.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fancyhdr}
+
+\definecolor{capgreen}{HTML}{2E7D32}
+\definecolor{capred}{HTML}{C62828}
+\definecolor{capgrey}{HTML}{555555}
+\definecolor{capbg}{HTML}{F4F4F4}
+
+\newcommand{\cap}{\textsf{Cap Mentor}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\ok}{\textcolor{capgreen}{$\blacksquare$}}
+\newcommand{\ko}{\textcolor{capred}{$\blacksquare$}}
+
+\title{\textbf{Cap Mentor}\\[4pt]
+\large Manuel de réparation de l'environnement\\[2pt]
+\normalsize Les huit pannes rencontrées, et la commande qui les répare}
+\author{Document de travail — 24 novembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{quote}
+\textbf{À quoi sert ce document.} Il ne remplace pas la documentation : il la
+remplace \emph{au moment où quelque chose casse}. Chaque panne suit le même
+plan : le symptôme exact que vous voyez à l'écran, la cause vérifiée dans les
+sources amont, la commande à taper, et la preuve que c'est réparé.
+
+\textbf{Règle d'or.} Aucune de ces pannes ne demande de réinstaller quoi que ce
+soit. Toutes se réparent en une commande, et toutes les commandes sont
+relançables : elles ne détruisent rien.
+\end{quote}
+
+\section{La carte : huit pannes, huit commandes}
+
+\begin{center}
+\begin{tabular}{@{}cl p{6.4cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Symptôme} & \textbf{Commande} \\
+\midrule
+1 & fichiers à \cmd{root}, git refuse d'écrire &
+    \cmd{bash scripts/reparer-proprietaire.sh} \\
+2 & l'installation meurt à mi-chemin &
+    relancer \cmd{bash scripts/bootstrap-laravel.sh} \\
+3 & \cmd{AGENTS.md} écrasé (47 lignes au lieu de 333) &
+    \cmd{git checkout -- AGENTS.md} \\
+4 & \cmd{FileNotFoundError: docker-compose.yml} &
+    \cmd{bash scripts/installer-sail.sh} \\
+5 & \cmd{git pull} refuse sur \cmd{.gitignore} &
+    \cmd{git checkout -- .gitignore} \\
+6 & \cmd{sail pest} : Pest introuvable &
+    \cmd{bash scripts/installer-pest.sh} \\
+7 & \cmd{sail psql -c} n'exécute rien &
+    \cmd{bash scripts/activer-pgvector.sh} \\
+8 & \cmd{Sail is not running.} &
+    \cmd{bash scripts/verifier-base.sh} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+
+% ============================================================================
+\section{Les quatre réflexes}
+% ============================================================================
+
+Avant de lire une fiche, essayez ces quatre commandes. Elles couvrent
+l'immense majorité des situations.
+
+\begin{enumerate}
+  \item \cmd{bash scripts/verifier-base.sh} — les conteneurs sont-ils démarrés,
+        PostgreSQL répond-il, \cmd{pgvector} est-il là ?
+  \item \cmd{bash scripts/verifier-apres-bootstrap.sh} — le dépôt est-il sain
+        (huit contrôles) ?
+  \item \cmd{bash scripts/verifier-sail.sh} — Sail est-il configuré \emph{et}
+        démarré ?
+  \item \cmd{git log --oneline -3} — suis-je sur le bon commit ?
+\end{enumerate}
+
+\noindent\textbf{Le réflexe qui évite 80 \% des problèmes.} Les conteneurs
+s'arrêtent quand la machine se met en veille. Le message \cmd{Sail is not
+running.} ne signifie pas que l'installation est cassée : elle est éteinte.
+
+% ============================================================================
+% ----------------------------------------------------------------------------
+\subsection{1. Des fichiers appartiennent à \texttt{root}}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.}
+\begin{quote}\ttfamily
+error: unable to write new index file\\
+rm: cannot remove 'vendor/...': Permission denied
+\end{quote}
+
+\paragraph{Cause.} Les commandes \cmd{docker run} ne passaient pas
+d'utilisateur. Par défaut un conteneur tourne en \cmd{root} et écrit ses
+fichiers en \cmd{root:root} sur le volume monté. Le dépôt appartient alors à
+deux propriétaires et git ne peut plus écrire son index.
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+bash scripts/reparer-proprietaire.sh
+\end{quote}
+
+\paragraph{Preuve.}
+\cmd{bash scripts/verifier-apres-bootstrap.sh} étape 7 : tout doit appartenir à
+votre utilisateur.
+
+\paragraph{Ne jamais faire.} \cmd{sudo chown -R} à l'aveugle avant d'avoir
+identifié quel script a tourné en root : le problème revient au lancement
+suivant. Tous les \cmd{docker run} des scripts passent maintenant par
+\cmd{-u "\$(id -u):\$(id -g)"}.
+
+% ----------------------------------------------------------------------------
+\subsection{2. L'installation meurt à mi-chemin}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.} \cmd{mv: cannot stat '/tmp/cap-mentor-bootstrap/...'} puis
+un dépôt à moitié peuplé. Pire : le dossier téléchargé a été supprimé et il faut
+tout reprendre.
+
+\paragraph{Cause.} Un \cmd{trap EXIT} nettoyait le dossier temporaire sans
+distinguer succès et échec.
+
+\paragraph{Commande.} Relancer simplement :
+\begin{quote}\ttfamily
+bash scripts/bootstrap-laravel.sh
+\end{quote}
+
+\paragraph{Preuve.} Le script réutilise un \cmd{\$TMP/artisan} déjà téléchargé,
+ne nettoie qu'après la remontée réussie, et sauvegarde puis restaure
+\cmd{.gitignore}, \cmd{README.md} et \cmd{AGENTS.md}.
+
+% ----------------------------------------------------------------------------
+\subsection{3. \texttt{AGENTS.md} écrasé par celui de Laravel}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.} \cmd{wc -l AGENTS.md} renvoie 47 au lieu de 333, et le
+fichier commence par \cmd{\# Laravel Application}.
+
+\paragraph{Cause.} Laravel 13 embarque son propre \cmd{AGENTS.md} à la racine.
+La remontée du squelette l'écrase : c'est un conflit de \emph{nom}, pas de
+contenu.
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+git checkout -- AGENTS.md
+\end{quote}
+
+\paragraph{Preuve.}
+\begin{quote}\ttfamily
+head -1 AGENTS.md \hfill \# AGENTS.md --- Cap Mentor\\
+wc -l AGENTS.md \hfill \# 333
+\end{quote}
+
+\paragraph{Variante dangereuse.} \cmd{CLAUDE.md} est un second fichier du même
+genre, mais pire : il \emph{demande} à l'agent de lancer \cmd{boost:install},
+qui régénère \cmd{AGENTS.md}. Il est neutralisé.
+
+% ----------------------------------------------------------------------------
+\subsection{4. \texttt{FileNotFoundError: docker-compose.yml}}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.} Sail annonce « Sail scaffolding installed successfully »
+puis le script meurt sur un fichier absent. Les deux sont vrais.
+
+\paragraph{Cause.} Depuis la version \textbf{1.71.0}, \cmd{sail:install} écrit
+dans \cmd{compose.yaml}. Le code source amont déclare :
+
+\begin{quote}\ttfamily
+protected \$composePaths = [\\
+\hspace*{1em}'compose.yaml',\hspace*{1em}// ← nouveau défaut\\
+\hspace*{1em}'compose.yml',\\
+\hspace*{1em}'docker-compose.yaml',\\
+\hspace*{1em}'docker-compose.yml',\\
+];
+\end{quote}
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+bash scripts/installer-sail.sh
+\end{quote}
+
+\paragraph{Ne jamais faire.} Réécrire le YAML avec une expression régulière
+multi-ligne : la première tentative a produit \cmd{context:} à 6 espaces au lieu
+de 12, YAML invalide. Le patch vit dans \cmd{scripts/lib/patch-compose-pgsql.py}
+et copie l'indentation de la ligne remplacée.
+
+% ----------------------------------------------------------------------------
+\subsection{5. \texttt{git pull} refuse sur \texttt{.gitignore}}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.}
+\begin{quote}\ttfamily
+error: Vos modifications locales aux fichiers suivants seraient écrasées par la fusion :\\
+\hspace*{1em}.gitignore\\
+Abandon
+\end{quote}
+
+\paragraph{Cause.} Le \cmd{.gitignore} du modèle Laravel 13 contient la ligne
+\cmd{/.codex}. La première version du script \emph{fusionnait} ce fichier ligne à
+ligne avec le nôtre : la règle entrait dans un fichier versionné, et git cessait
+de suivre \cmd{.codex/config.toml} — la configuration Codex du projet.
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+git checkout -- .gitignore\\
+git pull
+\end{quote}
+
+\paragraph{Preuve.} \cmd{git check-ignore -v .codex/config.toml} ne doit
+\textbf{rien} afficher.
+
+% ----------------------------------------------------------------------------
+\subsection{6. \texttt{sail pest} : Laravel 13 ne fournit pas Pest}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.} \cmd{Could not open input file:
+vendor/pestphp/pest/bin/pest}.
+
+\paragraph{Cause.} \cmd{laravel/laravel} branche 13.x ne déclare que
+\cmd{phpunit/phpunit}. Ni Pest, ni Breeze, ni Fortify.
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+bash scripts/installer-pest.sh
+\end{quote}
+
+\paragraph{Mais l'installation est un piège en trois couches.} Trois paquets
+s'excluent :
+
+\begin{center}
+\begin{tabular}{@{}lp{8.4cm}@{}}
+\toprule
+\textbf{Paquet} & \textbf{Exige / refuse} \\
+\midrule
+\cmd{laravel/pao} 1.1.6 & Pest $\geq$ 4.6.3 \\
+\cmd{pestphp/pest} 4.x & phpunit \cmd{\^{}12.5.33}, refuse $>$ 12.5.33 \\
+\cmd{pestphp/pest} 5.x & phpunit \cmd{\^{}13.4.7}, php \cmd{\^{}8.4} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le projet avait phpunit \textbf{12.5.45} : aucune version de Pest 4 n'était
+installable. \cmd{laravel/pao} n'est pas un intrus — c'est
+\emph{« agent-optimized output for PHP testing tools »}, l'outil qui rend la
+sortie des tests lisible par Codex. On le garde.
+
+\paragraph{Second piège.} \cmd{composer.json} déclarait à la racine
+\cmd{"phpunit/phpunit": "\^{}12.5.12"}. Composer peut faire monter un paquet
+verrouillé, mais pas violer une exigence écrite à la racine — d'où l'échec de
+\cmd{--with-all-dependencies} seul. Le script procède en deux temps :
+
+\begin{quote}\ttfamily
+./vendor/bin/sail composer require phpunit/phpunit:\^{}13.0 --dev -W\\
+./vendor/bin/sail composer require pestphp/pest:\^{}5.0\hspace*{0.6em}--dev -W
+\end{quote}
+
+\paragraph{Preuve.} \cmd{Pest Testing Framework 5.3.7} et \cmd{PHPUnit 13.4.7}.
+
+% ----------------------------------------------------------------------------
+\subsection{7. \texttt{sail psql -c} n'exécute rien}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.} La commande rend la main sans erreur, \cmd{CREATE
+EXTENSION} n'est jamais affiché, et l'extension reste absente.
+
+\paragraph{Cause.} Le binaire Sail 1.71.0 construit, pour \cmd{sail psql} :
+
+\begin{quote}\ttfamily
+ARGS+=(pgsql bash -c)\\
+ARGS+=("PGPASSWORD=\$\{PGPASSWORD\} psql -U \$\{POSTGRES\_USER\} \$\{POSTGRES\_DB\}")
+\end{quote}
+
+Tout argument ajouté après \cmd{sail psql} devient \cmd{\$0}, \cmd{\$1}, \ldots{}
+pour ce \cmd{bash} — jamais une commande. Vérification directe :
+
+\begin{quote}\ttfamily
+\$ bash -c 'echo "argv0=\$0"' -c 'CREATE EXTENSION ...'\\
+argv0=-c
+\end{quote}
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+bash scripts/activer-pgvector.sh
+\end{quote}
+
+Le SQL passe par l'entrée standard vers \cmd{docker compose exec -T pgsql}, puis
+le script relit \cmd{pg\_extension} et refuse de conclure si l'image n'est pas
+pgvector.
+
+% ----------------------------------------------------------------------------
+\subsection{8. \texttt{Sail is not running.}}
+% ----------------------------------------------------------------------------
+
+\paragraph{Symptôme.}
+\begin{quote}\ttfamily
+\$ ./vendor/bin/sail artisan db:show\\
+Sail is not running.
+\end{quote}
+
+\paragraph{Cause.} Les conteneurs sont arrêtés : veille de la machine,
+redémarrage, ou \cmd{sail down}. Sail ne dit ni lequel manque ni pourquoi.
+
+\paragraph{Commande.}
+\begin{quote}\ttfamily
+bash scripts/verifier-base.sh
+\end{quote}
+
+Elle démarre ce qui manque, \emph{attend} \cmd{pg\_isready} (jusqu'à 120 s) au
+lieu de rendre la main trop tôt, puis prouve la chaîne.
+
+\paragraph{Attention.} \cmd{Tests: 2 passed} ne prouve rien sur la base : les
+deux tests livrés par Laravel ne touchent aucune table. Ils passent même quand
+PostgreSQL est éteint.
+
+% ============================================================================
+\section{Les cinq règles tirées de ces incidents}
+% ============================================================================
+
+\begin{enumerate}
+  \item \textbf{Aucun nom de fichier en dur} quand l'outil amont en choisit un
+        librement.
+  \item \textbf{Jamais d'expression régulière multi-ligne sur du YAML} : on copie
+        l'indentation de la ligne remplacée.
+  \item \textbf{Un \cmd{trap} ne nettoie qu'après succès.} Un script doit être
+        relançable sans rien détruire.
+  \item \textbf{\cmd{docker run} sans \cmd{-u} empoisonne le dépôt.}
+  \item \textbf{Lire les contraintes amont avant de proposer une commande.} Trois
+        paquets se contredisaient : aucune commande simple ne pouvait marcher, et
+        il fallait le prouver avant d'essayer.
+\end{enumerate}
+
+% ============================================================================
+\section{Où trouver quoi}
+% ============================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{7.6cm}@{}}
+\toprule
+\textbf{Fichier} & \textbf{Rôle} \\
+\midrule
+\cmd{docs/REPARATIONS.md} & quoi taper quand ça casse (la version longue de ce document) \\
+\cmd{docs/ENVIRONNEMENT.md} & comment installer, et les huit pièges \\
+\cmd{docs/START-HERE.md} & par où commencer \\
+\cmd{docs/BRIEF-CODEX-01.md} & la mission en cours \\
+\cmd{AGENTS.md} & le contrat : produit, stack, interdits \\
+\cmd{scripts/} & les huit scripts, tous relançables \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+
+\begin{quote}
+\small\color{capgrey}
+Document composé le 24 novembre 2026. Chaque cause citée ici a été vérifiée
+dans le code source amont (Sail 1.71.0, Laravel 13, Pest, PHPUnit), jamais
+supposée. Version des composants au moment de la rédaction : Laravel 13.43.0,
+PHP 8.5.13, PostgreSQL 17 + pgvector 0.8.7, Pest 5.3.7, PHPUnit 13.4.7.
+\end{quote}
+
+\end{document}
