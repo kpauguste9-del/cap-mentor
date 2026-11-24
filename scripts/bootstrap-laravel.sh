@@ -43,6 +43,16 @@ if [[ -n "$(git status --porcelain)" ]]; then
   exit 1
 fi
 
+# --- 0 bis. Fichiers appartenant à root (docker lancé sans -u) -------------
+ORPHANS="$(find . -path ./.git -prune -o ! -user "$USER" -print 2>/dev/null | head -1)"
+if [[ -n "$ORPHANS" ]]; then
+  echo "ERREUR : des fichiers n'appartiennent pas à $USER (créés par un" >&2
+  echo "         conteneur lancé en root). Exemple : $ORPHANS" >&2
+  echo "         Réparer d'abord :" >&2
+  echo "           bash scripts/reparer-proprietaire.sh" >&2
+  exit 1
+fi
+
 if [[ -n "$DRY" ]]; then
   say "[dry-run] Actions prévues"
   echo "  1. docker run composer:2 create-project laravel/laravel $TMP"
@@ -62,7 +72,10 @@ say "Sauvegarde temporaire : $SAVE"
 
 # --- 2. Création du squelette via Docker -----------------------------------
 say "Création du squelette Laravel (téléchargement des images au premier run)"
-docker run --rm -v "$ROOT":/app -w /app composer:2 \
+docker run --rm \
+  -u "$(id -u):$(id -g)" \
+  -e COMPOSER_HOME=/tmp/composer \
+  -v "$ROOT":/app -w /app composer:2 \
   create-project laravel/laravel "$TMP" --prefer-dist --ignore-platform-reqs
 
 # --- 3. Sécurité : aucun .git imbriqué ------------------------------------
@@ -93,13 +106,14 @@ fi
 # --- 6. Rapport ------------------------------------------------------------
 say "Terminé. Versions réellement installées :"
 printf '  Laravel : '
-docker run --rm -v "$ROOT":/app -w /app composer:2 \
+docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer \
+  -v "$ROOT":/app -w /app composer:2 \
   composer show laravel/framework 2>/dev/null | awk '/^versions/{print $NF; exit}' || echo "?"
 printf '  PHP     : '
-docker run --rm -v "$ROOT":/app -w /app composer:2 php -v 2>/dev/null | head -1 || echo "?"
+docker run --rm -u "$(id -u):$(id -g)" \
+  -v "$ROOT":/app -w /app composer:2 php -v 2>/dev/null | head -1 || echo "?"
 
 say "Prochaines étapes"
-echo "  1. docker run --rm -v \"\$PWD\":/app -w /app composer:2 require laravel/sail --dev"
-echo "  2. docker run --rm -v \"\$PWD\":/app -w /app composer:2 php artisan sail:install --with=pgsql,redis"
+echo "  1. bash scripts/installer-sail.sh"
 echo "  3. ajouter pgvector (voir docs/ENVIRONNEMENT.md §3.3)"
 echo "  4. ./vendor/bin/sail up -d && ./vendor/bin/sail artisan migrate"

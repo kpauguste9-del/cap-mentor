@@ -67,13 +67,38 @@ Ce qu'il fait, dans l'ordre :
 2. refuse si Docker est absent ou répond mal ;
 3. **refuse si l'arbre Git n'est pas propre** — on ne perd rien au milieu d'un
    état douteux ;
-4. sauvegarde `.gitignore` et `README.md` du dépôt ;
-5. crée le squelette dans un sous-dossier `.laravel-bootstrap/` ;
-6. supprime le `.git` imbriqué (piège classique qui casse le dépôt parent) ;
-7. remonte le contenu à la racine ;
-8. **fusionne** le `.gitignore` de Laravel avec le nôtre (aucune ligne perdue) ;
-9. restaure notre `README.md` ;
-10. affiche les versions **réellement** installées.
+4. **refuse si des fichiers appartiennent à root** (séquence : lancer
+   `scripts/reparer-proprietaire.sh`) ;
+5. sauvegarde `.gitignore` et `README.md` du dépôt ;
+6. crée le squelette dans un sous-dossier `.laravel-bootstrap/` ;
+7. supprime le `.git` imbriqué (piège classique qui casse le dépôt parent) ;
+8. remonte le contenu à la racine ;
+9. **fusionne** le `.gitignore` de Laravel avec le nôtre (aucune ligne perdue) ;
+10. restaure notre `README.md` ;
+11. affiche les versions **réellement** installées.
+
+**Tous les `docker run` passent `-u "$(id -u):$(id -g)"`.** Sans ça, Docker
+écrit en root et `rm` échoue avec *« Permission non accordée »* sur des
+centaines de fichiers, tout en laissant `git status` incohérent.
+
+Puis, pour Sail et PostgreSQL + Redis :
+
+```bash
+bash scripts/installer-sail.sh
+```
+
+### 3.1 bis — Réparer un dépôt pollué par root
+
+Symptôme : `rm: impossible de supprimer '...': Permission non accordée` en série,
+souvent après un `docker run` sans `-u`.
+
+```bash
+bash scripts/reparer-proprietaire.sh
+```
+
+Le script inventorie, sauvegarde `AGENTS.md` / `README.md` / `.gitignore`,
+applique un `sudo chown -R` sur le dépôt, supprime `.laravel-bootstrap/`
+résiduel, puis vérifie que `artisan` et `composer.json` sont bien à la racine.
 
 > Un `docker run` lancé en root peut créer des fichiers appartenant à root.
 > Si `git status` devient fou après coup : `sudo chown -R $USER:$USER ~/cap-mentor`.
