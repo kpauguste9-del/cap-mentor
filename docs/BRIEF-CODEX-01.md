@@ -14,9 +14,11 @@ Tu es sur le dépôt `cap-mentor`. **Lis d'abord, dans cet ordre :**
 2. `docs/ARCHITECTURE.md`
 3. `docs/DATA-MODEL.md`
 4. `docs/AI-PLAYBOOK.md`
-5. `.agents/skills/laravel-modular/SKILL.md`
-6. `.agents/skills/llm-agent-tools/SKILL.md`
-7. `.agents/skills/privacy-minors/SKILL.md`
+5. Les 5 skills du pack, installées sur la machine par
+   `bash codex-skills/install.sh` (elles vivent dans `~/.agents/skills/`, **pas**
+   dans le dépôt) : `simulation-tiers`, `turn-arbiter`, `pedagogical-rubric`,
+   `voice-stack`, `simulation-engine`. En session Codex : `/skills`.
+   Le dépôt contient leur source, dans `codex-skills/`.
 
 Ne commence à écrire du code qu'après les avoir lus. Si un point est
 contradictoire, **dis-le avant de coder**.
@@ -60,17 +62,44 @@ tour de parole, métriques, bilan) sans dépenser un centime de STT/TTS et sans
 dépendre d'un fournisseur. La voix viendra en mission 02 et ne touchera que
 deux classes (voir §5).
 
-### Phase A — Bootstrap et garde-fous qualité
+### Phase A — Réduite : les garde-fous qualité
 
-- Projet Laravel **dernière version stable** / PHP 8.4 dans le dépôt existant,
-  sans écraser les documents déjà présents (`AGENTS.md`, `docs/`, `codex-skills/`,
-  `.codex/`).
-  > **Ne devine aucune version.** Lance `composer create-project` et rapporte les
-  > versions réellement installées (`php artisan --version`, `php -v`,
-  > `composer show laravel/framework | head -3`). Si `AGENTS.md` annonce une
-  > version différente de la réalité, **signale-le** : c'est `AGENTS.md` qu'il
-  > faudra corriger, pas le code. Écrire du code pour « Laravel 13 » quand la
-  > machine a autre chose est une source de bugs silencieux.
+> **Le squelette Laravel EST DÉJÀ INSTALLÉ.** Il a été construit par
+> `scripts/bootstrap-laravel.sh` puis `scripts/installer-sail.sh`, et vérifié
+> par `scripts/verifier-apres-bootstrap.sh` et `scripts/verifier-sail.sh`.
+> **Ne lance JAMAIS `composer create-project` : il écraserait le dépôt.**
+> Ne réinstalle ni Sail ni Pest.
+
+État constaté le 2026-11-24, à ne pas redeviner :
+
+| Composant | Version |
+|---|---|
+| Laravel | 13.43.0 |
+| PHP | 8.5.13 (cli, NTS) |
+| PostgreSQL | 17 + pgvector 0.8.7 (conteneur `pgsql`) |
+| Redis | 7 (conteneur `redis`) |
+| Sail | 1.71.0 |
+| Pest | 5.3.7 |
+| PHPUnit | 13.4.7 |
+
+Toutes les commandes passent par **Sail** : `./vendor/bin/sail artisan …`,
+`./vendor/bin/sail pest`, `./vendor/bin/sail composer …`. Jamais `php artisan`
+directement — PHP n'est pas forcément installé sur l'hôte.
+
+Ce que la Phase A demande donc réellement :
+
+- Configurer **Pint** (preset `laravel`) et **PHPStan niveau 6**.
+  Un piège connu : `phpstan/phpstan` et `larastan/larastan` n'existent pas
+  encore pour Laravel 13 au moment de ce brief. **Vérifie leurs contraintes
+  avant de les installer** ; s'ils sont incompatibles, signale-le et propose
+  une alternative (ex. `phpstan` seul sur `app/Modules/`) au lieu de forcer.
+- Vérifier que `.env.example` est complet (PostgreSQL + Redis, aucune valeur
+  secrète) et que `phpunit.xml` est cohérent avec la stack.
+  ⚠️ `phpunit.xml` du modèle Laravel 13 pointe sur **SQLite `:memory:`** : les
+  tests ne voient pas le PostgreSQL du compose, donc **pas pgvector**. Garde
+  SQLite pour la vitesse, mais signale tout test qui aurait besoin de `vector`.
+- Si `AGENTS.md` annonce une version différente de la réalité, **signale-le** :
+  c'est `AGENTS.md` qu'il faut corriger, pas le code.
 - **Environnement** : suivre `docs/ENVIRONNEMENT.md`. Ne jamais improviser un
   conteneur, un binaire ou un téléchargement d'image pour contourner un
   prérequis manquant. Si un prérequis manque, on s'arrête et on le signale.
@@ -267,7 +296,8 @@ demande** au lieu de l'ajouter.
 
 ## 5. Critères d'acceptation (vérifiables, dans cet ordre)
 
-1. `php artisan test` vert, `pint --test` vert, `phpstan` niveau 6 sans erreur.
+1. `./vendor/bin/sail pest` vert, `./vendor/bin/sail pint --test` vert,
+   `phpstan` niveau 6 sans erreur. **Aucun appel réseau** dans la suite.
 2. Les migrations montent et descendent proprement (`migrate:fresh` puis
    `migrate:rollback` sur une base de test).
 3. Un test par règle de l'arbitre, y compris les conflits. Aucun appel réseau
@@ -294,8 +324,11 @@ demande** au lieu de l'ajouter.
    ce sont les deux endroits où une erreur silencieuse coûte le plus cher.
 4. **Vérifie toi-même** avant d'annoncer que c'est fait. Lancer les tests, pas
    les supposer verts.
-5. **Si une API Laravel est incertaine : `search-docs` via Laravel Boost.**
-   N'invente jamais une signature.
+5. **Si une API Laravel est incertaine : `search-docs` via Laravel Boost**, ou
+   la documentation officielle. N'invente jamais une signature.
+   Laravel Boost n'est pas encore installé (MCP désactivé dans `.codex/config.toml`
+   tant qu'il n'est pas configuré) : si l'outil n'est pas disponible, **dis-le**
+   et consulte `docs/` plutôt que d'inventer.
 6. **Signale les incertitudes** au lieu de choisir en silence. Les 3 doutes
    attendus sont : la forme exacte des paliers (le fondateur la précisera), la
    liste des mots parasites, et le modèle LLM à utiliser.

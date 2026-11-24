@@ -67,7 +67,7 @@ printf '  PHP requis : '; grep -m1 '"php"' composer.json | sed 's/.*: *"//;s/".*
 
 say "Verdict"
 if [[ "$KO" == "0" ]]; then
-  echo "  ✅ Dépôt sain. Prochaine étape : bash scripts/installer-sail.sh"
+  echo "  ✅ Dépôt sain. Prochaine étape : bash scripts/verifier-sail.sh"
 else
   echo "  ❌ Problème(s) ci-dessus. Si AGENTS.md a été écrasé :"
   echo "       git checkout -- AGENTS.md"
