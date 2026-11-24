@@ -182,3 +182,30 @@ Pour la Phase A, l'agent doit avoir répondu à :
 - [ ] `git status` propre avant de commencer
 
 Si une seule case est vide, il ne code pas.
+
+---
+
+## 7. Ce qui a été réellement installé (2026-11-24)
+
+| | Version constatée |
+|---|---|
+| Laravel | **v13.43.0** |
+| PHP | **8.5.13** (cli, NTS) |
+| Docker | 29.1.3 |
+| Compose | 2.40.3 |
+| Node | v22.23.5 |
+
+**Écarts avec `AGENTS.md` corrigés** : la stack annonçait PHP 8.4 et une version
+Laravel « 13.x » non vérifiée. La réalité est Laravel 13.43.0 et PHP 8.5.13.
+
+> **Laravel 13 embarque son propre `AGENTS.md`.** Le déposer à la racine écrase
+> le nôtre (326 lignes de contrat produit). `scripts/bootstrap-laravel.sh`
+> sauvegarde et restaure donc `AGENTS.md` depuis le 2026-11-24 — idem pour
+> `README.md` et `.gitignore`.
+>
+> Contrôle systématique après un bootstrap :
+> ```bash
+> bash scripts/verifier-apres-bootstrap.sh
+> ```
+> Il vérifie que `AGENTS.md` contient bien « Cap Mentor », que les documents et
+> les ADR sont intacts, et qu'aucun fichier n'appartient à root.

@@ -64,7 +64,7 @@ régional, national, contrôle), `session_year`, `resource`, `attempt`, `mastery
 
 ## 2. Stack imposée
 
-- **Backend** : Laravel 13.x, PHP 8.4, PostgreSQL 17 + `pgvector`, Redis 7.
+- **Backend** : Laravel 13.x (vérifié : 13.43.0), PHP 8.5 (vérifié), PostgreSQL 17 + `pgvector`, Redis 7.
 - **Temps réel** : Laravel Reverb (websockets applicatifs : présence, forum,
   notifications) + **LiveKit** (SFU audio/vidéo, rooms, enregistrement, egress).
   Ne jamais implémenter de WebRTC point-à-point maison pour les appels de groupe.

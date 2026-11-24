@@ -68,7 +68,9 @@ SAVE="$(mktemp -d)"
 # la création du squelette, le travail (le téléchargement) doit être reprenable.
 # Le nettoyage n'a lieu qu'après la remontée réussie.
 trap 'rm -rf "$SAVE"; if [[ -d "$ROOT/$TMP" && -f "$ROOT/$TMP/artisan" && -f "$ROOT/artisan" ]]; then rm -rf "$ROOT/$TMP"; fi' EXIT
-for f in .gitignore README.md; do
+# Laravel 13 embarque son propre AGENTS.md : il ECRASERAIT le notre au mv.
+# On sauvegarde donc tous les documents du depot que le squelette peut ecraser.
+for f in .gitignore README.md AGENTS.md; do
   [[ -f "$f" ]] && cp -a "$f" "$SAVE/"
 done
 say "Sauvegarde temporaire : $SAVE"
@@ -117,6 +119,11 @@ fi
 if [[ -f "$SAVE/README.md" ]]; then
   cp -a "$SAVE/README.md" README.md
   say "README.md du dépôt restauré (le README Laravel est écarté)"
+fi
+
+if [[ -f "$SAVE/AGENTS.md" ]]; then
+  cp -a "$SAVE/AGENTS.md" AGENTS.md
+  say "AGENTS.md du dépôt restauré (Laravel 13 en embarque un : le nôtre prime)"
 fi
 
 # --- 6. Rapport ------------------------------------------------------------
