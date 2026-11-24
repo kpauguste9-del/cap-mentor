@@ -151,10 +151,12 @@ déterministe, pas une opinion. C'est la raison d'être de `reason_code` dans
   sous le budget. Contre ~0,17 $ chez ElevenLabs.
 - **Développement** : gratuit jusqu'à ~166 sessions/mois.
 - **Passage en S0** obligatoire pour les tests de concurrence, pas avant.
-- **Plan B** : si Azure STT échoue au protocole de test à 3 minutes sur du
-  darija, tester **ElevenLabs Scribe v2** (meilleur du marché en code-switching :
-  13,2 % de WER moyens sur des paires arabe-anglais). L'interface `SttProvider`
-  rend ce basculement non structurant.
+- **STT — corrigé par l'ADR 0003** : le professeur parle **français
+  exclusivement**, le darija restant réservé aux personas (TTS). On utilise
+  donc **Azure STT `fr-FR`**, pas `ar-MA`. Le plan B « ElevenLabs Scribe sur le
+  darija » est **abandonné** : deux tests réels (Azure `ar-MA`, Gemini) ont
+  échoué, et les données publiques plafonnent l'arabe dialectal à ~53 % de WER.
+  Aucune API ne transcrit du français mélangé au darija.
 
 ## Suivi
 

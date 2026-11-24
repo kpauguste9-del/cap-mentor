@@ -152,3 +152,18 @@ Voir `docs/adr/0002-fournisseurs-vocaux.md`.
 
 **Une seule persona parle à la fois** : le nombre de voix distinctes nécessaires
 égale le nombre de personas, jamais plus. C'est ce qui rend six voix suffisantes.
+
+## 10. Langue des interlocuteurs et du professeur
+
+| Qui | Langue | Pourquoi |
+|---|---|---|
+| **Le professeur** | **français exclusivement** | règle produit, annoncée à l'utilisateur (ADR 0003) |
+| **Les personas** | français, darija, ou mélange | c'est du TTS, aucune contrainte de reconnaissance |
+
+Un parent peut lâcher une phrase en darija, un élève répondre par un mot
+d'arabe : c'est ce qui rend la simulation crédible. Le professeur, lui, répond
+en français — c'est la compétence qu'on entraîne, et celle qu'il doit tenir en
+rendez-vous réel.
+
+**Critère de grille à ajouter :** le professeur reformule-t-il en français ce
+qu'un interlocuteur a dit en darija ? C'est une compétence mesurable.

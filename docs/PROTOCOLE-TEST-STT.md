@@ -1,5 +1,11 @@
 # Protocole de test STT — décider avant de coder
 
+> **⚠️ MISE À JOUR DU 2026-11-24 — voir l'ADR 0003.** Le professeur parle
+> **français exclusivement**. Les conditions 4 (darija seule) et 5 (mixte
+> FR/darija) sont **retirées** : elles testaient une entrée que le produit
+> n'accepte plus. Ce document reste valable pour les conditions 1, 2, 3 et 6.
+> Le corpus mixte est conservé en §3 comme trace du test qui a motivé l'ADR 0003.
+
 > **Pourquoi ce test existe.** Tout le produit repose sur un transcript juste : les
 > métriques, le bilan, la grille pédagogique. Si le STT se trompe, le bilan est
 > faux, et **aucun choix d'architecture ne le rattrape**. Les benchmarks publics

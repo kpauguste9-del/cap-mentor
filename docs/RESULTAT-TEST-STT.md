@@ -1,5 +1,10 @@
 # Résultat du test STT — 2026-11-24
 
+> **Décision prise : voir `docs/adr/0003-professeur-parle-francais.md`.**
+> Le professeur parle français exclusivement. Le darija reste dans la bouche
+> des **personas** (TTS), jamais dans celle du professeur. Ce document est
+> conservé comme trace du raisonnement et des données qui ont mené à l'ADR 0003.
+
 ## Verdict : ÉCHEC d'Azure `ar-MA` sur le mixte français/darija
 
 Test réel, Speech Studio, ressource `cap-util` (France Centre, F0), langue
