@@ -19,7 +19,13 @@
 # installé (composer require laravel/boost --dev).
 # ============================================================================
 
-model = "gpt-5.3-codex"
+# AUCUN model epingle volontairement : le modele depend de ton abonnement.
+# Avec un compte ChatGPT, Codex n'accepte que sa liste de modeles autorises.
+# Epingler un nom invalide casse le demarrage :
+#   "The 'gpt-....-codex' model is not supported when using Codex with a
+#    ChatGPT account."
+# Pour verifier ce que TU as le droit d'utiliser :
+#   codex --model          (liste)   puis   /model dans la session
 model_reasoning_effort = "high"
 approval_policy = "on-request"        # demande avant actions sensibles
 sandbox_mode = "workspace-write"      # écriture limitée au dépôt
