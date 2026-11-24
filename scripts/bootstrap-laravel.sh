@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# ============================================================================
+# Installe le squelette Laravel dans CE dépôt, sans écraser les documents
+# existants (AGENTS.md, docs/, codex-skills/, .codex/, .git/).
+#
+# Contrainte : `composer create-project` refuse un dossier non vide.
+# Solution : on crée le squelette dans un sous-dossier, puis on remonte son
+# contenu à la racine. Les fichiers du dépôt qui portent le même nom sont
+# sauvegardés et restaurés (.gitignore, README.md).
+#
+# Prérequis : Docker (vérifié par le script). Ni PHP ni Composer sur la machine.
+# Usage : bash scripts/bootstrap-laravel.sh [--dry-run]
+# ============================================================================
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+DRY=""; [[ "${1:-}" == "--dry-run" ]] && DRY="1"
+TMP=".laravel-bootstrap"
+
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+
+# --- 0. Garde-fous ---------------------------------------------------------
+if [[ -f composer.json ]]; then
+  echo "composer.json existe déjà : le projet Laravel est installé. Rien à faire."
+  exit 0
+fi
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "ERREUR : docker introuvable. Voir docs/ENVIRONNEMENT.md." >&2; exit 1
+fi
+
+if ! docker info >/dev/null 2>&1; then
+  echo "ERREUR : docker répond mal (droits ?). Essaie :" >&2
+  echo "  sudo usermod -aG docker \$USER   puis déconnexion/reconnexion" >&2
+  exit 1
+fi
+
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "ATTENTION : l'arbre de travail n'est pas propre :" >&2
+  git status --short >&2
+  echo "Commite ou remets à zéro avant de continuer." >&2
+  exit 1
+fi
+
+if [[ -n "$DRY" ]]; then
+  say "[dry-run] Actions prévues"
+  echo "  1. docker run composer:2 create-project laravel/laravel $TMP"
+  echo "  2. remonter le contenu de $TMP/ à la racine"
+  echo "  3. restaurer .gitignore et README.md du dépôt"
+  echo "  4. supprimer $TMP/"
+  exit 0
+fi
+
+# --- 1. Sauvegarde des fichiers du dépôt qui risquent d'être écrasés -------
+SAVE="$(mktemp -d)"
+trap 'rm -rf "$SAVE" "$ROOT/$TMP"' EXIT
+for f in .gitignore README.md; do
+  [[ -f "$f" ]] && cp -a "$f" "$SAVE/"
+done
+say "Sauvegarde temporaire : $SAVE"
+
+# --- 2. Création du squelette via Docker -----------------------------------
+say "Création du squelette Laravel (téléchargement des images au premier run)"
+docker run --rm -v "$ROOT":/app -w /app composer:2 \
+  create-project laravel/laravel "$TMP" --prefer-dist --ignore-platform-reqs
+
+# --- 3. Sécurité : aucun .git imbriqué ------------------------------------
+rm -rf "$TMP/.git"
+
+# --- 4. Remontée du contenu à la racine -----------------------------------
+say "Déplacement du squelette à la racine"
+shopt -s dotglob nullglob
+mv "$TMP"/* .
+shopt -u dotglob nullglob
+rm -rf "$TMP"
+
+# --- 5. Restauration et fusion --------------------------------------------
+if [[ -f "$SAVE/.gitignore" ]]; then
+  # .gitignore = celui de Laravel (déjà en place) + nos lignes absentes
+  while IFS= read -r line; do
+    [[ -z "$line" ]] && continue
+    grep -qxF "$line" .gitignore || printf '%s\n' "$line" >> .gitignore
+  done < "$SAVE/.gitignore"
+  say ".gitignore fusionné (Laravel + Cap Mentor)"
+fi
+
+if [[ -f "$SAVE/README.md" ]]; then
+  cp -a "$SAVE/README.md" README.md
+  say "README.md du dépôt restauré (le README Laravel est écarté)"
+fi
+
+# --- 6. Rapport ------------------------------------------------------------
+say "Terminé. Versions réellement installées :"
+printf '  Laravel : '
+docker run --rm -v "$ROOT":/app -w /app composer:2 \
+  composer show laravel/framework 2>/dev/null | awk '/^versions/{print $NF; exit}' || echo "?"
+printf '  PHP     : '
+docker run --rm -v "$ROOT":/app -w /app composer:2 php -v 2>/dev/null | head -1 || echo "?"
+
+say "Prochaines étapes"
+echo "  1. docker run --rm -v \"\$PWD\":/app -w /app composer:2 require laravel/sail --dev"
+echo "  2. docker run --rm -v \"\$PWD\":/app -w /app composer:2 php artisan sail:install --with=pgsql,redis"
+echo "  3. ajouter pgvector (voir docs/ENVIRONNEMENT.md §3.3)"
+echo "  4. ./vendor/bin/sail up -d && ./vendor/bin/sail artisan migrate"

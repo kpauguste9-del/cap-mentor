@@ -49,17 +49,34 @@ Décision à consigner dans un ADR si elle change.
 
 ### 3.1 Créer le projet (sans écraser les documents existants)
 
+**Le problème :** `composer create-project` **refuse un dossier non vide**. Or le
+dépôt contient déjà `AGENTS.md`, `docs/`, `codex-skills/`, `.codex/`. Et un
+`create-project laravel/laravel .` écraserait `.gitignore` et `README.md`.
+
+**La solution :** un script, testé pour ses garde-fous.
+
 ```bash
 cd ~/cap-mentor
-composer create-project laravel/laravel . --prefer-dist
+bash scripts/bootstrap-laravel.sh --dry-run   # montre ce qui sera fait
+bash scripts/bootstrap-laravel.sh            # exécute
 ```
 
-Si Composer n'est pas installé :
+Ce qu'il fait, dans l'ordre :
 
-```bash
-docker run --rm -v "$PWD":/app -w /app composer:2 \
-  create-project laravel/laravel . --prefer-dist --ignore-platform-reqs
-```
+1. refuse de s'exécuter si `composer.json` existe déjà (idempotent) ;
+2. refuse si Docker est absent ou répond mal ;
+3. **refuse si l'arbre Git n'est pas propre** — on ne perd rien au milieu d'un
+   état douteux ;
+4. sauvegarde `.gitignore` et `README.md` du dépôt ;
+5. crée le squelette dans un sous-dossier `.laravel-bootstrap/` ;
+6. supprime le `.git` imbriqué (piège classique qui casse le dépôt parent) ;
+7. remonte le contenu à la racine ;
+8. **fusionne** le `.gitignore` de Laravel avec le nôtre (aucune ligne perdue) ;
+9. restaure notre `README.md` ;
+10. affiche les versions **réellement** installées.
+
+> Un `docker run` lancé en root peut créer des fichiers appartenant à root.
+> Si `git status` devient fou après coup : `sudo chown -R $USER:$USER ~/cap-mentor`.
 
 ### 3.2 Installer Sail
 
