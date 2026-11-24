@@ -345,12 +345,34 @@ installation neuve.
 | Tests | `bash scripts/installer-pest.sh` |
 | Auth | `./vendor/bin/sail composer require laravel/breeze --dev` |
 
-### Pest 4, pas Pest 3
+### Pest : pourquoi Pest 5, et pas 4
 
-`AGENTS.md` annonçait Pest 3 : c'était faux pour cette stack. `pestphp/pest`
-branche **3.x** exige `phpunit/phpunit ^11.5.56`, or Laravel 13 impose
-`^12.5.12`. La branche **4.x** exige `^12.5.33` — compatible. Corrigé dans
-`AGENTS.md`, `docs/ROADMAP.md` et `docs/BRIEF-CODEX-01.md`.
+Trois paquets s'excluent mutuellement. Contraintes réelles, lues dans leurs
+`composer.json` amont :
+
+| Paquet | Exige / refuse |
+|---|---|
+| `laravel/framework` 13.x | phpunit `^11.5.50 \|\| ^12.5.8 \|\| ^13.0.3` |
+| `laravel/pao` v1.1.6 | Pest `>=4.6.3 <6` ; phpunit `<12.5.23` **ou** `13.1.7…<14` |
+| `pestphp/pest` 4.x | phpunit `^12.5.33` ; **refuse** phpunit `>12.5.33` |
+| `pestphp/pest` 5.x | phpunit `^13.4.7` ; php `^8.4` |
+
+`laravel/pao` — « agent-optimized output for PHP testing tools » — est livré
+par Laravel 13 et sert précisément à rendre la sortie des tests lisible par
+Codex. **On ne le retire pas.** Il impose Pest ≥ 4.6.3, mais Pest 4 refuse
+phpunit 12.5.45 (la version installée). Seule combinaison possible :
+
+```bash
+bash scripts/installer-pest.sh
+# -> composer require pestphp/pest:^5.0 --dev --with-all-dependencies
+```
+
+`-W` est indispensable : composer doit faire **monter** phpunit de 12.5.45 à
+13.4.x. PHP 8.5.13 satisfait le `^8.4` de Pest 5.
+
+> Ne jamais lancer `composer require pestphp/pest` sans contrainte de version :
+> composer essaie la dernière 4.x et échoue sur un mur de conflits illisible,
+> sans jamais proposer Pest 5.
 
 ### Le warning `docker-compose` dans `laravel.test` est normal
 

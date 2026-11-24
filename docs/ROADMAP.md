@@ -19,7 +19,7 @@
 - [ ] i18n FR/EN/AR + squelette RTL.
 - [ ] `AiCore` : interfaces `LlmClient`, `SttClient`, `TtsClient`, traces,
       budgets, kill switch, 1 agent trivial (« Sabi » version lecture seule).
-- [ ] CI : Pint, PHPStan 6, **Pest 4** (`bash scripts/installer-pest.sh` —
+- [ ] CI : Pint, PHPStan 6, **Pest 5** (`bash scripts/installer-pest.sh` —
       Laravel 13 ne le fournit plus), `composer audit`, `promptfoo` (jeu vide au début).
 - [ ] Skill `privacy-minors` écrite **avant** toute table élève.
 - [ ] Registre PII initialisé.

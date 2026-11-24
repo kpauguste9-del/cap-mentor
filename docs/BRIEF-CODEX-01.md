@@ -76,9 +76,10 @@ deux classes (voir §5).
   prérequis manquant. Si un prérequis manque, on s'arrête et on le signale.
 - PostgreSQL + Redis en variables d'environnement (`.env.example` complet,
   aucune valeur secrète).
-- Pint (preset laravel), PHPStan niveau 6, **Pest 4** (impose PHPUnit ^12.5.33,
-  compatible avec la stack Laravel 13 / PHP 8.5 ; à installer au besoin :
-  `./vendor/bin/sail composer require pestphp/pest --dev`).
+- Pint (preset laravel), PHPStan niveau 6, **Pest 5** — `bash scripts/installer-pest.sh`.
+  Pest 4 est impossible : `laravel/pao` (livré par Laravel 13) exige Pest ≥ 4.6.3,
+  et Pest 4 refuse phpunit > 12.5.33 alors que le projet a 12.5.45.
+  Pest 5 exige phpunit ^13.4.7, d'où `--with-all-dependencies`.
 - CI GitHub Actions : Pint --test, PHPStan, Pest. Une PR rouge ne passe pas.
 - Structure `app/Modules/` en place avec **un seul** module créé : `Simulation`.
 

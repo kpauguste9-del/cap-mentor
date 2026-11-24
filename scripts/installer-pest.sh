@@ -1,16 +1,26 @@
 #!/usr/bin/env bash
 # ============================================================================
-# Installe Pest 4 dans le projet (Laravel 13 ne le fournit plus d'origine).
+# Installe Pest dans le projet (Laravel 13 ne le fournit plus d'origine).
 #
-# Laravel 13 (branche laravel/laravel 13.x) ne declare que phpunit/phpunit
-# ^12.5.12 dans require-dev : ni Pest, ni Breeze, ni Fortify. `sail pest`
-# echoue donc tant que Pest n'est pas ajoute.
+# POURQUOI PEST 5 ET PAS PEST 4
 #
-# Compatibilite verifiee (composer.json de pestphp/pest, branche 4.x) :
-#   phpunit/phpunit ^12.5.33   php ^8.3
-# soit exactement la stack Laravel 13 / PHP 8.5 du projet.
+#   laravel/pao v1.1.6 (fourni par Laravel 13, « agent-optimized output for PHP
+#   testing tools » — c'est lui qui rend la sortie des tests lisible par Codex)
+#   déclare :
+#       conflict: pestphp/pest  <4.6.3 || >=6.0.0
+#       conflict: phpunit/phpunit  <12.5.23 || >=13.0.0 <13.1.7 || >=14.0.0
 #
-# Relançable : si Pest est deja present, le script ne fait rien.
+#   Or pestphp/pest 4.x déclare :
+#       require:  phpunit/phpunit ^12.5.33
+#       conflict: phpunit/phpunit  >12.5.33
+#
+#   Le projet a phpunit 12.5.45 → aucune version de Pest 4 n'est installable.
+#   Pest 5 exige phpunit ^13.4.7 et php ^8.4 : le projet a php 8.5.13 → OK.
+#
+#   La résolution demande de laisser composer remonter phpunit de 12.5.45 à
+#   13.4.x, d'où --with-all-dependencies (-W).
+#
+# Relançable : si Pest est déjà présent, le script ne fait rien.
 # ============================================================================
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -29,8 +39,10 @@ if grep -q '"pestphp/pest"' composer.json; then
   exit 0
 fi
 
-say "1. Installation de Pest 4"
-./vendor/bin/sail composer require pestphp/pest --dev --no-interaction
+say "1. Installation de Pest 5 (phpunit remonte en 13.x)"
+echo "  laravel/pao impose Pest >= 4.6.3 ; Pest 4 refuse phpunit > 12.5.33."
+echo "  Pest 5 exige phpunit ^13.4.7 — c'est la seule combinaison possible."
+./vendor/bin/sail composer require "pestphp/pest:^5.0" --dev --with-all-dependencies --no-interaction
 
 say "2. Version installée"
 ./vendor/bin/sail bin pest --version
