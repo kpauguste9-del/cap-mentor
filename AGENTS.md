@@ -73,6 +73,18 @@ régional, national, contrôle), `session_year`, `resource`, `attempt`, `mastery
   transcription live). Pas de SPA globale.
 - **Design** : respecter les tokens de la maquette (typo, espacements, palette
   crème/encre/terracotta, cartes arrondies, badges). FR par défaut, EN, AR (RTL).
+
+> **Environnement — règle stricte (voir `docs/ENVIRONNEMENT.md`).**
+> Aucun agent ne choisit son environnement. Interdits : conteneur improvisé hors
+> de `docker/`, image téléchargée pour contourner un prérequis, écriture d'un
+> environnement jetable dans `/tmp`, `sudo`/`chown`/`chmod` sans accord,
+> installation de paquet système, modification de `.codex/` ou `docs/` sans que
+> la tâche le demande. **Si un prérequis manque : s'arrêter et le signaler.**
+>
+> **Versions — ne jamais deviner.** `AGENTS.md` annonce Laravel 13.x ; c'est une
+> intention, pas une vérification. Toujours rapporter les versions réellement
+> installées (`php -v`, `composer show laravel/framework | head -3`). Un écart
+> entre ce document et la machine se **signale**, il ne se contourne pas.
 - **Queues** : Redis + Horizon. Tout ce qui dépasse 500 ms va en job.
 - **Recherche** : PostgreSQL full-text (`tsvector`) + `pgvector` (HNSW) pour le
   retrieval hybride. Ne pas ajouter une base vectorielle externe sans ADR.

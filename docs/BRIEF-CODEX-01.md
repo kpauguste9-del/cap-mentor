@@ -62,8 +62,18 @@ deux classes (voir §5).
 
 ### Phase A — Bootstrap et garde-fous qualité
 
-- Projet Laravel 12+ / PHP 8.4 dans le dépôt existant, sans écraser les
-  documents déjà présents (`AGENTS.md`, `docs/`, `.agents/`, `.codex/`).
+- Projet Laravel **dernière version stable** / PHP 8.4 dans le dépôt existant,
+  sans écraser les documents déjà présents (`AGENTS.md`, `docs/`, `codex-skills/`,
+  `.codex/`).
+  > **Ne devine aucune version.** Lance `composer create-project` et rapporte les
+  > versions réellement installées (`php artisan --version`, `php -v`,
+  > `composer show laravel/framework | head -3`). Si `AGENTS.md` annonce une
+  > version différente de la réalité, **signale-le** : c'est `AGENTS.md` qu'il
+  > faudra corriger, pas le code. Écrire du code pour « Laravel 13 » quand la
+  > machine a autre chose est une source de bugs silencieux.
+- **Environnement** : suivre `docs/ENVIRONNEMENT.md`. Ne jamais improviser un
+  conteneur, un binaire ou un téléchargement d'image pour contourner un
+  prérequis manquant. Si un prérequis manque, on s'arrête et on le signale.
 - PostgreSQL + Redis en variables d'environnement (`.env.example` complet,
   aucune valeur secrète).
 - Pint (preset laravel), PHPStan niveau 6, Pest.

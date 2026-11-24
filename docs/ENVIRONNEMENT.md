@@ -1,0 +1,142 @@
+# Environnement de développement — la règle, et les commandes
+
+> **Règle unique : aucun agent ne choisit son environnement.** Ni conteneur
+> improvisé, ni binaire téléchargé dans `/tmp`, ni paquet installé sans accord.
+> Si un prérequis manque, l'agent **s'arrête et le signale**.
+>
+> Cette page existe parce qu'un agent a téléchargé `php:8.4-cli` et
+> `composer:2` dans un dossier temporaire pour se fabriquer un PHP. Ce n'était
+> pas dangereux, mais c'était hors périmètre, invisible, et perdu au redémarrage.
+
+---
+
+## 1. L'état réel de la machine (à vérifier, jamais à supposer)
+
+Avant toute installation, lancer :
+
+```bash
+php -v
+composer --version
+docker --version
+docker compose version
+psql --version
+redis-cli --version
+node --version
+```
+
+Ce qui n'est pas affiché n'est pas installé. **C'est cette sortie qui fait foi**,
+pas un document.
+
+## 2. Le choix : Sail (Docker) ou installation native
+
+| | **A. Laravel Sail (Docker)** | **B. Installation native** |
+|---|---|---|
+| PHP, PostgreSQL 17, Redis 7 | dans des conteneurs | sur la machine |
+| Isolation | totale | aucune |
+| Environnement identique pour tous | oui | non |
+| CI identique au local | oui | approximatif |
+| pgvector | une ligne dans le Dockerfile | compilation manuelle |
+| Coût d'apprentissage | Docker à connaître | rien de nouveau |
+| Commande | `./vendor/bin/sail up` | `php artisan serve` |
+
+**Recommandation : A, Sail.** Le brief exige PostgreSQL 17, pgvector et Redis 7.
+En natif, il faut trois installations et une compilation d'extension ; en
+conteneur, c'est déjà écrit. Et Docker est **déjà présent** sur la machine.
+
+Décision à consigner dans un ADR si elle change.
+
+## 3. Option A — Sail, pas à pas
+
+### 3.1 Créer le projet (sans écraser les documents existants)
+
+```bash
+cd ~/cap-mentor
+composer create-project laravel/laravel . --prefer-dist
+```
+
+Si Composer n'est pas installé :
+
+```bash
+docker run --rm -v "$PWD":/app -w /app composer:2 \
+  create-project laravel/laravel . --prefer-dist --ignore-platform-reqs
+```
+
+### 3.2 Installer Sail
+
+```bash
+docker run --rm -v "$PWD":/app -w /app composer:2 require laravel/sail --dev
+docker run --rm -v "$PWD":/app -w /app composer:2 \
+  php artisan sail:install --with=pgsql,redis
+```
+
+### 3.3 Ajouter pgvector
+
+Éditer `docker/pgsql/Dockerfile` et ajouter l'extension :
+
+```dockerfile
+FROM postgres:17
+RUN apt-get update && apt-get install -y postgresql-17-pgvector \
+ && rm -rf /var/lib/apt/lists/*
+```
+
+Puis dans le `docker-compose.yml`, remplacer l'image de `pgsql` par
+`build: ./docker/pgsql`.
+
+### 3.4 Démarrer
+
+```bash
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail pest
+```
+
+### 3.5 Le piège du propriétaire des fichiers
+
+Sail tourne avec l'UID de ton utilisateur — mais un `docker run composer:2`
+lancé en root crée des fichiers appartenant à **root**, dans un dépôt Git.
+
+Si `git status` montre des fichiers modifiés que tu n'as pas touchés :
+
+```bash
+sudo chown -R $USER:$USER ~/cap-mentor
+```
+
+## 4. Option B — installation native (Ubuntu)
+
+```bash
+sudo add-apt-repository ppa:ondrej/php -y
+sudo apt update
+sudo apt install -y php8.4-cli php8.4-mbstring php8.4-xml php8.4-curl \
+  php8.4-pgsql php8.4-redis php8.4-sqlite3 php8.4-zip unzip
+# Composer
+curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+# PostgreSQL 17 + pgvector et Redis
+sudo apt install -y postgresql-17 postgresql-17-pgvector redis-server
+```
+
+Attention : `ppa:ondrej/php` est un dépôt tiers, non officiel Ubuntu. Il est
+standard dans l'écosystème PHP, mais c'est un choix conscient.
+
+## 5. Ce qui est interdit aux agents
+
+- ❌ Créer un conteneur, un `Dockerfile` ou un binaire **hors de `docker/`**.
+- ❌ Télécharger une image pour contourner un prérequis manquant.
+- ❌ Écrire dans `/tmp` un environnement jetable.
+- ❌ `chown`, `chmod`, `sudo` sans accord explicite.
+- ❌ Installer un paquet système.
+- ❌ Modifier `.codex/`, `AGENTS.md` ou `docs/` sans que la tâche le demande.
+
+**Autorisé** : demander. Un agent qui s'arrête et pose la question coûte deux
+minutes ; un agent qui improvise un environnement coûte une demi-journée.
+
+## 6. Ce qu'il faut exiger avant d'écrire du code
+
+Pour la Phase A, l'agent doit avoir répondu à :
+
+- [ ] versions réellement installées (`php -v`, `composer --version`)
+- [ ] version de Laravel réellement obtenue par `composer create-project`
+- [ ] PostgreSQL et Redis joignables, ou décision Sail prise
+- [ ] `git status` propre avant de commencer
+
+Si une seule case est vide, il ne code pas.
