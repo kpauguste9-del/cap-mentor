@@ -268,3 +268,29 @@ Deux bibliothèques Python font le travail, testées sur des compose réels :
 > Une regex multi-ligne sur un YAML produit des indentations fausses
 > (`context:` à 6 espaces au lieu de 12) et Sail refuse de démarrer.
 > Le YAML se traite ligne par ligne.
+
+### Le script d'installation est relançable
+
+`installer-sail.sh` distingue trois états et n'en détruit aucun :
+
+| État trouvé | Ce que le script fait |
+|---|---|
+| compose présent **et** `pgsql` déjà en `build:` | affiche « Rien à faire » et sort en 0 |
+| compose présent, patch pgvector absent | saute 1/3 et 2/3, applique seulement 3/3 |
+| aucun compose | exécute 1/3 → 2/3 → 3/3 |
+
+Aucune branche ne supprime `vendor/`, `compose.yaml` ni `docker/pgsql/Dockerfile`.
+
+### Vérifier l'accès au démon Docker
+
+`verifier-sail.sh` commence par `docker info`. S'il échoue, le script donne le
+remède avant de continuer, et marque les contrôles 3 à 5 comme « non vérifiables »
+au lieu de les faire échouer bruyamment.
+
+```bash
+sudo usermod -aG docker $USER   # puis se déconnecter et se reconnecter
+docker info                     # doit afficher « Server Version: … »
+```
+
+Le groupe `docker` n'est lu qu'à l'ouverture de session : sans reconnexion,
+`docker` continue de refuser l'accès même après un `usermod` réussi.

@@ -8,6 +8,20 @@ cd "$ROOT"
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 KO=0
 
+say "0. Acces au demon Docker"
+DOCKER_OK=0
+if docker info >/dev/null 2>&1; then
+  echo "  ✅ docker repond"
+  DOCKER_OK=1
+else
+  echo "  ❌ docker ne repond pas (demon eteint ou utilisateur hors du groupe docker)"
+  echo "     Remede le plus courant :"
+  echo "       sudo usermod -aG docker \$USER"
+  echo "       puis DECONNEXION / RECONNEXION (le groupe n'est lu qu'a l'ouverture de session)"
+  echo "       puis : docker info"
+  KO=1
+fi
+
 say "1. Fichiers Sail"
 COMPOSE=""
 for c in compose.yaml compose.yml docker-compose.yaml docker-compose.yml; do
@@ -31,7 +45,9 @@ else
 fi
 
 say "3. Syntaxe du compose"
-if docker compose config >/dev/null 2>&1; then
+if [[ "$DOCKER_OK" != "1" ]]; then
+  echo "  ⏭  sans demon Docker, impossible a verifier"
+elif docker compose config >/dev/null 2>&1; then
   echo "  ✅ docker compose config valide"
 else
   echo "  ❌ docker compose config échoue :"
@@ -40,10 +56,16 @@ else
 fi
 
 say "4. Conteneurs"
-docker compose ps 2>/dev/null || true
+if [[ "$DOCKER_OK" == "1" ]]; then
+  docker compose ps 2>/dev/null || true
+else
+  echo "  ⏭"
+fi
 
 say "5. pgvector dans PostgreSQL"
-if docker compose exec -T pgsql psql -U sail -d laravel -tAc \
+if [[ "$DOCKER_OK" != "1" ]]; then
+  echo "  ⏭  sans demon Docker, impossible a verifier"
+elif docker compose exec -T pgsql psql -U sail -d laravel -tAc \
    "SELECT extversion FROM pg_extension WHERE extname='vector';" 2>/dev/null | grep -qE '^[0-9]'; then
   echo "  ✅ extension vector installée"
 else
