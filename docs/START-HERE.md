@@ -92,7 +92,25 @@ et coller le contenu de `docs/BRIEF-CODEX-01.md` à partir de la ligne
 La mission est 100 % texte : aucune clé API, aucun serveur MCP, aucun test
 vocal. La voix viendra en mission 02.
 
-## 6. Où est archivé le reste
+## 6. Quand quelque chose casse
+
+Une seule page : **`docs/REPARATIONS.md`** — les huit pannes déjà rencontrées,
+chacune avec son symptôme exact, sa cause vérifiée, la commande qui répare et la
+preuve que c'est réparé.
+
+Le raccourci, sans lire :
+
+```bash
+bash scripts/verifier-base.sh               # conteneurs arrêtés, base, pgvector
+bash scripts/verifier-apres-bootstrap.sh    # dépôt sain
+bash scripts/verifier-sail.sh               # Sail configuré ET démarré
+```
+
+Et le réflexe qui évite 80 % des problèmes : **les conteneurs s'arrêtent quand la
+machine se met en veille.** `Sail is not running.` ne veut pas dire que c'est
+cassé.
+
+## 7. Où est archivé le reste
 
 `docs/archive/` contient ce qui n'est plus actif : les 12 anciennes skills, les
 tests STT darija (protocole et résultat), l'audit des skills, et l'ancien zip.

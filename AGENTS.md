@@ -74,7 +74,8 @@ régional, national, contrôle), `session_year`, `resource`, `attempt`, `mastery
 - **Design** : respecter les tokens de la maquette (typo, espacements, palette
   crème/encre/terracotta, cartes arrondies, badges). FR par défaut, EN, AR (RTL).
 
-> **Environnement — règle stricte (voir `docs/ENVIRONNEMENT.md`).**
+> **Environnement — règle stricte (voir `docs/ENVIRONNEMENT.md`, et
+> `docs/REPARATIONS.md` en cas de panne).**
 > Aucun agent ne choisit son environnement. Interdits : conteneur improvisé hors
 > de `docker/`, image téléchargée pour contourner un prérequis, écriture d'un
 > environnement jetable dans `/tmp`, `sudo`/`chown`/`chmod` sans accord,
