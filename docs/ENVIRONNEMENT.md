@@ -621,3 +621,36 @@ Et pour vérifier que la base `testing` existe :
 
 `phpunit.xml` la pointe désormais (voir §13). Le premier test qui utilisera
 `RefreshDatabase` prouvera que tout est branché — pas avant.
+
+---
+
+## 15. `Sail is not running.` — que faire
+
+C'est le message que `sail artisan …` renvoie quand les **conteneurs sont
+arrêtés** (veille de la machine, redémarrage, `sail down`). Sail ne dit jamais
+lequel manque ni pourquoi.
+
+Une seule commande règle les cas courants et **prouve** le résultat :
+
+```bash
+bash scripts/verifier-base.sh
+```
+
+Elle enchaîne :
+
+| Étape | Ce qu'elle fait |
+|---|---|
+| 1 | vérifie que le démon Docker répond |
+| 2 | démarre ce qui manque (`up -d`) et **attend `pg_isready`** jusqu'à 120 s |
+| 3 | lit la version de l'extension `vector` |
+| 4 | crée la base `testing` si elle manque (celle que `phpunit.xml` pointe) |
+| 5 | affiche `migrate:status` |
+
+Sortie 0 seulement si tout est vert. Sinon elle affiche la commande de réparation.
+
+### Pourquoi c'était nécessaire
+
+Les deux tests livrés par Laravel (`true === true` et un `GET /` sur
+`welcome.blade.php`) **ne touchent aucune table**. Ils passent même quand
+PostgreSQL est éteint. « `Tests: 2 passed` » ne prouve donc rien sur la base —
+`verifier-base.sh` le prouve.
