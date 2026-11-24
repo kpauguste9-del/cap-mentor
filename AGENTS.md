@@ -3,7 +3,9 @@
 > Contrat d'exploitation pour les agents de code (Codex CLI en premier).
 > Ce fichier est lu à chaque session. Il prime sur toute convention par défaut.
 > Fichiers complémentaires : `docs/ARCHITECTURE.md`, `docs/AI-PLAYBOOK.md`,
-> `docs/MCP.md`, `docs/SKILLS.md`, `docs/DATA-MODEL.md`, `.agents/skills/*/SKILL.md`.
+> `docs/MCP.md`, `docs/SKILLS.md`, `docs/DATA-MODEL.md`, `docs/TIERS.md`, les ADR.
+> Les skills sont installées **sur la machine** (`~/.agents/skills/`), pas dans ce
+> dépôt : voir `codex-skills/README.md` et `docs/GUIDE-INSTALLER-SKILLS.md`.
 
 ---
 
@@ -143,7 +145,7 @@ app/Modules/
 - **DTOs** en `readonly class` pour tout ce qui traverse une frontière
   (HTTP → Action, Action → Job, Job → LLM). Jamais de `array` non typé.
 - **Validation** : Form Requests + règles nommées réutilisables. La validation
-  d'entrée LLM passe par un schéma JSON strict (voir `.agents/skills/llm-agents`).
+  d'entrée LLM passe par un schéma JSON strict (skill `llm-agent-tools`).
 - **Enums PHP 8.4** pour les états (`MasteryLevel`, `ValidationStatus`,
   `SessionState`). Pas de magic strings.
 - **Dates** : stocker en UTC, afficher en `Africa/Casablanca`. Attention : le
@@ -189,8 +191,9 @@ app/Modules/
     vérifié côté serveur avant appel.
 
 Détail complet dans `docs/AI-PLAYBOOK.md`. Charger la skill correspondante
-(`.agents/skills/voice-agent`, `llm-agent-tools`, `exam-bank-rag`,
-`adaptive-mastery`, `ai-eval-gate`) avant de toucher au domaine.
+(`voice-stack`, `turn-arbiter`, `simulation-tiers`, `pedagogical-rubric`,
+`simulation-engine`) avant de toucher au domaine. Ces skills sont installées
+dans `~/.agents/skills/`, pas dans le dépôt.
 
 ---
 

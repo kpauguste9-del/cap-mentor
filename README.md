@@ -25,14 +25,15 @@ la qualité de tout le code à venir.
 | `docs/UI-REFERENCE.md` | la maquette traduite en écrans et composants |
 | `docs/ROADMAP.md` | M0 → M6, avec démo attendue par jalon |
 | `docs/adr/0000-template.md` | gabarit de décision d'architecture |
-| `.agents/skills/*/SKILL.md` | 10 skills : Boost, modularité Laravel, Livewire, pgvector, agents, voix, LiveKit, forum, banque d'épreuves, maîtrise, évals, données de mineurs |
+| `codex-skills/` | **le pack de 5 skills à installer sur la machine** — voir ci-dessous |
 
-**Les 10 skills disponibles** : `laravel-boost-usage`, `laravel-modular`,
-`livewire-ui`, `db-pgvector`, `llm-agent-tools`, `voice-agent`,
-`realtime-livekit`, `forum-moderation`, `exam-bank-rag`, `adaptive-mastery`,
-`ai-eval-gate`, `privacy-minors`.
+**Les 5 skills du pack** (`codex-skills/`, à installer dans `~/.agents/skills/`) :
+`simulation-tiers`, `turn-arbiter`, `pedagogical-rubric`, `voice-stack`,
+`simulation-engine`. Installation : `docs/GUIDE-INSTALLER-SKILLS.md`.
 
-> Correction : il y en a **12**.
+> Les 12 anciennes skills du dépôt (`.agents/skills/`) sont **archivées** dans
+> `docs/archive/skills-obsoletes/` : elles ne correspondaient pas au modèle
+> multi-personas décrit dans `docs/TIERS.md`. Voir `docs/archive/AUDIT-SKILLS.md`.
 
 ---
 
@@ -71,7 +72,7 @@ codex            # puis /mcp dans la session
   valeurs.
 - Base Postgres exposée à l'agent : **rôle en lecture seule, base de dev
   uniquement**.
-- Données d'élèves : voir `.agents/skills/privacy-minors/SKILL.md` avant toute
+- Données d'élèves : voir `docs/archive/skills-obsoletes/privacy-minors/SKILL.md` avant toute
   écriture.
 
 ---
