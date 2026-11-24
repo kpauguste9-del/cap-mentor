@@ -33,19 +33,35 @@ for f in artisan composer.json app routes config; do
   if [[ -e "$f" ]]; then echo "  ✅ $f"; else echo "  ❌ MANQUE : $f"; KO=1; fi
 done
 
-say "4. Résidus à nettoyer ?"
+say "4. .gitignore : nos règles, et pas celles de Laravel ?"
+if [[ ! -f .gitignore ]]; then
+  echo "  ❌ .gitignore absent"
+  KO=1
+elif grep -qxF '/.codex' .gitignore; then
+  echo "  ❌ .gitignore contient '/.codex' (règle du modèle Laravel)"
+  echo "     Elle masque .codex/config.toml, qui doit être versionné."
+  echo "     Remède : git checkout -- .gitignore"
+  KO=1
+elif git check-ignore -q .codex/config.toml 2>/dev/null; then
+  echo "  ❌ .codex/config.toml est ignoré par git"
+  KO=1
+else
+  echo "  ✅ .gitignore sans '/.codex', et .codex/config.toml reste suivi"
+fi
+
+say "5. Résidus à nettoyer ?"
 if [[ -d .laravel-bootstrap ]]; then
   echo "  ⚠️  .laravel-bootstrap/ existe encore : rm -rf .laravel-bootstrap"
 else
   echo "  ✅ aucun résidu"
 fi
 
-say "5. Propriété des fichiers"
+say "6. Propriété des fichiers"
 N="$(find . -path ./.git -prune -o ! -user "$USER" -print 2>/dev/null | wc -l | tr -d ' ')"
 if [[ "$N" == "0" ]]; then echo "  ✅ tout appartient à $USER"
 else echo "  ⚠️  $N fichiers n'appartiennent pas à $USER → bash scripts/reparer-proprietaire.sh"; fi
 
-say "6. Versions"
+say "7. Versions"
 printf '  Laravel : '; grep -m1 '"laravel/framework"' composer.json | sed 's/.*: *"//;s/".*//' || echo "?"
 printf '  PHP requis : '; grep -m1 '"php"' composer.json | sed 's/.*: *"//;s/".*//' || echo "?"
 

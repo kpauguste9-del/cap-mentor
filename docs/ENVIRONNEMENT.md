@@ -491,3 +491,26 @@ Vérification :
 ```bash
 git check-ignore -v .codex/config.toml   # doit ne rien afficher
 ```
+
+### Pourquoi `git pull` refuse sur `.gitignore`
+
+Le `.gitignore` du modèle Laravel 13 contient `/.codex`. La première version de
+`bootstrap-laravel.sh` **fusionnait** ce fichier ligne à ligne avec le nôtre :
+la règle `/.codex` entrait donc dans un fichier versionné, qui masquait ensuite
+`.codex/config.toml`. Conséquence visible : `git pull` refusait de s'exécuter à
+chaque mise à jour, avec
+
+```
+error: Vos modifications locales aux fichiers suivants seraient écrasées par la fusion :
+	.gitignore
+```
+
+Le script **remplace** désormais le `.gitignore` de Laravel par le nôtre
+(`cp -a "$SAVE/.gitignore" .gitignore`) au lieu de le compléter. Le fichier
+retrouve exactement le contenu indexé, `git status` reste propre, `git pull`
+passe.
+
+`verifier-apres-bootstrap.sh` contrôle maintenant ce point (étape 4) :
+`/.codex` absent, et `.codex/config.toml` non ignoré par git.
+
+> Si le cas se présente quand même : `git checkout -- .gitignore`

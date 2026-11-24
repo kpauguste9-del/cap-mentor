@@ -108,12 +108,17 @@ rm -rf "$TMP"
 
 # --- 5. Restauration et fusion --------------------------------------------
 if [[ -f "$SAVE/.gitignore" ]]; then
-  # .gitignore = celui de Laravel (déjà en place) + nos lignes absentes
-  while IFS= read -r line; do
-    [[ -z "$line" ]] && continue
-    grep -qxF "$line" .gitignore || printf '%s\n' "$line" >> .gitignore
-  done < "$SAVE/.gitignore"
-  say ".gitignore fusionné (Laravel + Cap Mentor)"
+  # Le .gitignore de Cap Mentor REMPLACE celui de Laravel, il ne s'y ajoute pas.
+  #
+  # Pourquoi : le modèle Laravel 13 contient `/.codex`. Fusionner ligne à ligne
+  # ferait entrer cette règle dans notre fichier versionné, qui masquerait
+  # alors `.codex/config.toml`. Notre .gitignore reprend déjà les entrées
+  # Laravel utiles, sans `/.codex`.
+  #
+  # Conséquence pour git : le fichier est réécrit à l'identique de la version
+  # indexée, donc `git status` reste propre et `git pull` ne bloque plus.
+  cp -a "$SAVE/.gitignore" .gitignore
+  say ".gitignore de Cap Mentor restauré tel quel (le modèle Laravel est écarté)"
 fi
 
 if [[ -f "$SAVE/README.md" ]]; then
