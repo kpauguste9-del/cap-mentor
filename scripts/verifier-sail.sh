@@ -76,8 +76,11 @@ fi
 say "5. pgvector dans PostgreSQL"
 if [[ "$DOCKER_OK" != "1" ]]; then
   echo "  ⏭  sans demon Docker, impossible a verifier"
-elif docker compose exec -T pgsql psql -U sail -d laravel -tAc \
-   "SELECT extversion FROM pg_extension WHERE extname='vector';" 2>/dev/null | grep -qE '^[0-9]'; then
+elif docker compose exec -T pgsql \
+     bash -c 'psql -tA -U "$POSTGRES_USER" -d "$POSTGRES_DB"' 2>/dev/null <<'SQL' | grep -qE '^[0-9]'
+SELECT extversion FROM pg_extension WHERE extname = 'vector';
+SQL
+then
   echo "  ✅ extension vector installée"
 else
   echo "  ⚠️  extension vector absente." 
