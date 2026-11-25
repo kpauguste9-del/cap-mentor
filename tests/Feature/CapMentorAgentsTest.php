@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Modules\ExamBank\ImportCatalogue;
+use App\Modules\ExamBank\IndexExamPdf;
 use App\Modules\Learning\PrepareLessonJob;
 use App\Modules\Learning\VerifiedObservations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -37,7 +38,7 @@ final class CapMentorAgentsTest extends TestCase
         Http::fakeSequence('https://api.openai.com/*')
             ->push($this->completion([
                 'reply' => 'Séance sur les fractions.', 'objective' => 'Comparer',
-                'search_query' => 'fractions', 'steps' => ['Diagnostic'],
+                'search_query' => 'fractions', 'steps' => ['Diagnostic'], 'observation_ids' => ['invented'],
             ]))
             ->push($this->completion([
                 'recommendations' => [
@@ -50,7 +51,8 @@ final class CapMentorAgentsTest extends TestCase
         $this->artisan('cap-mentor:seance', [
             'message' => 'Comparer des fractions', 'niveau' => '1AC', 'maitrise' => 'consolidation',
         ])->expectsOutputToContain('https://example.org/sujet.pdf')
-            ->doesntExpectOutputToContain('Source inventée')->assertSuccessful();
+            ->doesntExpectOutputToContain('Source inventée')
+            ->doesntExpectOutputToContain('invented')->assertSuccessful();
         Http::assertSentCount(2);
     }
 
@@ -124,6 +126,40 @@ final class CapMentorAgentsTest extends TestCase
         $this->postJson($url, $payload)->assertOk()
             ->assertSee('\\usepackage{ProfCollege}', false)
             ->assertSee('\\textbackslash{}input', false);
+    }
+
+    public function test_index_has_one_entry_per_numbered_exercise_and_replaces_old_excerpts(): void
+    {
+        DB::table('cap_exam_entries')->insert([
+            'external_id' => 'MA-9', 'title' => 'Épreuve', 'level' => 'TC', 'topics' => 'arithmétique',
+            'source_url' => 'https://example.org/exam.pdf', 'search_text' => 'Épreuve',
+        ]);
+        $directory = sys_get_temp_dir().'/exam-'.bin2hex(random_bytes(6));
+        mkdir($directory);
+        $tool = $directory.'/pdftotext';
+        $pdf = $directory.'/exam.pdf';
+        touch($pdf);
+        file_put_contents($tool, <<<'SHELL'
+#!/bin/sh
+printf 'En-tête de la page avec les informations de session\n(5pt)     Exercice 01 :\nVérifier que 337 est premier.\n       Exercice 02 :\nCompléter le tableau de valeurs.\f'
+SHELL);
+        chmod($tool, 0700);
+        $path = getenv('PATH');
+        putenv('PATH='.$directory.':'.$path);
+
+        try {
+            $indexer = app(IndexExamPdf::class);
+            $this->assertSame(2, $indexer->index('MA-9', $pdf));
+            $this->assertSame(2, $indexer->index('MA-9', $pdf));
+            $this->assertDatabaseCount('cap_exam_entries', 3);
+            $this->assertDatabaseHas('cap_exam_entries', ['title' => 'Épreuve — Exercice 01', 'page' => 1]);
+            $this->assertDatabaseHas('cap_exam_entries', ['title' => 'Épreuve — Exercice 02', 'page' => 1]);
+        } finally {
+            putenv('PATH='.$path);
+            unlink($tool);
+            unlink($pdf);
+            rmdir($directory);
+        }
     }
 
     /** @param array<string, mixed> $content

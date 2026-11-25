@@ -66,7 +66,7 @@ final readonly class ExamBankAgent
         }
 
         return $rows->orderByRaw('CASE WHEN page IS NULL THEN 1 ELSE 0 END')->orderBy('id')->limit(18)->get([
-            'id', 'title', 'level', 'source_url', 'subject_url', 'answer_url', 'topics', 'page', 'excerpt',
+            'id', 'title', 'level', 'source_url', 'subject_url', 'answer_url', 'topics', 'stream', 'language', 'exam_kind', 'page', 'excerpt',
         ])->keyBy('id');
     }
 }

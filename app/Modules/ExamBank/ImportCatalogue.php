@@ -47,10 +47,13 @@ final class ImportCatalogue
                     DB::table('cap_exam_entries')->upsert([[
                         'external_id' => $id, 'title' => $title, 'level' => $level,
                         'topics' => (string) $row['themes'], 'source_url' => $url,
+                        'stream' => $row['filiere'] ?? null,
+                        'language' => $row['langue'] ?? null,
+                        'exam_kind' => $row['type_epreuve'] ?? null,
                         'subject_url' => $this->url($row['lien_sujet']),
                         'answer_url' => $this->url($row['lien_corrige']),
                         'search_text' => $title.' '.$row['themes'],
-                    ]], ['external_id'], ['title', 'level', 'topics', 'source_url', 'subject_url', 'answer_url', 'search_text']);
+                    ]], ['external_id'], ['title', 'level', 'topics', 'stream', 'language', 'exam_kind', 'source_url', 'subject_url', 'answer_url', 'search_text']);
                     $count++;
                 }
 

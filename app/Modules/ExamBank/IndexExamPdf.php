@@ -34,7 +34,13 @@ final class IndexExamPdf
                 continue;
             }
 
-            $parts = preg_split('/(?=^\h*(?:exercice|problème|تمرين|مسألة)\h*(?:n[°ºo]\h*)?[0-9٠-٩]+)/imu', $text, flags: PREG_SPLIT_NO_EMPTY) ?: [];
+            $marker = '/^\h*(?:\(\h*\p{Nd}+(?:[.,]\p{Nd}+)?\h*(?:pts?|points?)\h*\)\h*)?(?:exercice|problème|تمرين|مسألة)\h*(?:n[°ºo]\h*)?(\p{Nd}+)/imu';
+            preg_match_all($marker, $text, $matches, PREG_OFFSET_CAPTURE);
+            $starts = array_column($matches[0], 1) ?: [0];
+            $parts = [];
+            foreach ($starts as $index => $start) {
+                $parts[] = substr($text, $start, ($starts[$index + 1] ?? strlen($text)) - $start);
+            }
             foreach ($parts as $index => $part) {
                 $excerpt = trim($part);
                 if (mb_strlen($excerpt) < 20) {
@@ -42,8 +48,11 @@ final class IndexExamPdf
                 }
                 $entries[] = [
                     'external_id' => 'pdf:'.hash('sha256', $reference.':'.$page.':'.$index),
-                    'parent_id' => $source->id, 'title' => $source->title, 'level' => $source->level,
-                    'topics' => $source->topics, 'source_url' => $source->source_url,
+                    'parent_id' => $source->id,
+                    'title' => isset($matches[1][$index]) ? $source->title.' — Exercice '.$matches[1][$index][0] : $source->title,
+                    'level' => $source->level,
+                    'topics' => $source->topics, 'stream' => $source->stream,
+                    'language' => $source->language, 'exam_kind' => $source->exam_kind, 'source_url' => $source->source_url,
                     'subject_url' => $source->subject_url, 'answer_url' => $source->answer_url,
                     'page' => $page, 'excerpt' => mb_substr($excerpt, 0, 2000),
                     'search_text' => $source->title.' '.$source->topics.' '.mb_substr($excerpt, 0, 12000),

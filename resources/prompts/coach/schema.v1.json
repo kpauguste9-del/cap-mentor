@@ -1,0 +1,12 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reply", "objective", "search_query", "steps", "observation_ids"],
+    "properties": {
+        "reply": {"type": "string"},
+        "objective": {"type": "string"},
+        "search_query": {"type": "string"},
+        "steps": {"type": "array", "items": {"type": "string"}},
+        "observation_ids": {"type": "array", "items": {"type": "string"}}
+    }
+}

@@ -16,10 +16,14 @@ return new class extends Migration
             $table->text('title');
             $table->string('level')->index();
             $table->text('topics');
+            $table->text('stream')->nullable();
+            $table->string('language')->nullable();
+            $table->string('exam_kind')->nullable();
             $table->text('source_url');
             $table->text('subject_url')->nullable();
             $table->text('answer_url')->nullable();
             $table->foreignId('parent_id')->nullable()->constrained('cap_exam_entries')->cascadeOnDelete();
+            $table->index('parent_id');
             $table->unsignedInteger('page')->nullable();
             $table->text('excerpt')->nullable();
             $table->text('search_text');
