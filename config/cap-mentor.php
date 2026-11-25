@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'api_key' => env('CAP_MENTOR_AI_KEY'),
+    'observer_credential' => env('CAP_MENTOR_OBSERVER_CREDENTIAL'),
+    'observation_export' => env('CAP_MENTOR_OBSERVATION_EXPORT'),
+    'model' => env('CAP_MENTOR_AI_MODEL', 'gpt-4.1-mini'),
+];
