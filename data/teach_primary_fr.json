@@ -1,0 +1,420 @@
+{
+  "metadata": {
+    "id": "worldbank-teach-primary-v2-fr",
+    "name": "Teach Primary (2e édition) — Adapté pour Cap-Mentor",
+    "language": "fr",
+    "version": "2.0-2021",
+    "license": "CC BY 4.0 IGO",
+    "source": "Molina, E., Pushparatnam, A., Melo, C., Wilichowski, T., Del Toro Mijares, A. T., Ding, E., Aloys, J. B., Carter, E., & Singal, N. (2021). Teach Primary : Manuel d'Observateur (Deuxième édition). Washington, DC : The World Bank.",
+    "attribution_disclaimer": "Ceci est une adaptation d'une œuvre originale de la Banque mondiale. Les points de vue et opinions exprimés dans l'adaptation sont de la seule responsabilité de l'auteur ou des auteurs de l'adaptation et ne sont pas ceux de La Banque mondiale.",
+    "compliance_morocco": {
+      "law": "Loi n° 09-08 (CNDP Maroc)",
+      "captures_student_pii": false,
+      "captures_audio_video": false,
+      "local_storage_ready": true
+    },
+    "protocol": {
+      "segments_per_lesson": 2,
+      "segment_duration_minutes": 15,
+      "behavior_scale": ["N/A", "F", "M", "E"],
+      "behavior_labels": {
+        "N/A": "Non applicable / Non observé",
+        "F": "Faible",
+        "M": "Moyen",
+        "E": "Élevé"
+      },
+      "element_scale_min": 1,
+      "element_scale_max": 5
+    }
+  },
+  "time_on_task": {
+    "id": "0",
+    "title": "Temps passé sur l'apprentissage",
+    "snapshots_minutes": [4, 9, 14],
+    "behaviors": [
+      {
+        "id": "0.1",
+        "label": "L'enseignant fournit une activité d'apprentissage à la plupart des élèves",
+        "options": ["OUI", "NON"]
+      },
+      {
+        "id": "0.2",
+        "label": "Les élèves travaillent sur leurs tâches",
+        "options": ["N/A", "F", "M", "E"],
+        "anchors": {
+          "F": "6 élèves ou plus sont hors tâche",
+          "M": "2 à 5 élèves sont hors tâche",
+          "E": "Tous les élèves travaillent sur leur tâche (0 ou 1 élève hors tâche)"
+        }
+      }
+    ]
+  },
+  "areas": [
+    {
+      "id": "A",
+      "title": "Culture de la salle de classe",
+      "soft_skill_focus": true,
+      "description": "L'enseignant crée une culture propice à l'apprentissage, un climat affectif sécurisant et des attentes comportementales positives.",
+      "elements": [
+        {
+          "id": "1",
+          "title": "Environnement d'apprentissage favorable",
+          "soft_skills_mapped": ["Empathie", "Bienveillance", "Respect & Inclusion", "Écoute émotionnelle"],
+          "description": "L'enseignant crée une atmosphère où les élèves se sentent en sécurité et soutenus sur le plan affectif.",
+          "behaviors": [
+            {
+              "id": "1.1",
+              "label": "L'enseignant traite tous les élèves avec respect",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne traite pas tous les élèves avec respect (crie, humilie, utilise le sarcasme ou ignore des élèves).",
+                "M": "Traite les élèves avec un certain respect (pas d'irrespect, mais ton neutre/distant, n'utilise pas les prénoms ou la politesse).",
+                "E": "Traite tous les élèves avec respect (utilise les prénoms, dit « s'il te plaît / merci », écoute attentivement avec bienveillance)."
+              },
+              "coach_micro_actions": [
+                "Appeler systématiquement chaque élève par son prénom lors des échanges.",
+                "Se placer à hauteur de regard et remercier l'élève après sa prise de parole."
+              ]
+            },
+            {
+              "id": "1.2",
+              "label": "L'enseignant utilise un langage positif avec les élèves",
+              "allow_na": false,
+              "anchors": {
+                "F": "N'utilise pas de langage positif (aucun mot d'encouragement ou utilise des expressions décourageantes).",
+                "M": "Utilise parfois un langage positif générique (ex. « Bien », « D'accord » répétés mécaniquement).",
+                "E": "Utilise régulièrement un langage positif, chaleureux et sincère qui valorise les élèves."
+              },
+              "coach_micro_actions": [
+                "Viser un ratio de 4 encouragements sincères pour 1 recadrage.",
+                "Remplacer les « Bien » automatiques par une phrase chaleureuse explicite."
+              ]
+            },
+            {
+              "id": "1.3",
+              "label": "L'enseignant répond aux besoins des élèves",
+              "allow_na": true,
+              "anchors": {
+                "F": "Ignore ou rejette les besoins émotionnels, matériels ou physiques exprimés par un élève.",
+                "M": "Répond partiellement ou sans empathie au besoin mais sans résoudre vraiment le problème.",
+                "E": "Identifie rapidement et répond avec attention aux besoins affectifs, physiques ou matériels des élèves."
+              },
+              "coach_micro_actions": [
+                "Faire un tour visuel de la classe toutes les 5 minutes pour repérer les signes de détresse ou de blocage.",
+                "Valider l'émotion d'un élève frustré avant de corriger son exercice."
+              ]
+            },
+            {
+              "id": "1.4",
+              "label": "L'enseignant n'affiche pas de préjugés et remet en question les stéréotypes (genre & handicap/inclusion)",
+              "allow_na": false,
+              "sub_behaviors": ["1.4a Genre", "1.4b Handicap / Inclusion"],
+              "scoring_rule": "Si 1.4a ou 1.4b = F alors F ; sinon si l'un = E alors E ; sinon M.",
+              "anchors": {
+                "F": "Affiche des préjugés ou favorise un groupe (genre ou élèves sans difficultés) dans la parole ou les rôles.",
+                "M": "N'affiche pas de préjugés et donne des chances égales de participation à tous.",
+                "E": "Donne des chances égales ET déconstruit activement les stéréotypes par des exemples valorisants."
+              },
+              "coach_micro_actions": [
+                "Alterner consciemment filles/garçons et premier rang/fond de classe dans les questions difficiles.",
+                "Confier un rôle de responsabilité à un élève habituellement en retrait."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "title": "Attentes positives en termes de comportement",
+          "soft_skills_mapped": ["Régulation émotionnelle", "Maîtrise de soi", "Leadership calme", "Gestion constructive des conflits"],
+          "description": "L'enseignant promeut un comportement positif en reconnaissant les attitudes attendues et en recadrant calmement.",
+          "behaviors": [
+            {
+              "id": "2.1",
+              "label": "L'enseignant définit des attentes claires en termes de comportement pour les activités en classe",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne définit aucune attente comportementale lors du lancement des activités.",
+                "M": "Formule des attentes floues ou superficielles (ex. « Soyez sages », « Travaillez bien »).",
+                "E": "Énonce clairement et positivement les comportements attendus avant ou pendant chaque tâche."
+              },
+              "coach_micro_actions": [
+                "Annoncer en 1 phrase le niveau sonore et la posture attendus avant de lancer un exercice."
+              ]
+            },
+            {
+              "id": "2.2",
+              "label": "L'enseignant reconnaît le comportement positif des élèves",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne remarque jamais les comportements positifs des élèves.",
+                "M": "Remarque les comportements de manière vague (ex. « Bravo à ce groupe » sans dire pourquoi).",
+                "E": "Reconnaît spécifiquement le comportement positif qui respecte ou dépasse les attentes."
+              },
+              "coach_micro_actions": [
+                "Nommer le comportement précis observé : « Merci au groupe 2 qui chuchote pour ne pas gêner les autres »."
+              ]
+            },
+            {
+              "id": "2.3",
+              "label": "L'enseignant réoriente la mauvaise conduite en se concentrant sur le comportement attendu",
+              "allow_na": false,
+              "anchors": {
+                "F": "S'énerve, menace, punit de façon disproportionnée ou ignore un chahut qui bloque le cours.",
+                "M": "Se concentre uniquement sur l'interdit (« Arrête de parler ! ») plutôt que sur l'attendu.",
+                "E": "Reste calme et redirige efficacement l'élève vers le comportement positif attendu (ou la classe est déjà autorégulée)."
+              },
+              "coach_micro_actions": [
+                "Respirer 2 secondes avant d'intervenir et formuler l'attendu au positif (« Regarde le tableau » au lieu de « Arrête de te retourner »)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Enseignement",
+      "soft_skill_focus": false,
+      "description": "L'enseignant approfondit la compréhension des élèves, écoute leurs raisonnements et offre un feedback constructif.",
+      "elements": [
+        {
+          "id": "3",
+          "title": "Facilitation de la leçon",
+          "soft_skills_mapped": ["Clarté de communication", "Connexion au vécu des élèves"],
+          "behaviors": [
+            {
+              "id": "3.1",
+              "label": "L'enseignant énonce clairement les objectifs de la leçon et y relie les activités",
+              "allow_na": false
+            },
+            {
+              "id": "3.2",
+              "label": "L'enseignant explique le contenu à l'aide de multiples formes de représentation",
+              "allow_na": false
+            },
+            {
+              "id": "3.3",
+              "label": "L'enseignant établit des liens avec d'autres connaissances ou la vie quotidienne des élèves",
+              "allow_na": false
+            },
+            {
+              "id": "3.4",
+              "label": "L'enseignant fait une démonstration par mise en scène ou réflexion à voix haute",
+              "allow_na": false
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "title": "Vérifications de la compréhension",
+          "soft_skills_mapped": ["Écoute active", "Adaptabilité & Flexibilité", "Patience pédagogique"],
+          "behaviors": [
+            {
+              "id": "4.1",
+              "label": "L'enseignant utilise des questions ou stratégies pour vérifier la compréhension",
+              "allow_na": false
+            },
+            {
+              "id": "4.2",
+              "label": "L'enseignant surveille la plupart des élèves pendant le travail indépendant ou en groupe",
+              "allow_na": true
+            },
+            {
+              "id": "4.3",
+              "label": "L'enseignant adapte l'enseignement selon le niveau des élèves",
+              "allow_na": false
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "title": "Commentaires (Feedback)",
+          "soft_skills_mapped": ["Communication constructive", "Accompagnement bienveillant"],
+          "behaviors": [
+            {
+              "id": "5.1",
+              "label": "L'enseignant fournit des commentaires ou invites spécifiques qui aident à clarifier les incompréhensions",
+              "allow_na": false
+            },
+            {
+              "id": "5.2",
+              "label": "L'enseignant fournit des commentaires spécifiques qui aident à comprendre pourquoi une réponse est réussie",
+              "allow_na": false
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "title": "Réflexion critique",
+          "soft_skills_mapped": ["Ouverture d'esprit", "Stimulation intellectuelle"],
+          "behaviors": [
+            {
+              "id": "6.1",
+              "label": "L'enseignant pose des questions ouvertes",
+              "allow_na": false
+            },
+            {
+              "id": "6.2",
+              "label": "L'enseignant fournit des tâches de réflexion",
+              "allow_na": false
+            },
+            {
+              "id": "6.3",
+              "label": "Les élèves posent des questions ouvertes ou effectuent des tâches de réflexion",
+              "allow_na": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Compétences socio-émotionnelles",
+      "soft_skill_focus": true,
+      "description": "L'enseignant développe chez les élèves l'autonomie, la persévérance face aux défis et les compétences sociales et collaboratives.",
+      "elements": [
+        {
+          "id": "7",
+          "title": "Autonomie",
+          "soft_skills_mapped": ["Partage du leadership", "Confiance accordée", "Prise en compte du point de vue élève"],
+          "description": "L'enseignant permet aux élèves de faire des choix et d'assumer des rôles significatifs.",
+          "behaviors": [
+            {
+              "id": "7.1",
+              "label": "L'enseignant propose des choix aux élèves",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne propose aucun choix explicite aux élèves ; impose toute la démarche.",
+                "M": "Propose au moins un choix superficiel non lié à l'apprentissage (ex. couleur du stylo).",
+                "E": "Propose explicitement au moins un choix substantiel lié à l'objectif d'apprentissage (méthode, sujet, ordre des tâches)."
+              },
+              "coach_micro_actions": [
+                "Laisser les élèves choisir entre 2 exercices de niveau équivalent ou choisir la méthode de résolution."
+              ]
+            },
+            {
+              "id": "7.2",
+              "label": "L'enseignant offre aux élèves des occasions d'assumer des rôles dans la classe",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne confie aucun rôle aux élèves ; l'enseignant centralise tout.",
+                "M": "Confie uniquement des rôles logistiques mineurs (effacer le tableau, distribuer les feuilles).",
+                "E": "Confie des rôles pédagogiques significatifs (expliquer sa démarche au tableau, animer un sous-groupe, corriger avec un pair)."
+              },
+              "coach_micro_actions": [
+                "Demander à un élève de venir expliquer au tableau « comment il a réfléchi » plutôt que de le faire soi-même."
+              ]
+            },
+            {
+              "id": "7.3",
+              "label": "Les élèves se portent volontaires pour participer en classe",
+              "allow_na": false,
+              "anchors": {
+                "F": "Peu ou pas d'élèves ne se portent volontaires pour s'exprimer.",
+                "M": "Seuls toujours les mêmes quelques élèves lèvent la main.",
+                "E": "La majorité des élèves se portent volontaires avec confiance pour exprimer leurs idées."
+              },
+              "coach_micro_actions": [
+                "Instaurer 3 à 5 secondes de silence (« Wait Time ») après chaque question pour laisser le temps aux timides de lever la main."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "title": "Persévérance (Growth Mindset)",
+          "soft_skills_mapped": ["Encouragement de l'effort", "Bienveillance face à l'erreur", "Motivation & Résilience"],
+          "description": "L'enseignant valorise les efforts, adopte une attitude positive face aux erreurs/défis et encourage les objectifs.",
+          "behaviors": [
+            {
+              "id": "8.1",
+              "label": "L'enseignant reconnaît les efforts des élèves plutôt que uniquement les résultats ou le talent",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne félicite pas les efforts ou complimente uniquement l'intelligence innée (« Tu es très intelligent »).",
+                "M": "Félicite parfois le résultat sans nommer les efforts fournis.",
+                "E": "Valorise explicitement les efforts, les stratégies utilisées et le travail fourni par les élèves."
+              },
+              "coach_micro_actions": [
+                "Féliciter le processus (« J'aime la stratégie que tu as essayée ») plutôt que la personne (« Tu es fort »)."
+              ]
+            },
+            {
+              "id": "8.2",
+              "label": "L'enseignant a une attitude positive face aux difficultés des élèves",
+              "allow_na": false,
+              "anchors": {
+                "F": "S'impatiente, soupire ou pénalise l'élève lorsqu'il se trompe ou bloque.",
+                "M": "Reste neutre face à l'erreur mais passe vite à un autre élève sans rassurer.",
+                "E": "Normalise l'erreur comme une étape normale d'apprentissage, rassure l'élève et l'aide avec patience à surmonter l'obstacle."
+              },
+              "coach_micro_actions": [
+                "Utiliser la phrase : « Cette erreur est très intéressante car elle va nous aider tous à comprendre ! »"
+              ]
+            },
+            {
+              "id": "8.3",
+              "label": "L'enseignant encourage l'établissement d'objectifs",
+              "allow_na": false,
+              "anchors": {
+                "F": "Ne parle jamais d'objectifs personnels de progression avec les élèves.",
+                "M": "Mentionne vaguement l'importance de réussir plus tard ou aux examens.",
+                "E": "Aide concrètement les élèves à se fixer des objectifs à court ou long terme et à suivre leurs progrès."
+              },
+              "coach_micro_actions": [
+                "Terminer la séance en demandant à chaque élève 1 petit défi personnel pour le prochain cours."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "title": "Compétences sociales et esprit de collaboration",
+          "soft_skills_mapped": ["Intelligence collective", "Médiation & Empathie", "Coopération"],
+          "description": "L'enseignant favorise la collaboration entre pairs et les compétences interpersonnelles (empathie, écoute mutuelle).",
+          "behaviors": [
+            {
+              "id": "9.1",
+              "label": "L'enseignant encourage la collaboration des élèves par l'interaction entre pairs",
+              "allow_na": false,
+              "anchors": {
+                "F": "Aucune interaction entre élèves n'est proposée.",
+                "M": "Demande un travail côte à côte ou superficiel (ex. comparer juste la réponse finale avec son voisin).",
+                "E": "Organise de vraies tâches collaboratives où les élèves co-construisent, débattent ou s'entraident."
+              },
+              "coach_micro_actions": [
+                "Intégrer 2 minutes de « Réfléchis – Échange avec ton voisin – Partage » (Think-Pair-Share) au milieu du cours."
+              ]
+            },
+            {
+              "id": "9.2",
+              "label": "L'enseignant favorise les compétences interpersonnelles des élèves",
+              "allow_na": false,
+              "anchors": {
+                "F": "N'encourage ni l'écoute mutuelle, ni l'empathie, ni le partage entre élèves.",
+                "M": "Demande brièvement d'écouter un camarade ou de prêter un stylo sans approfondir.",
+                "E": "Encourage activement la prise de perspective, l'empathie, l'écoute respectueuse des idées d'autrui ou la résolution pacifique de désaccords."
+              },
+              "coach_micro_actions": [
+                "Demander à un élève : « Peux-tu reformuler avec tes mots l'idée que ta camarade vient de proposer ? »"
+              ]
+            },
+            {
+              "id": "9.3",
+              "label": "Les élèves collaborent entre eux grâce à l'interaction entre pairs",
+              "allow_na": false,
+              "anchors": {
+                "F": "Les élèves travaillent isolément ou se disputent / s'ignorent lors d'un travail de groupe.",
+                "M": "Certains élèves collaborent, mais d'autres restent passifs ou exclus du groupe.",
+                "E": "Les élèves s'entraident volontiers, s'écoutent et travaillent harmonieusement ensemble."
+              },
+              "coach_micro_actions": [
+                "Attribuer un rôle clair à chaque membre d'un binôme/groupe pour éviter qu'un élève reste à l'écart."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
