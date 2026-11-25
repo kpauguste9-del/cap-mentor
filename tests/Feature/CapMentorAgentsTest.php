@@ -90,6 +90,8 @@ final class CapMentorAgentsTest extends TestCase
             'mastery' => 'consolidation', 'duration_minutes' => 45,
         ];
         $this->postJson('/cap-mentor/seances', $context)->assertUnauthorized();
+        $this->get('/cap-mentor/seances/a04a397b-abb2-45f3-a6e8-f699e9aef08d')
+            ->assertRedirect('/cap-mentor');
 
         $teacher = User::factory()->create();
         $id = $this->actingAs($teacher)->postJson('/cap-mentor/seances', $context)
@@ -98,6 +100,40 @@ final class CapMentorAgentsTest extends TestCase
         $this->getJson('/cap-mentor/seances/'.$id)->assertOk()->assertJsonPath('status', 'queued');
         $this->actingAs(User::factory()->create())
             ->getJson('/cap-mentor/seances/'.$id)->assertNotFound();
+    }
+
+    public function test_worker_prepares_a_revision_with_the_previous_lesson(): void
+    {
+        config(['cap-mentor.api_key' => 'test-key', 'queue.default' => 'database']);
+        Http::preventStrayRequests();
+        Http::fakeSequence('https://api.openai.com/*')
+            ->push($this->completion([
+                'reply' => 'Première séance.', 'objective' => 'Comparer les fractions',
+                'search_query' => '', 'steps' => ['Diagnostic'], 'observation_ids' => [],
+            ]))
+            ->push($this->completion([
+                'reply' => 'Séance raccourcie.', 'objective' => 'Comparer les fractions',
+                'search_query' => '', 'steps' => ['Activité courte'], 'observation_ids' => [],
+            ]));
+
+        $teacher = User::factory()->create();
+        $context = ['message' => 'Comparer des fractions', 'level' => '1AC', 'mastery' => 'consolidation', 'duration_minutes' => 50];
+        $id = $this->actingAs($teacher)->postJson('/cap-mentor/seances', $context)->assertAccepted()->json('id');
+        $this->artisan('queue:work', ['--once' => true])->assertSuccessful();
+        $this->getJson('/cap-mentor/seances/'.$id)->assertJsonPath('status', 'ready');
+
+        $revision = array_replace($context, ['message' => 'Réduis à 30 minutes', 'duration_minutes' => 30, 'previous_id' => $id]);
+        $revisionId = $this->postJson('/cap-mentor/seances', $revision)->assertAccepted()->json('id');
+        $this->artisan('queue:work', ['--once' => true])->assertSuccessful();
+        $this->getJson('/cap-mentor/seances/'.$revisionId)
+            ->assertJsonPath('result.lesson.reply', 'Séance raccourcie.');
+
+        Http::assertSent(static function ($request): bool {
+            $context = json_decode($request['messages'][1]['content'], true, flags: JSON_THROW_ON_ERROR);
+
+            return ($context['duration_minutes'] ?? null) === 30
+                && ($context['previous_lesson']['reply'] ?? null) === 'Première séance.';
+        });
     }
 
     public function test_authenticated_teacher_can_download_only_recommended_exercises(): void
