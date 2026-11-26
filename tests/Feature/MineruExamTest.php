@@ -9,6 +9,7 @@ use App\Modules\ExamBank\Latex\LessonSheet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 use ZipArchive;
 
@@ -18,6 +19,7 @@ final class MineruExamTest extends TestCase
 
     public function test_mineru_formulas_are_preserved_in_the_worksheet(): void
     {
+        Storage::fake('local');
         DB::table('cap_exam_entries')->insert([
             'external_id' => 'test-arithmetique', 'title' => 'Arithmétique', 'level' => 'TC',
             'topics' => 'divisibilité', 'source_url' => 'https://example.org/source',
@@ -42,12 +44,20 @@ final class MineruExamTest extends TestCase
                     ],
                 ]],
             ], JSON_THROW_ON_ERROR));
+            $zip->addFromString('document.tex', 'Source MinerU');
+            $zip->addFromString('images/figure.png', 'fixture');
             $zip->close();
 
             config(['cap-mentor.mineru_url' => 'http://mineru.test']);
             Http::preventStrayRequests();
             Http::fake(['http://mineru.test/v1/file_parse' => Http::response(file_get_contents($file))]);
             $this->assertSame(2, app(IndexExamPdf::class)->index('test-arithmetique', $file));
+            $this->assertSame(2, app(IndexExamPdf::class)->index('test-arithmetique', $file));
+            Http::assertSentCount(1);
+            $archives = array_values(array_filter(Storage::disk('local')->files('mineru'), fn (string $name): bool => str_ends_with($name, '.zip')));
+            $this->assertCount(1, $archives);
+            $this->assertSame(file_get_contents($file), Storage::disk('local')->get($archives[0]));
+
             $entries = DB::table('cap_exam_entries')->where('page', 2)->orderBy('id')->get()->map(fn ($entry) => (array) $entry)->all();
             $this->assertCount(2, $entries);
             $tex = app(LessonSheet::class)->render('Nombres premiers', $entries, 'lycee');

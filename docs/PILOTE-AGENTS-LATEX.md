@@ -105,3 +105,32 @@ Les images et figures autonomes ainsi que la séparation automatique du corrigé
 restent à intégrer. Comparer la fiche à la page source avant distribution.
 
 [API file-parse de MinerU](https://opendatalab.github.io/MinerU/usage/file_parse/)
+
+### Conservation et réutilisation
+
+Le connecteur demande les sorties `default` et `latex` dans le même appel.
+Il conserve le ZIP complet (dont `document.tex`, le JSON et les éventuelles
+images) sur le disque privé Laravel, par défaut dans
+`storage/app/private/mineru/`. Le nom dépend de l’empreinte du PDF, de
+l’URL MinerU et de `CAP_MENTOR_MINERU_REVISION`. Une réindexation avec les
+mêmes paramètres relit le ZIP sans nouvel appel. Augmenter la révision après
+un changement de modèle, de profil ou de version MinerU pour obtenir une
+nouvelle archive. Le fichier LaTeX brut reste distinct de la fiche composée
+par Cap Mentor.
+
+### Mesurer le débit
+
+Sur la machine où tourne MinerU, avec Python 3 et curl, utiliser deux ou
+plusieurs PDF représentatifs :
+
+```sh
+python3 scripts/mesurer-debit-mineru.py sujet-texte.pdf sujet-scan.pdf
+```
+
+Le script préchauffe MinerU, puis envoie le même lot avec un et deux appels
+simultanés. Il affiche le temps, le débit et l’égalité du Markdown entre les
+deux passages. Il appelle l’API directement et contourne la réutilisation des
+archives côté Laravel. Pour mesurer la mémoire pendant le test, observer le
+processus MinerU ou utiliser `docker stats` si MinerU tourne en conteneur.
+L’égalité du Markdown mesure la stabilité entre les deux essais. La fidélité
+des formules se vérifie visuellement sur les épreuves sources.
