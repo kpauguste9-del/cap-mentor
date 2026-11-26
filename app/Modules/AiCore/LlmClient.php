@@ -29,8 +29,8 @@ final class LlmClient
         $model = config('cap-mentor.model');
         $startedAt = microtime(true);
 
-        $response = Http::acceptJson()->withToken($key)->timeout(25)->post(
-            'https://api.openai.com/v1/chat/completions',
+        $response = Http::acceptJson()->withToken($key)->withoutRedirecting()->timeout(25)->post(
+            rtrim(config('cap-mentor.api_base'), '/').'/chat/completions',
             [
                 'model' => $model,
                 'response_format' => [

@@ -134,3 +134,21 @@ archives côté Laravel. Pour mesurer la mémoire pendant le test, observer le
 processus MinerU ou utiliser `docker stats` si MinerU tourne en conteneur.
 L’égalité du Markdown mesure la stabilité entre les deux essais. La fidélité
 des formules se vérifie visuellement sur les épreuves sources.
+
+## Passerelle LiteLLM
+
+Laravel peut appeler une passerelle compatible OpenAI. Dans le fichier
+d’environnement de Laravel, définir l’URL de base (terminée par `/v1`),
+la clé d’accès au proxy et l’alias déclaré dans le proxy :
+
+```dotenv
+CAP_MENTOR_AI_BASE_URL=http://litellm:4000/v1
+CAP_MENTOR_AI_MODEL=cap-mentor-chat
+CAP_MENTOR_AI_KEY=cle-du-proxy
+```
+
+Remplacer `litellm` par le nom accessible depuis le worker Laravel.
+Conserver les clés Gemini et Mistral côté LiteLLM. Vider le cache Laravel
+et redémarrer les workers après le changement. Le proxy doit préserver les
+réponses JSON structurées. Vérifier le basculement sur une erreur 503 du
+modèle principal avec le second modèle réellement configuré.

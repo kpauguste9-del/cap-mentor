@@ -20,6 +20,13 @@ final readonly class PrepareLesson
             $lesson['search_query'], $context['level'], $context['mastery'],
         );
 
-        return ['lesson' => $lesson, 'exercises' => $results];
+        $searchStatus = match (true) {
+            $results !== [] => 'found',
+            ! $this->bank->coversLevel($context['level']) => 'level_unavailable',
+            trim($lesson['search_query']) === '' => 'query_needed',
+            default => 'no_match',
+        };
+
+        return ['lesson' => $lesson, 'exercises' => $results, 'search_status' => $searchStatus];
     }
 }

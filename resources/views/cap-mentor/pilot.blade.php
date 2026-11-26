@@ -63,6 +63,7 @@
             const token = document.querySelector('meta[name="csrf-token"]').content;
             const endpoint = @json(url('/cap-mentor/seances'));
             let previousId = null;
+            let previousLevel = null;
 
             function element(parent, tag, text) {
                 const node = document.createElement(tag);
@@ -85,17 +86,26 @@
                 button.disabled = true;
                 status.textContent = 'Préparation de la séance en cours…';
                 const context = Object.fromEntries(new FormData(form));
-                context.previous_id = previousId;
+                context.previous_id = context.level === previousLevel ? previousId : null;
 
                 try {
                     const {id} = await request(endpoint, {method: 'POST', body: JSON.stringify(context)});
                     for (let attempt = 0; attempt < 55; attempt++) {
                         await new Promise(resolve => setTimeout(resolve, 2000));
                         const {status: state, result} = await request(endpoint + '/' + encodeURIComponent(id));
-                        if (state === 'failed') throw new Error('Génération indisponible');
-                        if (state !== 'ready') continue;
+                        if (state === 'failed') {
+                            status.textContent = result?.error_code === 'provider_unavailable'
+                                ? 'Le service IA est momentanément indisponible. Réessayez dans quelques instants.'
+                                : 'La préparation de la séance a échoué. Vous pouvez relancer la demande.';
+                            return;
+                        }
+                        if (state !== 'ready') {
+                            status.textContent = state === 'queued' ? 'Demande en attente…' : 'Préparation de la séance en cours…';
+                            continue;
+                        }
 
                         previousId = id;
+                        previousLevel = context.level;
                         const turn = document.createElement('article');
                         element(turn, 'h2', context.message);
                         element(turn, 'p', result.lesson.reply);
@@ -107,14 +117,19 @@
                             const choice = document.createElement('input');
                             choice.type = 'checkbox';
                             choice.value = exercise.id;
-                            label.append(choice, ' Ajouter à la fiche');
+                            const hasExcerpt = typeof exercise.excerpt === 'string' && exercise.excerpt.trim() !== '';
+                            label.append(choice, hasExcerpt ? ' Ajouter l’extrait à la fiche' : ' Ajouter le lien à la fiche');
                             selections.push(choice);
                             const link = element(turn, 'a', exercise.title);
                             const destination = new URL(exercise.subject_url || exercise.source_url);
                             if (['https:', 'http:'].includes(destination.protocol)) {
                                 link.href = destination.href;
                             }
-                            element(turn, 'p', (exercise.page ? 'Page ' + exercise.page : 'Référence au catalogue') + ' · ' + exercise.reason);
+                            const availability = hasExcerpt
+                                ? 'Extrait disponible · à relire avant diffusion'
+                                : 'Référence seule · énoncé absent de la fiche';
+                            const page = exercise.page ? ' · Page ' + exercise.page : '';
+                            element(turn, 'p', availability + page + ' · ' + exercise.reason);
                         }
                         if (selections.length) {
                             const download = element(turn, 'button', 'Télécharger la fiche LaTeX');
@@ -142,7 +157,12 @@
                                 }
                             });
                         } else {
-                            element(turn, 'p', 'Aucune référence adaptée dans le catalogue.');
+                            const searchMessages = {
+                                level_unavailable: 'Le catalogue ne contient encore aucune épreuve pour ce niveau.',
+                                query_needed: 'Précisez la notion pour rechercher des épreuves.',
+                                no_match: 'Aucune référence adaptée à cette demande dans le catalogue.',
+                            };
+                            element(turn, 'p', searchMessages[result.search_status] ?? searchMessages.no_match);
                         }
                         conversation.prepend(turn);
                         form.elements.message.value = '';

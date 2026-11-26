@@ -6,6 +6,8 @@ namespace App\Modules\Learning;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -44,7 +46,13 @@ final class PrepareLessonJob implements ShouldQueue
 
     public function failed(?Throwable $error): void
     {
+        $unavailable = $error instanceof ConnectionException
+            || ($error instanceof RequestException && in_array($error->response->status(), [429, 502, 503, 504], true));
+
         DB::table('cap_lesson_requests')->where('id', $this->lessonId)
-            ->whereIn('status', ['queued', 'running'])->update(['status' => 'failed', 'updated_at' => now()]);
+            ->whereIn('status', ['queued', 'running'])->update([
+                'status' => 'failed', 'updated_at' => now(),
+                'result' => json_encode(['error_code' => $unavailable ? 'provider_unavailable' : 'generation_failed'], JSON_THROW_ON_ERROR),
+            ]);
     }
 }

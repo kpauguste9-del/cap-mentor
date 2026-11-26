@@ -24,6 +24,8 @@ final class LessonSheet
                 $body[] = ($exercise['excerpt_format'] ?? '') === 'mineru'
                     ? $this->renderMineru($exercise['excerpt'])
                     : $this->escape($exercise['excerpt']);
+            } else {
+                $body[] = '\\emph{Référence seule. Consultez la source pour accéder à l’énoncé.}';
             }
             $source = $exercise['subject_url'] ?? $exercise['source_url'];
             $page = $exercise['page'] === null ? '' : ', page '.(int) $exercise['page'];

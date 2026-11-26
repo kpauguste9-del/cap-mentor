@@ -33,7 +33,7 @@ final class LessonController
             PrepareLessonJob::dispatch($id);
         } catch (Throwable $error) {
             (new PrepareLessonJob($id))->failed($error);
-            throw $error;
+            report($error);
         }
 
         return response()->json(['id' => $id], 202);

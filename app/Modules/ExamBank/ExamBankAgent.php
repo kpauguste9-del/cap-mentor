@@ -54,6 +54,11 @@ final readonly class ExamBankAgent
         return [];
     }
 
+    public function coversLevel(string $level): bool
+    {
+        return DB::table('cap_exam_entries')->where('level', ExamLevel::normalize($level))->exists();
+    }
+
     /** @return Collection<int, object> */
     private function candidates(string $query, string $level): Collection
     {

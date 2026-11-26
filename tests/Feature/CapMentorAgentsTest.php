@@ -126,7 +126,8 @@ final class CapMentorAgentsTest extends TestCase
         $revisionId = $this->postJson('/cap-mentor/seances', $revision)->assertAccepted()->json('id');
         $this->artisan('queue:work', ['--once' => true])->assertSuccessful();
         $this->getJson('/cap-mentor/seances/'.$revisionId)
-            ->assertJsonPath('result.lesson.reply', 'Séance raccourcie.');
+            ->assertJsonPath('result.lesson.reply', 'Séance raccourcie.')
+            ->assertJsonPath('result.search_status', 'level_unavailable');
 
         Http::assertSent(static function ($request): bool {
             $context = json_decode($request['messages'][1]['content'], true, flags: JSON_THROW_ON_ERROR);
@@ -134,6 +135,29 @@ final class CapMentorAgentsTest extends TestCase
             return ($context['duration_minutes'] ?? null) === 30
                 && ($context['previous_lesson']['reply'] ?? null) === 'Première séance.';
         });
+    }
+
+    public function test_gateway_503_is_reported_without_exposing_provider_details(): void
+    {
+        config([
+            'cap-mentor.api_base' => 'http://litellm.test/v1/',
+            'cap-mentor.api_key' => 'test-key',
+            'cap-mentor.model' => 'cap-mentor-chat',
+            'queue.default' => 'sync',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake(['http://litellm.test/v1/chat/completions' => Http::response(['error' => 'internal provider detail'], 503)]);
+
+        $teacher = User::factory()->create();
+        $context = ['message' => 'Comparer des fractions', 'level' => '1AC', 'mastery' => 'consolidation', 'duration_minutes' => 50];
+        $id = $this->actingAs($teacher)->postJson('/cap-mentor/seances', $context)->assertAccepted()->json('id');
+        $this->getJson('/cap-mentor/seances/'.$id)->assertOk()
+            ->assertJsonPath('status', 'failed')
+            ->assertJsonPath('result.error_code', 'provider_unavailable')
+            ->assertDontSee('internal provider detail');
+        Http::assertSent(fn ($request): bool => $request->url() === 'http://litellm.test/v1/chat/completions'
+            && $request['model'] === 'cap-mentor-chat'
+        );
     }
 
     public function test_authenticated_teacher_can_download_only_recommended_exercises(): void
@@ -150,6 +174,9 @@ final class CapMentorAgentsTest extends TestCase
                 'exercises' => [[
                     'id' => 12, 'title' => 'Exercice #1', 'excerpt' => '\\input{test}',
                     'source_url' => 'https://example.org/epreuve', 'subject_url' => null, 'page' => 2,
+                ], [
+                    'id' => 13, 'title' => 'Catalogue', 'excerpt' => null,
+                    'source_url' => 'https://example.org/catalogue', 'subject_url' => null, 'page' => null,
                 ]],
             ], JSON_THROW_ON_ERROR),
         ]);
@@ -162,6 +189,8 @@ final class CapMentorAgentsTest extends TestCase
         $this->postJson($url, $payload)->assertOk()
             ->assertSee('\\usepackage{ProfCollege}', false)
             ->assertSee('\\textbackslash{}input', false);
+        $this->postJson($url, ['profile' => 'college', 'exercises' => [13]])->assertOk()
+            ->assertSee('Référence seule. Consultez la source', false);
     }
 
     public function test_index_has_one_entry_per_numbered_exercise_and_replaces_old_excerpts(): void
