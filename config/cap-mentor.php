@@ -6,5 +6,6 @@ return [
     'api_key' => env('CAP_MENTOR_AI_KEY'),
     'observer_credential' => env('CAP_MENTOR_OBSERVER_CREDENTIAL'),
     'observation_export' => env('CAP_MENTOR_OBSERVATION_EXPORT'),
+    'mineru_url' => env('CAP_MENTOR_MINERU_URL'),
     'model' => env('CAP_MENTOR_AI_MODEL', 'gpt-4.1-mini'),
 ];

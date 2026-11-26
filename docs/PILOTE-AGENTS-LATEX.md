@@ -74,3 +74,34 @@ Exécuter la suite Laravel et Pint avant la revue. Vérifier en complément
 les deux modèles sous `resources/latex`, un PDF texte, un scan et les
 cas pédagogiques de référence. La qualité du classement réel dépend de
 l'échantillon d'épreuves, du modèle configuré et de la validation pédagogique.
+
+## Indexation avec MinerU
+
+La commande d'indexation accepte l'API locale **file-parse** de MinerU 4.x.
+Installez MinerU selon sa documentation et lancez le serveur de parsing avec le
+profil `standard`, puis son service `file-parse-server` sur un réseau privé.
+
+```sh
+mineru-kit api-server --host 127.0.0.1 --port 8000 --tier standard
+```
+
+Dans un deuxième terminal :
+
+```sh
+mineru-kit file-parse-server --api-url http://127.0.0.1:8000
+```
+
+Configurer `CAP_MENTOR_MINERU_URL=http://127.0.0.1:8003` lorsque PHP tourne
+sur le même hôte. Si PHP tourne dans Docker, utiliser l’adresse du service sur
+le réseau Docker privé. Appliquer les migrations, vider le cache de
+configuration, puis relancer `cap-mentor:indexer-pdf` avec le PDF local et sa
+référence de catalogue. PHP doit disposer de l'extension `zip`.
+Quand `CAP_MENTOR_MINERU_URL` est vide, l'indexation existante utilise Poppler
+et Tesseract.
+
+Le connecteur consomme les blocs de texte et de formules du JSON structuré.
+Les extraits MinerU acceptent un sous-ensemble de commandes LaTeX mathématiques.
+Les images et figures autonomes ainsi que la séparation automatique du corrigé
+restent à intégrer. Comparer la fiche à la page source avant distribution.
+
+[API file-parse de MinerU](https://opendatalab.github.io/MinerU/usage/file_parse/)

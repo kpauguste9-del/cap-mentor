@@ -10,6 +10,8 @@ use Symfony\Component\Process\Process;
 
 final class IndexExamPdf
 {
+    public function __construct(private readonly MineruPdf $mineru) {}
+
     public function index(string $reference, string $path): int
     {
         $source = DB::table('cap_exam_entries')->where('external_id', $reference)->whereNull('page')->first();
@@ -17,17 +19,14 @@ final class IndexExamPdf
             throw new RuntimeException('Référence inconnue, PDF inaccessible ou taille supérieure à 50 Mo.');
         }
         $pdf = realpath($path);
-        $process = new Process(['pdftotext', '-f', '1', '-l', '100', '-layout', $pdf, '-'], timeout: 30);
-        $process->mustRun();
-        $pages = explode("\f", $process->getOutput());
-        if (end($pages) === '') {
-            array_pop($pages);
-        }
+        $endpoint = config('cap-mentor.mineru_url');
+        $useMineru = is_string($endpoint) && $endpoint !== '';
+        $pages = $useMineru ? $this->mineru->pages($pdf, $endpoint) : $this->extractText($pdf);
 
         $entries = [];
         foreach ($pages as $offset => $text) {
             $page = $offset + 1;
-            if (mb_strlen(trim($text)) < 20) {
+            if (! $useMineru && mb_strlen(trim($text)) < 20) {
                 $text = $this->recognizeScan($pdf, $page);
             }
             if (trim($text) === '') {
@@ -54,7 +53,8 @@ final class IndexExamPdf
                     'topics' => $source->topics, 'stream' => $source->stream,
                     'language' => $source->language, 'exam_kind' => $source->exam_kind, 'source_url' => $source->source_url,
                     'subject_url' => $source->subject_url, 'answer_url' => $source->answer_url,
-                    'page' => $page, 'excerpt' => mb_substr($excerpt, 0, 2000),
+                    'page' => $page, 'excerpt' => $useMineru ? $excerpt : mb_substr($excerpt, 0, 2000),
+                    'excerpt_format' => $useMineru ? 'mineru' : 'text',
                     'search_text' => $source->title.' '.$source->topics.' '.mb_substr($excerpt, 0, 12000),
                 ];
             }
@@ -73,6 +73,19 @@ final class IndexExamPdf
         });
 
         return count($entries);
+    }
+
+    /** @return list<string> */
+    private function extractText(string $pdf): array
+    {
+        $process = new Process(['pdftotext', '-f', '1', '-l', '100', '-layout', $pdf, '-'], timeout: 30);
+        $process->mustRun();
+        $pages = explode("\f", $process->getOutput());
+        if (end($pages) === '') {
+            array_pop($pages);
+        }
+
+        return $pages;
     }
 
     private function recognizeScan(string $pdf, int $page): string
