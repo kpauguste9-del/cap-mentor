@@ -1,0 +1,908 @@
+%======================================================================
+%  LES PERSONNES ÂGÉES AU MAROC, AU BÉNIN, EN AFRIQUE DE L'OUEST
+%  ET DANS LE MONDE
+%----------------------------------------------------------------------
+%  Compilation des indicateurs officiels issus des documents de
+%  référence : HCP (Maroc), INStaD / INSAE (Bénin), OOAS-CEDEAO,
+%  ONU (UN DESA, UNSD), OMS, UNFPA, Banque mondiale, Eurostat.
+%
+%  Compilation :  pdflatex rapport_personnes_agees.tex   (× 2, pour la
+%                 table des matières et les références croisées)
+%======================================================================
+\documentclass[11pt,a4paper]{article}
+
+%--------------------------- Encodage et langue -----------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}      % requis sous pdfLaTeX
+\usepackage{lmodern}             % polices vectorielles Latin Modern
+\usepackage[french]{babel}
+\usepackage{microtype}           % micro-typographie (crénage, débordements)
+
+%--------------------------- Mise en page ------------------------------
+\usepackage[a4paper,left=2cm,right=2cm,top=2.2cm,bottom=2.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{colortbl}            % lignes d'en-tête colorées
+\usepackage{booktabs}            % filets horizontaux de qualité
+\usepackage{longtable}           % tableaux sur plusieurs pages
+\usepackage{array,tabularx}
+\usepackage{enumitem}            % listes compactes
+\usepackage{titlesec}            % titres de sections colorés
+\usepackage{fancyhdr}
+\usepackage{lastpage}            % « Page X sur Y »
+\usepackage{ragged2e}
+
+%--------------------------- Palette -----------------------------------
+\definecolor{bleufonce}{RGB}{31,78,121}    % titres, en-têtes de tableaux
+\definecolor{bleumoyen}{RGB}{46,109,164}   % sous-titres
+\definecolor{bleuclair}{RGB}{238,244,250}  % lignes alternées
+\definecolor{grille}{RGB}{157,181,204}     % filets
+\definecolor{gristexte}{RGB}{85,85,85}
+
+%--------------------------- Titres ------------------------------------
+\titleformat{\section}
+  {\Large\bfseries\color{bleufonce}}{\thesection.}{0.55em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{bleumoyen}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+%--------------------------- Pied de page ------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[L]{\scriptsize\color{gristexte}Les personnes âgées --- compilation
+des sources officielles (HCP, INStaD, OOAS-CEDEAO, ONU, Banque mondiale,
+Eurostat)}
+\fancyfoot[R]{\scriptsize\color{gristexte}Page \thepage\ sur \pageref{LastPage}}
+
+%--------------------------- Commandes sémantiques ---------------------
+% Ligne « Source : ... » sous un tableau
+\newcommand{\source}[1]{\par\nopagebreak\vspace{2pt}
+  {\small\itshape\color{gristexte}Source : #1.\par}\vspace{4pt}}
+% Note de bas de bloc (avertissements, remarques)
+\newcommand{\note}[1]{\par\nopagebreak\vspace{2pt}
+  {\small\itshape\color{gristexte}#1\par}\vspace{4pt}}
+% En-tête de tableau (ligne colorée, texte blanc)
+\newcommand{\entete}[1]{\rowcolor{bleufonce}\textcolor{white}{\textbf{#1}}}
+% Ligne alternée
+\newcommand{\paire}{\rowcolor{bleuclair}}
+% Référence cliquable pour la bibliographie
+\newcommand{\refsource}[2]{\item[\textcolor{bleufonce}{[#1]}] #2\\
+  \href{#1}{\ttfamily\small\color{bleufonce}#1}}
+
+%--------------------------- Listes compactes --------------------------
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.4em}
+
+%--------------------------- Hyperliens --------------------------------
+\usepackage[colorlinks=true,linkcolor=bleufonce,urlcolor=bleufonce,
+            citecolor=bleufonce]{hyperref}
+
+%======================================================================
+\begin{document}
+
+%----------------------------------------------------------------------
+%  PAGE DE TITRE
+%----------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\Huge\bfseries\color{bleufonce} LES PERSONNES ÂGÉES AU MAROC,\\[4pt]
+   AU BÉNIN, EN AFRIQUE DE L'OUEST\\[4pt] ET DANS LE MONDE\par}
+  \vspace{0.9cm}
+  {\large Compilation des indicateurs officiels issus des documents de
+   référence\par}
+  \vspace{0.3cm}
+  {\normalsize\color{gristexte}
+   HCP · INStaD / INSAE · OOAS-CEDEAO · ONU (UN DESA, UNSD) · OMS ·
+   UNFPA · Banque mondiale · Eurostat\par}
+  \vspace{0.7cm}
+  {\color{bleufonce}\rule{0.75\textwidth}{1.2pt}\par}
+  \vspace{1.0cm}
+
+  \begin{center}
+  \begin{tabularx}{0.94\textwidth}{@{}>{\columncolor{bleuclair}}X@{}}
+  \multicolumn{1}{@{}l@{}}{\cellcolor{bleufonce}\textcolor{white}{\textbf{Documents fusionnés dans cette compilation}}}\\
+  \textbf{1.} Haut-Commissariat au Plan (Maroc) --- \og Les personnes âgées
+  au Maroc : analyse issue du RGPH de 2024 \fg{} (hcp.ma, réf.~246236)\\
+  \textbf{2.} INStaD (Bénin) --- \og Principaux indicateurs
+  socio-démographiques et économiques \fg{} du RGPH-4 (février~2016) et
+  \og Projections démographiques révisées 2014-2063 \fg{}\\
+  \textbf{3.} Ministère des Affaires sociales et de la Microfinance (Bénin)
+  --- \og Directives de prise en charge psychosociale des personnes âgées
+  au niveau communautaire \fg{} (mars~2019)\\
+  \textbf{4.} OOAS / CEDEAO --- \og Plan stratégique régional 2020-2024 pour
+  le vieillissement en bonne santé dans la région CEDEAO \fg{} et Plan
+  stratégique 2027-2031 (validé en décembre~2026 à Abuja)\\
+  \textbf{5.} ONU --- UN DESA Division de la population (World Population
+  Ageing, World Population Prospects 2022/2023) et UNSD (Demographic
+  Yearbook)\\
+  \textbf{6.} Banque mondiale (WDI, seuil 65~ans et plus, année 2024/2025)
+  et Eurostat (structure de la population, 1\up{er} janvier 2025)\\
+  \textbf{7.} CEPED / revue Population --- \og L'Afrique face au
+  vieillissement annoncé de sa population \fg{} (2024)\\
+  \end{tabularx}
+  \end{center}
+
+  \vspace{1.0cm}
+  {\normalsize Décembre~2026 --- Document de synthèse : toutes les données
+   sont reproduites à l'identique des sources citées ; chaque partie
+   indique le document d'origine.\par}
+  \vfill
+\end{titlepage}
+
+%----------------------------------------------------------------------
+\tableofcontents
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+%======================================================================
+\section{Objet du document et note méthodologique}
+%======================================================================
+Ce document fusionne, sans modification des données, les indicateurs
+publiés dans les documents officiels recensés au cours de la recherche sur
+les personnes âgées au Maroc, au Bénin et en Afrique de l'Ouest. Chaque
+partie restitue les chiffres tels qu'ils figurent dans le document
+d'origine, en citant la source. Les intitulés des indicateurs reprennent
+le vocabulaire des institutions : effectif, poids, indice de vieillissement,
+rapport de dépendance de vieillesse, taux d'accroissement annuel moyen
+(TAAM), etc.
+
+\subsection{Seuils d'âge retenus par chaque source}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{3.1cm}X@{}}
+\entete{Source} & \entete{Seuil utilisé} & \entete{Précision publiée par la source} \\
+\paire HCP (Maroc) & 60 ans et plus &
+  Retenu \og afin de garantir la comparabilité et la cohérence avec les
+  analyses statistiques et sociodémographiques \fg{} antérieures
+  (RGPH 2004, 2014). Population \og municipale \fg{} recensée au
+  1\up{er} septembre 2024. \\
+INStaD / INSAE (Bénin) & 60 ans et 65 ans et plus &
+  Le RGPH-4 publie les deux seuils (60 ans et plus : 4,4~\% ;
+  65~ans et plus : 2,8~\%). L'OMS définit la personne âgée comme quelqu'un
+  de plus de 60~ans ; selon le découpage des tranches d'âges admis au
+  Bénin, il s'agit d'une personne ayant 60~ans et plus. \\
+\paire OOAS / CEDEAO & 60 ans et plus &
+  OMS : 65~ans et plus ; définition sociale : 60~ans (âge de cessation
+  d'activité). L'étude OOAS retient 60~ans, \og âge moyen de retraite
+  dans la région \fg{}. \\
+ONU (UN DESA) & 60 ans puis 65 ans &
+  Statistiquement, le seuil de 60~ans a prévalu jusqu'à la fin des
+  années~2010 ; plus récemment, le seuil utilisé est généralement celui
+  de 65~ans. \\
+\paire Banque mondiale & 65 ans et plus &
+  Population âgée de 65~ans et plus en pourcentage de la population
+  totale. \\
+\end{tabularx}
+\source{HCP, RGPH~2024 ; INStaD, RGPH-4 et Directives PEC~2019 ;
+OOAS, plan stratégique 2020-2024 ; UN~DESA ; Banque mondiale (WDI)}
+
+\note{Avertissement : les chiffres exprimés au seuil de 60~ans et plus
+(HCP, INStaD, OOAS, ONU-Afrique) et ceux exprimés au seuil de 65~ans et
+plus (Banque mondiale, Eurostat) ne sont pas directement comparables sans
+tenir compte de cette différence de seuil. Les quelques divergences entre
+documents d'un même pays (par exemple au Bénin) sont signalées dans la
+partie correspondante et laissées telles que publiées.}
+
+%======================================================================
+\section{Le cadre mondial : qui recense les personnes âgées ?}
+%======================================================================
+\subsection{Les organismes de référence}
+\begin{itemize}
+  \item \textbf{Nations Unies --- UN~DESA, Division de la population} :
+  publie périodiquement depuis 2002 les rapports sur le vieillissement
+  démographique (série \emph{World Population Ageing}) et les
+  \emph{World Population Prospects} ; le dernier rapport, datant de 2023,
+  concerne le vieillissement dans les pays les moins avancés.
+  \item \textbf{Nations Unies --- UNSD (Division de statistique)} : le
+  \emph{Demographic Yearbook} centralise les données de recensement par
+  âge et par sexe transmises par les instituts nationaux de statistique.
+  \item \textbf{Instituts nationaux de statistique} : ils réalisent les
+  recensements généraux de la population --- Haut-Commissariat au Plan
+  (RGPH 2004, 2014 et 2024 au Maroc), INSAE / INStaD (RGPH 1979, 1992,
+  2002 et 2013 au Bénin).
+  \item \textbf{Autres organismes} cités par les documents : OMS, UNFPA,
+  HelpAge International, Banque mondiale (WDI), Eurostat, ainsi que
+  l'OOAS (Organisation ouest-africaine de la Santé) pour l'espace CEDEAO.
+\end{itemize}
+
+\subsection{Jalons institutionnels cités par le rapport du HCP}
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}X@{}}
+\entete{Année} & \entete{Jalon} \\
+\paire 1948 & Résolution~213 de l'Assemblée générale de l'ONU sur les
+  droits des personnes âgées \\
+1977 & Le Conseil économique et social de l'ONU traite spécifiquement la
+  problématique du vieillissement \\
+\paire 1982 & Première Assemblée mondiale sur le vieillissement, à Vienne \\
+1991 & Résolution \og Les principes des Nations Unies pour les personnes
+  âgées \fg{} (5 principes et 17 sous-principes) \\
+\paire 2002 & Deuxième Assemblée (Madrid) : Plan d'action international de
+  Madrid sur le vieillissement --- personnes âgées et développement ;
+  santé et bien-être ; environnements favorables \\
+2002--2023 & Publications périodiques de la Division de la population
+  (UN~DESA) ; dernier rapport (2023) sur le vieillissement dans les pays
+  les moins avancés \\
+\end{tabularx}
+\source{HCP, \og Les personnes âgées au Maroc --- analyse issue du RGPH de
+2024 \fg{}, chapitre~1 (cadre de référence)}
+
+\subsection{Le monde vieillit : chiffres publiés}
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}Xp{2.9cm}@{}}
+\entete{Indicateur} & \entete{Valeur publiée} & \entete{Source} \\
+\paire Part mondiale des 65 ans et plus &
+  5,5~\% en 1974 ; 10,3~\% en 2024 ; 20,7~\% en 2074 (projetée) &
+  Nations Unies (2023) \\
+Nombre de personnes âgées (65 ans et plus) &
+  761 millions en 2021 ; 1,6 milliard en 2050 (plus que doublement) &
+  Nations Unies \\
+\paire Personnes de 80 ans et plus &
+  Plus que triplement prévu entre 2024 et 2074 & Nations Unies (2023) \\
+Pays les moins avancés (2023) &
+  3,7~\% de personnes âgées (structure démographique encore jeune) &
+  Nations Unies (2023) \\
+\paire Pays en développement / développés &
+  9~\% dans les pays en développement ; 20~\% dans les pays développés &
+  Nations Unies (2023) \\
+Part des 60 ans et plus (monde) &
+  Une personne sur six aura 60 ans ou plus d'ici 2030 ; 2,1 milliards de
+  60~ans et plus en 2050 ; 426 millions de 80~ans et plus en 2050
+  (triplés depuis 2020) & OMS \\
+\end{tabularx}
+\source{HCP, RGPH~2024 (chapitre~1, statistiques mondiales) ; OMS cité par
+les documents béninois}
+
+%======================================================================
+\section{L'Afrique}
+%======================================================================
+\begin{tabularx}{\textwidth}{@{}p{4.7cm}Xp{2.8cm}@{}}
+\entete{Indicateur (60 ans et plus)} & \entete{Valeur publiée} &
+\entete{Source} \\
+\paire Effectif de 60 ans et plus (2015) & 64,4 millions & UN~DESA \\
+Projection 2030 & 105,4 millions & UN~DESA \\
+\paire Effectif de 60 ans et plus (2022) & 78 millions, soit 5,5~\% de la
+  population & Nations Unies (WPP 2022) \\
+Projection 2050 & 215 millions, soit 8,7~\% de la population ; triplement
+  en trois décennies ; croissance jusqu'à 7~\% par an dans certains pays &
+  Nations Unies (WPP 2022) \\
+\paire Disparités sous-régionales (2022) & Environ 8--9~\% en Afrique du
+  Nord et en Afrique australe ; en deçà de 5~\% en Afrique de l'Ouest,
+  centrale et de l'Est & Nations Unies (WPP 2022) \\
+Fécondité du continent & 4,2 enfants par femme en 2022 (de 2,4 au sud à
+  5,5 en Afrique centrale ; 5 en Afrique de l'Ouest) & Nations Unies
+  (WPP 2022) \\
+\paire Espérance de vie à la naissance & 62~ans en 2022 (inférieure de
+  10~ans à la moyenne mondiale) ; de 53~ans au Tchad à 77~ans en Algérie &
+  Nations Unies (WPP 2022) \\
+\end{tabularx}
+\source{UN~DESA, \og Strengthening data collection to address ageing in
+Africa \fg{} ; Nations Unies, World Population Prospects~2022, repris par
+le CEPED / revue Population (2024)}
+
+%======================================================================
+\section{L'Afrique de l'Ouest et la CEDEAO}
+%======================================================================
+\subsection{Démographie du vieillissement (seuil : 60 ans et plus)}
+\begin{tabularx}{\textwidth}{@{}Xp{3.0cm}p{2.7cm}p{3.4cm}@{}}
+\entete{Indicateur} & \entete{Estimation 2022} & \entete{Projection 2050} &
+\entete{Source} \\
+\paire Personnes de 60 ans et plus & 20 millions & 53 millions &
+  Nations Unies (WPP 2022) \\
+Proportion dans la population totale & 4,7~\% & 6,9~\% &
+  Nations Unies (WPP 2022) \\
+\paire Part des femmes parmi les 60 ans et plus & 53,2~\% & 52,4~\% &
+  Nations Unies (WPP 2022) \\
+Indice synthétique de fécondité & 4,9 enfants par femme &
+  3,1 enfants par femme & Nations Unies (WPP 2022) \\
+\paire Espérance de vie à la naissance (ensemble) & 57 ans & 64 ans &
+  Nations Unies (WPP 2022) \\
+Espérance de vie --- femmes / hommes (2022) & 58 ans / 56 ans &
+  65 ans / 62 ans & Nations Unies (WPP 2022) \\
+\paire Proportion de 60 ans et plus (CEPED) & 4,9~\% en 2005 & 9,3~\% &
+  CEPED \\
+\end{tabularx}
+\source{Nations Unies, World Population Prospects~2022 (via CEPED / revue
+Population, 2024) ; CEPED, \og Les relations intergénérationnelles en
+Afrique \fg{}}
+
+Selon les données de l'Organisation ouest-africaine de la Santé (OOAS) et
+de la CEDEAO : la population âgée de 60~ans et plus dans l'espace CEDEAO,
+estimée à 16,7~millions en 2017, devrait atteindre près de 53~millions à
+l'horizon 2050, soit plus de 30~\% de la population âgée de l'Afrique. La
+CEDEAO regroupe 15~États membres (Bénin, Burkina~Faso, Cap-Vert,
+Côte~d'Ivoire, Gambie, Ghana, Guinée, Guinée-Bissau, Liberia, Mali, Niger,
+Nigeria, Sénégal, Sierra~Leone et Togo) avec une population de plus de
+350~millions d'habitants.
+
+\subsection{OOAS : plan stratégique régional pour le vieillissement en bonne santé}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
+\entete{Élément} & \entete{Contenu publié} \\
+\paire Plan stratégique 2020--2024 &
+  Élaboré par l'OOAS sur instruction de l'Assemblée des ministres de la
+  Santé de la CEDEAO (Abuja, juin~2017) ; adopté en mai~2019 par l'AMS de
+  Cotonou ; mise en oeuvre commencée en 2020 ; arrivé à échéance en 2024. \\
+Coût prévisionnel &
+  11~769~300~000 francs~CFA (environ 23~536~600 dollars~US, à
+  1~USD = 500~FCFA). \\
+\paire Analyse de situation santé &
+  Rapport d'analyse de la situation de la santé des personnes âgées dans
+  les pays membres, permettant d'identifier le profil épidémiologique de
+  la région. \\
+Profil épidémiologique &
+  Transition épidémiologique : persistance des maladies infectieuses et
+  émergence des maladies chroniques non transmissibles --- au premier rang
+  les maladies cardiovasculaires (hypertension artérielle), puis le
+  diabète, les affections ostéo-articulaires, oculaires et les troubles
+  cognitifs, ainsi que la dépression. Mortalité communément liée aux
+  accidents vasculaires cérébraux, au choc septique, au paludisme et au
+  cancer. \\
+\paire Obstacles identifiés &
+  Freins et facteurs favorables au vieillissement en bonne santé recensés
+  dans tous les pays CEDEAO (environnement et systèmes de santé) ;
+  prise en charge médicale assurée par des structures de soins
+  conventionnelles \og généralement non adaptées à leurs besoins \fg{}. \\
+Projections citées &
+  Le nombre de personnes de 60~ans et plus en Afrique passerait de
+  64~millions en 2015 à 147~millions en 2050, pour l'essentiel en Afrique
+  subsaharienne, particulièrement dans les pays membres de la CEDEAO. \\
+\paire Suite du dispositif &
+  Évaluation externe finale du plan 2020-2024 ; Plan stratégique
+  2027-2031 pour le vieillissement actif et en bonne santé, validé à Abuja
+  du 8 au 10~décembre~2026 ; lancement du Réseau de recherche sur la santé
+  des personnes âgées en Afrique de l'Ouest (RR~SPA~AO), hébergé par
+  l'OOAS (agenda régional de recherche, base de données sur la santé des
+  personnes âgées, formation de chercheurs). \\
+\end{tabularx}
+\source{OOAS, \og 2020--2024 Regional Strategic Plan on Healthy Ageing in
+ECOWAS Region \fg{} ; OOAS, termes de référence de l'évaluation du plan ;
+APS / SenePlus (décembre~2026), atelier d'Abuja}
+
+%======================================================================
+\section{Comparaison internationale : Afrique et Europe (seuil : 65 ans et plus)}
+%======================================================================
+\note{Contrairement aux parties précédentes (seuil 60~ans), le classement
+ci-dessous utilise le seuil de 65~ans et plus, base statistique de la
+Banque mondiale (année 2024) et d'Eurostat.}
+
+\subsection{Les pays d'Afrique les plus concernés (2024)}
+\begin{tabularx}{0.82\textwidth}{@{}p{1.0cm}Xr@{}}
+\entete{Rang} & \entete{Pays} & \entete{Part des 65 ans et plus (2024)} \\
+\paire 1 & Maurice & 13,53~\% \\
+2 & Tunisie & 9,53~\% \\
+\paire 3 & Seychelles & 8,54~\% \\
+4 & Maroc & 8,14~\% \\
+\paire 5 & Cap-Vert & 6,86~\% \\
+6 & Afrique du Sud & 6,69~\% \\
+\paire 7 & Algérie & 6,58~\% \\
+8 & Égypte & 5,12~\% \\
+\paire 9 & Libye & 5,02~\% \\
+10 & Djibouti & 4,85~\% \\
+\paire --- & Moyenne africaine & environ 4~\% \\
+--- & Bénin & 3,12~\% en 2024 ; 3,15~\% en 2025 \\
+\end{tabularx}
+\source{Banque mondiale (WDI), classement publié par TheGlobalEconomy.com
+(\og Elderly population \fg{}, Afrique, 2024) ; valeurs Bénin 2024/2025 :
+TheGlobalEconomy.com}
+
+En effectifs absolus de personnes de 65~ans et plus, les plus gros
+contingents d'Afrique sont le Nigeria (environ 7,1~millions), l'Afrique du
+Sud (environ 4,3~millions) et le Ghana (environ 1,3~million). La moyenne
+mondiale s'établit à 10,69~\% (données 2025, 196~pays).
+
+\subsection{Les pays d'Europe les plus concernés (2024)}
+\begin{tabularx}{0.82\textwidth}{@{}p{1.0cm}Xr@{}}
+\entete{Rang} & \entete{Pays} & \entete{Part des 65 ans et plus (2024)} \\
+\paire 1 & Italie & 24,62~\% \\
+2 & Portugal & 24,53~\% \\
+\paire 3 & Grèce & 23,94~\% \\
+4 & Finlande & 23,90~\% \\
+\paire 5 & Allemagne & 23,20~\% \\
+6 & Croatie & 23,19~\% \\
+\paire 7 & France & 22,15~\% \\
+8 & Bulgarie & 22,03~\% \\
+\paire 9 & Slovénie & 21,77~\% \\
+10 & Lettonie & 21,74~\% \\
+\paire --- & Union européenne (UE-27) & 21,6~\% en 2024 ; 22,0~\% au
+  1\up{er} janvier 2025, soit 99 millions de personnes \\
+\end{tabularx}
+\source{Eurostat (Statistics Explained, structure de la population au
+1\up{er} janvier 2025 : Italie 24,7~\%, Portugal 24,3~\%, Bulgarie
+24,0~\%) ; Banque mondiale / TheGlobalEconomy.com pour le classement 2024}
+
+%======================================================================
+\section{Le Maroc --- \og Les personnes âgées au Maroc : analyse issue du RGPH de 2024 \fg{} (HCP)}
+%======================================================================
+\note{Tous les chiffres de cette partie proviennent du rapport du
+Haut-Commissariat au Plan analysé à partir du Recensement Général de la
+Population et de l'Habitat de 2024 (population municipale recensée au
+1\up{er} septembre 2024 ; seuil retenu : 60~ans et plus).}
+
+\subsection{Un vieillissement démographique rapide et irréversible}
+\begin{tabularx}{\textwidth}{@{}Xcrrr@{}}
+\entete{Année (RGPH)} & & \entete{Effectif 60 ans et + (milliers)} &
+\entete{TAAM 60 ans et +} & \entete{TAAM population totale} \\
+\paire 2004 & & 2\,376 & --- & --- \\
+2014 & & 3\,168 & 2,92~\% & 1,25~\% \\
+\paire 2024 & & 5\,027 & 4,73~\% & 0,83~\% \\
+Variation 2004--2024 & & $+2\,651$ & --- & --- \\
+\end{tabularx}
+\source{Tableau~1 du rapport HCP : effectif et taux d'accroissement de la
+population totale et des personnes âgées, 2004 à 2024. La population âgée
+a augmenté de 33,3~\% sur 2004-2014 puis de 58,7~\% sur 2014-2024 (plus
+que doublement en vingt ans)}
+
+En 2024, le Maroc compte un peu plus de cinq millions de personnes âgées,
+soit près de 14~\% de l'ensemble de la population. Les femmes âgées
+représentent 2,576~millions contre 2,451~millions pour les hommes ; leur
+poids est passé de 52,3~\% en 2004 à 50,8~\% en 2014 puis 51,2~\% en 2024.
+
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\entete{Structure de la population totale (\%)} & \entete{1960} &
+\entete{2004} & \entete{2014} & \entete{2024} \\
+\paire 0--14 ans & 44,4 & 31,0 & 28,2 & 26,5 \\
+15--59 ans & 48,4 & 61,0 & 62,4 & 59,7 \\
+\paire 60 ans et plus & 7,2 & 8,0 & 9,4 & 13,8 \\
+\end{tabularx}
+\source{Figure~2 du rapport HCP : évolution de la structure de la
+population totale du Maroc, 1960, 2004, 2014 et 2024}
+
+\subsection{Indice de vieillissement et rapport de dépendance de vieillesse}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\entete{Indicateur} & \entete{2004} & \entete{2014} & \entete{2024} \\
+\paire Indice de vieillissement (PA pour 100 moins de 15 ans) --- ensemble &
+  25,7 & 33,4 & 52,3 \\
+--- milieu urbain & 26,9 & 41,9 & 56,4 \\
+\paire --- milieu rural & 24,4 & 31,5 & 45,5 \\
+Rapport de dépendance de vieillesse (PA / population 15--59 ans) &
+  13,1~\% & 14,9~\% & 22,8~\% \\
+\end{tabularx}
+\source{Figures~3 et~7 du rapport HCP : en 2024, on recense près de
+52~personnes âgées pour 100~jeunes de moins de 15~ans, contre 37 en 2014
+et 26 en 2004 ; l'indicateur a doublé en vingt ans}
+
+\subsection{Causes du vieillissement : la transition démographique}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\entete{Indice synthétique de fécondité (enfants par femme)} &
+\entete{1962} & \entete{1994} & \entete{2004} & \entete{2014} &
+\entete{2024} \\
+\paire Ensemble & 7,2 & 3,28 & 2,47 & 2,21 & 1,97 \\
+Urbain & 7,77 & 2,56 & 2,05 & 2,01 & 1,80 \\
+\paire Rural & 6,91 & 4,25 & 3,06 & 2,55 & 2,40 \\
+\end{tabularx}
+\source{Figure~4 du rapport HCP (série intermédiaire : 1975 : 5,91 ;
+1982 : 5,52 ; 2010 : 2,19). La fécondité est passée sous le seuil de
+remplacement des générations (2,1 enfants par femme)}
+
+\begin{itemize}
+  \item Âge moyen au premier mariage : de 17,5 à 24,6~ans pour les femmes
+  et de 24 à 32,4~ans pour les hommes, entre 1960 et 2024.
+  \item Prévalence contraceptive : moins de 10~\% dans les années~1970,
+  63~\% en 2004, 71~\% en 2018.
+  \item Espérance de vie à la naissance : 42,9~ans en 1952 (Nations
+  Unies), 47~ans en 1962, 74,8~ans en 2010, 77,2~ans atteints en 2024
+  selon le texte du rapport (série du graphique : 76,4~ans en 2024) ;
+  urbain 78,6~ans, rural 73,9~ans ; écart urbain-rural stabilisé autour
+  de 5~ans.
+\end{itemize}
+
+\subsection{Variations spatiales : milieux de résidence et régions}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\entete{Part des PA dans la population (RGPH 2024, \%)} &
+\entete{Masculin} & \entete{Féminin} & \entete{Total} \\
+\paire National & 13,5 & 14,1 & 13,8 \\
+Urbain & 13,8 & 14,2 & 14,0 \\
+\paire Rural & 12,9 & 13,9 & 13,4 \\
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\entete{Effectif des PA (milliers) et TAAM 2004--2024} & \entete{2004} &
+\entete{2014} & \entete{2024} & \entete{TAAM} \\
+\paire Urbain & 1\,241 & 1\,880 & 3\,205 & 4,86~\% \\
+Rural & 1\,135 & 1\,288 & 1\,822 & 2,39~\% \\
+\paire Ensemble & 2\,376 & 3\,168 & 5\,027 & 3,82~\% \\
+\end{tabularx}
+\source{Tableau~2 du rapport HCP : la population âgée urbaine a été
+multipliée par plus de 2,6 entre 2004 et 2024, la rurale par 1,6. La part
+des personnes âgées citadines est passée de 52,2~\% en 2004 à 59,3~\% en
+2014 puis 63,7~\% en 2024}
+
+\begin{longtable}{@{}Xrrr@{}}
+\entete{Poids des PA par région (\%)} & \entete{2004} & \entete{2014} &
+\entete{2024} \\
+\endhead
+\paire Tanger-Tétouan-Al Hoceima & 7,7 & 8,4 & 11,8 \\
+Oriental & 8,7 & 10,2 & 16,1 \\
+\paire Fès-Meknès & 8,3 & 9,7 & 14,5 \\
+Rabat-Salé-Kénitra & 7,3 & 9,2 & 14,0 \\
+\paire Béni Mellal-Khénifra & 8,6 & 10,0 & 15,2 \\
+Casablanca-Settat & 8,0 & 9,6 & 14,1 \\
+\paire Marrakech-Safi & 8,4 & 9,5 & 13,6 \\
+Drâa-Tafilalet & 7,7 & 9,2 & 12,8 \\
+\paire Souss-Massa & 8,3 & 9,7 & 13,4 \\
+Guelmim-Oued Noun & 8,0 & 9,7 & 14,1 \\
+\paire Laâyoune-Sakia El Hamra & 4,0 & 5,3 & 8,6 \\
+Dakhla-Oued Eddahab & 2,8 & 3,1 & 4,8 \\
+\paire \textbf{Total Maroc} & \textbf{8,0} & \textbf{9,4} & \textbf{13,8} \\
+\end{longtable}
+\source{Tableau~3 du rapport HCP : les régions de l'Oriental et de
+Béni~Mellal-Khénifra affichent des proportions supérieures à la moyenne
+nationale ; les régions du Sud (Laâyoune-Sakia~El~Hamra,
+Dakhla-Oued~Eddahab) demeurent relativement jeunes}
+
+\subsection{Distribution par âge et sexe des personnes âgées}
+\begin{tabularx}{0.8\textwidth}{@{}Xr@{}}
+\entete{Groupe d'âges} & \entete{Part dans les PA (RGPH 2024, \%)} \\
+\paire 60--64 ans (\og jeunes vieux \fg{}) & 34,0 \\
+65--69 ans & 24,9 \\
+\paire 70--74 ans & 18,7 \\
+75--79 ans & 9,6 \\
+\paire 80 ans et plus (\og très âgées \fg{}) & 12,9 \\
+\end{tabularx}
+
+\begin{itemize}
+  \item Rapport de masculinité des PA : 95,1 hommes pour 100 femmes en
+  2024 (91 en 2004) ; dès 65~ans, les femmes deviennent majoritaires
+  (103 hommes pour 100 femmes à 65--69 ans ; 78 pour 100 à 80~ans et
+  plus).
+  \item Extrêmes régionaux du rapport de masculinité (2024) : Oriental
+  90,1 (surreprésentation des femmes) ; Dakhla-Oued~Eddahab 146,2
+  (surreprésentation des hommes).
+\end{itemize}
+
+\subsection{Profil social : état matrimonial et vie domestique}
+\begin{itemize}
+  \item État matrimonial : 90,5~\% des hommes âgés sont mariés contre une
+  femme âgée sur deux ; le veuvage touche 37,6~\% des femmes âgées contre
+  4,1~\% des hommes.
+  \item 9~\% des personnes âgées vivent seules ; le phénomène touche
+  particulièrement le milieu urbain et les femmes, et s'est accentué depuis
+  2014 (affaiblissement des solidarités familiales traditionnelles).
+  \item La cohabitation intergénérationnelle reste une caractéristique
+  majeure du modèle familial marocain.
+\end{itemize}
+
+\subsection{Niveau d'instruction}
+58~\% des personnes âgées ne savent ni lire ni écrire ; 72,6~\% chez les
+femmes contre 42,8~\% chez les hommes. Les difficultés se cumulent en
+milieu rural avec l'isolement géographique et l'accès restreint aux
+infrastructures de base.
+
+\subsection{Activité économique et retraite}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\entete{Taux d'activité des PA (2024, \%)} & \entete{Masculin} &
+\entete{Féminin} & \entete{Total} & \entete{Urbain} & \entete{Rural} \\
+\paire 60 ans et plus & 29,3 & 3,6 & 16,1 & 16,3 & 15,9 \\
+60--69 ans & 40,2 & 5,5 & 22,7 & 22,5 & 23,0 \\
+\paire 70 ans et plus & 13,2 & 1,0 & 6,8 & 6,6 & 7,2 \\
+\end{tabularx}
+\source{Tableau~9 du rapport HCP : participation au marché du travail
+faible (16,1~\%) et en baisse constante depuis 2004}
+
+\begin{longtable}{@{}Xrrr@{}}
+\entete{Type d'activité des PA (RGPH 2024, \%)} & \entete{Total} &
+\entete{Urbain} & \entete{Rural} \\
+\endhead
+\paire Personne âgée (inactif dépendant) & 31,7 & 23,3 & 46,3 \\
+Femme au foyer & 24,8 & 25,9 & 22,8 \\
+\paire Retraité & 19,2 & 26,8 & 5,9 \\
+Actif occupé & 13,9 & 14,0 & 13,8 \\
+\paire Infirme ou malade & 6,4 & 5,9 & 7,3 \\
+Chômeur & 2,2 & 2,2 & 2,2 \\
+\paire Rentier & 0,3 & 0,3 & 0,2 \\
+Autre inactif & 1,6 & 1,6 & 1,5 \\
+\end{longtable}
+\source{Tableau~10 du rapport HCP. 48,3~\% des femmes âgées se déclarent
+femmes au foyer (50,4~\% en urbain, 44,7~\% en rural)}
+
+\begin{itemize}
+  \item Situation dans la profession des PA actives occupées :
+  indépendants 45,1~\% (urbain 41~\%, rural 52,5~\% ; hommes 47,4~\%,
+  femmes 28,1~\%) ; secteur privé 27~\% ; secteur public 14,4~\%
+  (urbain 17,3~\% ; femmes 22,8~\% contre hommes 13,3~\%) ; employeurs
+  5,4~\%.
+  \item Bénéficiaires d'une pension de retraite : 33,6~\% des hommes et
+  seulement 6,7~\% des femmes, dont la majorité n'a jamais eu accès à un
+  emploi formel.
+\end{itemize}
+
+\subsection{Santé, handicap et couverture médicale}
+\begin{itemize}
+  \item Handicap : 18,5~\% des personnes âgées sont en situation de
+  handicap ; près de 38~\% au-delà de 75~ans.
+  \item Couverture médicale : 69,2~\% des personnes âgées (urbain 71,4~\%,
+  rural 65,2~\% ; hommes 73,4~\%, femmes 65,1~\%).
+  \item 3,2~\% des personnes âgées déclarent ne bénéficier d'aucun
+  traitement médical.
+  \item Lieu de soins : les soins sont principalement assurés par les
+  institutions publiques, surtout en milieu rural ; les citadins ont
+  davantage recours aux structures privées.
+\end{itemize}
+
+\subsection{Habitat et conditions de vie}
+\begin{itemize}
+  \item En milieu rural : 54~\% seulement des personnes âgées ont accès à
+  l'eau courante, 40~\% disposent d'une pièce d'eau et 7,7~\% sont
+  raccordées au réseau d'assainissement.
+  \item Propriété du logement : 81,6~\% des personnes âgées sont
+  propriétaires, jusqu'à 91~\% en milieu rural ; la majorité des personnes
+  âgées urbaines disposent d'un logement équipé et relié aux
+  infrastructures essentielles.
+\end{itemize}
+
+\subsection{Analyse prospective 2024--2050 (HCP)}
+\begin{tabularx}{\textwidth}{@{}p{5.4cm}X@{}}
+\entete{Projection} & \entete{Valeur publiée} \\
+\paire Effectif des personnes âgées &
+  6 millions dès 2030 ; plus de 7,5 millions en 2040 ; près de 10 millions
+  à l'horizon 2050 (quasi-doublement d'ici 2050) \\
+Poids dans la population totale &
+  De 13,8~\% aujourd'hui à 22,9~\% en 2050 (près d'un quart des
+  Marocains) \\
+\paire Rapport de dépendance des personnes âgées &
+  De 25 à 39 pour 100 adultes en âge de travailler \\
+Disparités attendues &
+  Croissance plus rapide en milieu urbain (demande renforcée sur les
+  infrastructures de santé) ; en milieu rural, augmentation plus
+  progressive mais dépendance maintenue envers les soins familiaux \\
+\end{tabularx}
+\source{Le rapport conclut à la nécessité d'une révision en profondeur des
+politiques publiques (dépendance, retraites, services de santé,
+adaptation des logements, lutte contre l'isolement, protection sociale) et
+à une \og fenêtre d'opportunité \fg{} pour une stratégie nationale intégrée}
+
+%======================================================================
+\section{Le Bénin --- INStaD / INSAE (RGPH-4) et documents du ministère des Affaires sociales}
+%======================================================================
+\note{Sources de cette partie : INStaD, \og Principaux indicateurs
+socio-démographiques et économiques \fg{} du RGPH-4 (février~2016) ;
+INStaD, \og Projections démographiques révisées 2014-2063 \fg{} ;
+Ministère des Affaires sociales et de la Microfinance, \og Directives de
+prise en charge psychosociale des personnes âgées au niveau communautaire
+\fg{} (mars~2019) ; Banque mondiale (WDI).}
+
+\subsection{Population et structure par âge (RGPH-4, mai 2013)}
+\begin{tabularx}{0.72\textwidth}{@{}Xr@{}}
+\entete{Population totale résidente (RGPH-4, 2013)} & \entete{Effectif} \\
+\paire Ensemble & 10\,008\,749 \\
+Hommes & 4\,887\,820 \\
+\paire Femmes & 5\,120\,929 \\
+Milieu urbain & 4\,460\,503 \\
+\paire Milieu rural & 5\,548\,246 \\
+Enfants en âge scolaire (6--14 ans) & 2\,591\,650 \\
+\paire Personnes en âge de voter (18 ans et +) & 4\,707\,271 \\
+Population de 10 ans et + & 6\,639\,951 \\
+\end{tabularx}
+
+\begin{longtable}{@{}Xrrrr@{}}
+\entete{Grands groupes d'âges (\%)} & \entete{RGPH-1 (1979)} &
+\entete{RGPH-2 (1992)} & \entete{RGPH-3 (2002)} & \entete{RGPH-4 (2013)} \\
+\endhead
+\paire 0--14 ans & 48,9 & 48,6 & 46,8 & 46,7 \\
+15--59 ans & 43,9 & 45,4 & 47,7 & 48,9 \\
+\paire 60 ans et plus & 7,2 & 6,0 & 5,5 & 4,4 \\
+--- dont hommes & 3,7 & 2,9 & 2,5 & 2,0 \\
+\paire --- dont femmes & 3,5 & 3,1 & 3,0 & 2,4 \\
+\end{longtable}
+\source{Tableau~1.1 des projections INStaD : proportion de la population
+du Bénin par grands groupes d'âges, recensements de 1979 à 2013.
+L'âge médian s'établit à 17,7~ans chez les femmes et 15,5~ans chez les
+hommes (2013)}
+
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\entete{Indicateur (RGPH-4, 2013)} & \entete{Total} & \entete{Urbain} &
+\entete{Rural} \\
+\paire Proportion des 15--59 ans (\%) & 48,9 & 52,2 & 46,3 \\
+Proportion des 15--64 ans (\%) & 50,5 & 53,8 & 47,9 \\
+\paire Proportion des 60 ans et + (\%) & 4,4 & 4,2 & 4,6 \\
+Proportion des 65 ans et + (\%) & 2,8 & 2,7 & 2,9 \\
+\end{tabularx}
+\source{\og Principaux indicateurs socio-démographiques et économiques \fg{},
+INStaD, février~2016}
+
+\subsection{Effectifs et projections de la population âgée (60 ans et plus)}
+\begin{longtable}{@{}p{1.7cm}Xp{6.2cm}@{}}
+\entete{Année} & \entete{Effectif publié} & \entete{Source citée} \\
+\endhead
+\paire 2002 & 374\,549 & INSAE (données de recensement) \\
+2005 & 397\,411 & OMS \\
+\paire 2010 & 452\,475 & OMS \\
+2013 & environ 600\,000 & INSAE \\
+\paire 2015 & 523\,945 & OMS \\
+2019 & 691\,183 (dont 338\,679 hommes et 352\,503 femmes) &
+  Projection INSAE (RGPH-4) \\
+\paire 2025 & 1 million (atteint en 2025) &
+  INSAE, cité par une étude universitaire (UAC) \\
+\end{longtable}
+\source{Directives PEC psychosociale (mars~2019) ; INSAE cité en 2017 ;
+étude de l'Université d'Abomey-Calavi (2016) : \og Elle atteindra en 2025
+un million d'âmes \fg{}. Les estimations OMS et INSAE relèvent de méthodes
+différentes et sont publiées telles quelles}
+
+\begin{itemize}
+  \item Espérance de vie à la naissance : de 42,35~ans dans les
+  années~1970 à 60,85~ans en 2016 (Banque mondiale) ; INSAE : de 59~ans en
+  2002 à 64~ans en 2013. RGPH-3 (2002) : 59,2~ans au niveau national,
+  61~ans en milieu urbain et 66~ans à Cotonou.
+  \item Projections INStaD : réalisées en 2016 sur la base du RGPH-4 pour
+  2014--2050, puis révisées et étendues à 2063 (horizon de l'Agenda de
+  l'Union africaine) après actualisation des indicateurs de fécondité et
+  de mortalité de l'EDSB-V (2017-2018).
+\end{itemize}
+
+\subsection{Banque mondiale / ONU (seuil : 65 ans et plus)}
+\begin{tabularx}{\textwidth}{@{}p{4.5cm}Xp{3.2cm}@{}}
+\entete{Indicateur} & \entete{Valeur} & \entete{Source} \\
+\paire Part des 65 ans et plus (2024) & 3,12~\% & Banque mondiale (WDI) \\
+Part des 65 ans et plus (2025) & 3,15~\% & Banque mondiale (WDI) \\
+\paire Effectif des 65 ans et plus (2025) &
+  467\,108 personnes (256\,275 femmes ; 210\,833 hommes) &
+  Banque mondiale (WDI), via CEIC \\
+Série historique 1960--2025 &
+  Moyenne 3,88~\% ; minimum 3,03~\% (2016) ; maximum 6~\% (1960) &
+  TheGlobalEconomy.com \\
+\paire Comparaison mondiale &
+  Moyenne mondiale : 10,69~\% (2025, 196 pays) & TheGlobalEconomy.com \\
+\end{tabularx}
+\source{Le classement de la Banque mondiale place le Bénin parmi les pays
+les plus jeunes d'Afrique (3,12~\% en 2024), loin derrière Maurice
+(13,53~\%) et le Maroc (8,14~\%)}
+
+\subsection{Politiques, prise en charge et données complémentaires}
+\begin{itemize}
+  \item Constitution du Bénin (article~26) : \og L'État protège la famille
+  et particulièrement la mère et l'enfant. Il veille sur les handicapés et
+  les personnes âgées \fg{}.
+  \item PAG 2021-2026 : les personnes du troisième âge sont intégrées au
+  troisième pilier (amélioration du bien-être social et de la protection
+  sociale) ; projets d'appui à l'intégration socio-économique des
+  personnes vulnérables dans plusieurs communes.
+  \item Mesures publiques citées : guide alimentaire pour les personnes
+  âgées ; politique holistique pour le vieillissement en bonne santé et
+  son plan d'actions ; étude diagnostique sur l'identification des
+  besoins spécifiques des personnes âgées ; séances de soins gratuits dans
+  certaines communes.
+  \item Directives de prise en charge psychosociale des personnes âgées
+  au niveau communautaire (mars~2019) : référentiel pour les acteurs
+  publics et privés (dépendance, maltraitance, prestations par niveaux de
+  la pyramide sociale, soins de longue durée et soins palliatifs).
+  \item Cadre légal en cours : avant-projet de loi portant promotion et
+  protection des personnes âgées ; travail technique achevé et décrets
+  d'application rédigés (plateforme des personnes âgées du Bénin).
+  \item Santé des personnes âgées : l'enquête STEP~2015 a montré que
+  57~\% des personnes âgées avaient des antécédents d'hypertension et
+  20~\% un diabète (PNLMNT, 2015).
+  \item Dividende démographique (INStaD, données 2019) : le déficit du
+  cycle de vie des personnes âgées s'élève à 140,0~milliards de FCFA
+  (1,7~\% du PIB de 2019) ; la demande sociale atteint 2\,855,7~milliards
+  de FCFA (33,9~\% du PIB) ; l'indice de couverture de la dépendance
+  économique est de 75,5~\%.
+\end{itemize}
+
+\note{Remarque : le document \og Directives de prise en charge
+psychosociale \fg{} (2019) cite un poids des personnes âgées de
+\og 5,5~\% de la population totale (RGPH-4, 2013) \fg{}, alors que les
+\og Principaux indicateurs \fg{} de l'INStaD issus du même RGPH-4 publient
+4,4~\% (60~ans et plus) et 2,8~\% (65~ans et plus). Conformément à la
+consigne de compilation sans modification, les deux valeurs sont
+restituées telles que publiées par chaque document ; l'écart relève des
+documents d'origine.}
+
+%======================================================================
+\section{Tableau de synthèse comparative}
+%======================================================================
+{\small
+\begin{tabularx}{\textwidth}{@{}p{2.35cm}p{2.6cm}p{2.9cm}X@{}}
+\entete{Indicateur} & \entete{Maroc} & \entete{Bénin} &
+\entete{Afrique de l'Ouest / Afrique / UE-27} \\
+\paire Seuil de la source principale &
+  60 ans et + (HCP) & 60 ans et 65 ans et + (INStaD) &
+  60 ans et + (OOAS / ONU) ; 65 ans et + (Banque mondiale, Eurostat) \\
+Effectif de personnes âgées &
+  5,027 millions (60 ans et +, 2024) &
+  691\,183 (60 ans et +, projection 2019) ; 467\,108 (65 ans et +, 2025) &
+  Afrique de l'Ouest : 20 millions (2022) ; Afrique : 78 millions (2022) ;
+  UE-27 : 99 millions (1\up{er} janvier 2025) \\
+\paire Part dans la population &
+  13,8~\% (60 ans et +) &
+  4,4~\% (60 ans et +, 2013) ; 2,8~\% (65 ans et +, 2013) ;
+  3,12~\% (65 ans et +, 2024) &
+  Afrique de l'Ouest : 4,7~\% (2022) ; Afrique : 5,5~\% (2022) ;
+  UE-27 : 22,0~\% (1\up{er} janvier 2025) \\
+Évolution récente &
+  $+4,73$~\% par an (2014-2024) contre $+0,83$~\% pour la population
+  totale &
+  Baisse du poids (7,2~\% en 1979 à 4,4~\% en 2013) mais hausse continue
+  des effectifs &
+  Afrique : croissance jusqu'à 7~\% par an dans certains pays ;
+  UE-27 : 21,6~\% en 2024 \\
+\paire Projection principale &
+  Près de 10 millions en 2050 (22,9~\%) & 1 million en 2025 (INSAE) &
+  Afrique de l'Ouest : 53 millions (6,9~\%) en 2050 ; Afrique :
+  215 millions (8,7~\%) en 2050 \\
+Femmes parmi les personnes âgées &
+  51,2~\% (2024) & 352\,503 sur 691\,183 en 2019 (51,0~\%) &
+  Afrique de l'Ouest : 53,2~\% (2022) ; Afrique : 55~\% (2022) \\
+\paire Rapport de dépendance / dépendance de vieillesse &
+  22,8~\% en 2024 ; 39 pour 100 adultes en 2050 &
+  Déficit de cycle de vie des 60 ans et + : 1,7~\% du PIB (2019) &
+  --- \\
+\end{tabularx}
+}
+\source{HCP (RGPH~2024) ; INStaD / INSAE (RGPH-4 et projections) ;
+Banque mondiale (WDI) ; OOAS-CEDEAO ; Nations Unies (WPP~2022) ; Eurostat.
+Les seuils d'âge diffèrent selon les sources (60 ans contre 65 ans) : les
+valeurs ne sont comparables qu'au sein d'une même colonne et à seuil
+constant}
+
+%======================================================================
+\section{Sources et références}
+%======================================================================
+\begin{description}[style=nextline,leftmargin=1.6em,itemsep=4pt]
+\refsource{https://www.hcp.ma/file/246236/}{Haut-Commissariat au Plan
+  (Maroc), \og Les personnes âgées au Maroc : analyse issue du RGPH de
+  2024 \fg{}}
+\refsource{https://www.hcp.ma/region-agadir/docs/docs/Note%20de%20synthese-%20Resultats%20du%20RGPH%202024%20(Version%20Francaise)%20(1.pdf}{HCP
+  (Maroc), note de synthèse --- résultats du RGPH~2024}
+\refsource{https://instad.bj/images/docs/insae-statistiques/demographiques/population/Principaux%20Indicateurs%20avec%20projections%20RGPH4/Principaux%20indicateurs%20socio%20d%C3%A9mographiques%20et%20%C3%A9conomiques%20RGPH-4.pdf}{INStaD
+  (Bénin), \og Principaux indicateurs socio-démographiques et économiques
+  \fg{}, RGPH-4, février~2016}
+\refsource{https://instad.bj/images/docs/Actualit%C3%A9s/Projection%20r%C3%A9vis%C3%A9e.pdf}{INStaD
+  (Bénin), \og Projections démographiques révisées \fg{} 2014-2063}
+\refsource{https://unstats.un.org/unsd/dnss/docViewer.aspx?docID=1673}{INSAE
+  (Bénin), synthèse des résultats du RGPH-3 (2002), dépôt UNSD}
+\refsource{https://www.afro.who.int/sites/default/files/2022-06/Directives%20PEC%20psychosociale%20des%20PA%20en%20communaut%C3%A9.pdf}{Ministère
+  des Affaires sociales et de la Microfinance (Bénin), \og Directives de
+  prise en charge psychosociale des personnes âgées au niveau
+  communautaire \fg{}, mars~2019}
+\refsource{https://www.wahooas.org/web-ooas/sites/default/files/publications/2265/2020-2024-regional-strategic-plan-healthy-ageing-ecowas-region.pdf}{OOAS
+  / CEDEAO, \og 2020--2024 Regional Strategic Plan on Healthy Ageing in
+  ECOWAS Region \fg{}}
+\refsource{https://data.wahooas.org/tenders/uploads/attachment/document/7101/TdR_recrutement_cabinet_pour_r%C3%A9aliser_l_%C3%A9valuation_externe_finale_FRC.pdf}{OOAS
+  / CEDEAO, termes de référence de l'évaluation externe finale du plan
+  stratégique 2020-2024 (stratégie 2026-2030)}
+\refsource{https://aps.sn/geriatrie-le-professeur-mamadou-coume-nomme-a-la-tete-de-deux-instances-africaines/}{APS
+  (décembre~2026), atelier d'Abuja : Plan stratégique 2027-2031 et Réseau
+  de recherche RR~SPA~AO}
+\refsource{https://www.un.org/development/desa/pd/themes/ageing}{UN~DESA,
+  Division de la population --- thème \emph{Ageing} (World Population
+  Ageing)}
+\refsource{https://www.un.org/fr/desa/strengthening-data-collection-address-ageing-africa}{UN~DESA,
+  \og Strengthening data collection to address ageing in Africa \fg{}}
+\refsource{https://unstats.un.org/unsd/demographic-social/products/dyb/}{UNSD,
+  Demographic Yearbook (données de recensement par âge et sexe)}
+\refsource{https://shs.cairn.info/l-afrique-face-vieillissement-annonce-population-1000000149025-page-1?lang=fr}{Nations
+  Unies, World Population Prospects~2022, repris par \og L'Afrique face au
+  vieillissement annoncé de sa population \fg{} (CEPED / revue Population,
+  2024)}
+\refsource{https://www.ceped.org/IMG/pdf/les_relations_intergenerationnelles_en_afrique_approche_plurielle.pdf}{CEPED,
+  \og Les relations intergénérationnelles en Afrique : approche plurielle
+  \fg{}}
+\refsource{https://www.theglobaleconomy.com/rankings/elderly_population/Africa/}{Banque
+  mondiale (WDI) / TheGlobalEconomy.com, classement \og Elderly population
+  \fg{}, Afrique, 2024}
+\refsource{https://www.theglobaleconomy.com/Benin/elderly_population/}{Banque
+  mondiale (WDI) / TheGlobalEconomy.com, \og Benin: Population ages 65 and
+  above \fg{}}
+\refsource{https://www.ceicdata.com/en/benin/population-and-urbanization-statistics/bj-population-total-aged-65-and-above}{CEIC,
+  \og Benin Population Total Aged 65 and above \fg{} (WDI)}
+\refsource{https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/1271.pdf}{Eurostat,
+  Statistics Explained --- structure de la population au 1\up{er}
+  janvier~2025}
+\refsource{https://morocco.unfpa.org/fr/news/intelligence-d%C3%A9mographique-et-politiques-publiques-b%C3%A2tir-la-r%C3%A9silience-face-au-vieillissement}{UNFPA
+  Maroc, \og Intelligence démographique et politiques publiques : bâtir la
+  résilience face au vieillissement \fg{}}
+\refsource{https://www.afristat.org/wp-content/uploads/2022/02/structBJ.pdf}{AFRISTAT
+  / UEMOA, annuaire statistique du Bénin (données de recensement
+  harmonisées)}
+\refsource{https://archives.ceped.org/meknes/spipbf13.html?article64=}{CEPED-Meknès,
+  \og Les défis urbains du vieillissement au Bénin \fg{} (vieillissement de
+  la population dans les pays du Sud)}
+\end{description}
+
+\vspace{8pt}
+\noindent\rule{\textwidth}{0.5pt}
+\note{Document de synthèse établi le 26~décembre~2026. Les données sont
+reproduites à l'identique des documents sources ; toute citation doit
+renvoyer au document original de l'institution concernée. Ce document est
+composé en \LaTeX{} (classe \emph{article}, pdflatex).}
+
+\end{document}
