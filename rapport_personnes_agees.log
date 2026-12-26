@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:02
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -642,22 +642,281 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 253--255
 [][] 
  []
 
-./rapport_personnes_agees.tex:279: Misplaced \noalign.
-<recently read> \noalign 
-                         
-l.279 \end{tabularx}
-                    
-I expect to see \noalign only after the \cr of
-an alignment. Proceed, and I'll ignore this case.
+
+Underfull \hbox (badness 1742) in paragraph at lines 279--279
+[]|[]\T1/lmr/bx/n/10.95 (+20) Indicateur (60 ans et
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Disparités sous-régionales
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 279--282
+[][] 
+ []
+
+
+LaTeX Warning: Reference `LastPage' on page 2 undefined on input line 282.
+
+[2]
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|[]\T1/lmr/bx/n/10.95 (+20) Estimation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|[]\T1/lmr/bx/n/10.95 (+20) Projection
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 4531) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) 4,9 en-fants par
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 305--308
+[][] 
+ []
+
+
+Overfull \hbox (0.89078pt too wide) in paragraph at lines 357--357
+[]|\T1/lmr/m/n/10.95 (-20) Plan stratégique 2020--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 357--357
+[]|\T1/lmr/m/n/10.95 (+20) Profil épi-dé-mio-lo-
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 357--360
+[][] 
+ []
+
+
+LaTeX Warning: Reference `LastPage' on page 3 undefined on input line 360.
+
+[3]
+
+LaTeX Warning: Reference `LastPage' on page 4 undefined on input line 387.
+
+[4]
+
+Package tabularx Warning: X Columns too narrow (table too wide)
+(tabularx)                 on input line 409.
+
+
+Overfull \hbox (14.16542pt too wide) in paragraph at lines 409--409
+[]|[]\T1/lmr/bx/n/10.95 (-20) Pays[]| 
+ []
+
+
+Overfull \hbox (13.19472pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Italie| 
+ []
+
+
+Overfull \hbox (29.46393pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Portugal| 
+ []
+
+
+Overfull \hbox (15.98177pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Grèce| 
+ []
+
+
+Overfull \hbox (30.03647pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Finlande| 
+ []
+
+
+Overfull \hbox (38.23335pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Allemagne| 
+ []
+
+
+Overfull \hbox (23.65736pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Croatie| 
+ []
+
+
+Overfull \hbox (20.21153pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) France| 
+ []
+
+
+Overfull \hbox (28.27731pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Bulgarie| 
+ []
+
+
+Overfull \hbox (26.89453pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Slovénie| 
+ []
+
+
+Overfull \hbox (27.9501pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Lettonie| 
+ []
+
+
+Overfull \hbox (17.36774pt too wide) in paragraph at lines 409--409
+[]|\T1/lmr/m/n/10.95 (-20) Union
+ []
+
+
+Overfull \hbox (1.52934pt too wide) in paragraph at lines 409--409
+\T1/lmr/m/n/10.95 (-20) eu-
+ []
+
+
+Overfull \hbox (21.54713pt too wide) in paragraph at lines 409--409
+\T1/lmr/m/n/10.95 (-20) péenne
+ []
+
+
+Overfull \hbox (9.04172pt too wide) in paragraph at lines 409--409
+\T1/lmr/m/n/10.95 (-20) (UE-
+ []
+
+
+Overfull \hbox (3.68053pt too wide) in paragraph at lines 409--409
+\T1/lmr/m/n/10.95 (-20) 27)| 
+ []
+
+
+Overfull \hbox (16.9629pt too wide) in alignment at lines 409--409
+[][][] 
+ []
+
+
+Overfull \hbox (4.36948pt too wide) in paragraph at lines 430--430
+[]|[]\T1/lmr/bx/n/10.95 (-20) Année
+ []
+
+
+Overfull \hbox (14.84195pt too wide) in paragraph at lines 430--430
+\T1/lmr/bx/n/10.95 (-20) (RGPH)[]| 
+ []
+
+
+Overfull \hbox (13.54698pt too wide) in paragraph at lines 430--430
+[]|\T1/lmr/m/n/10.95 (-20) Variation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--430
+\T1/lmr/m/n/10.95 (+20) 2004--
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 430--434
+[][] 
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 447--449
+[][] 
+ []
+
+
+LaTeX Warning: Reference `LastPage' on page 5 undefined on input line 449.
+
+[5{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+Overfull \hbox (17.0pt too wide) in paragraph at lines 460--463
+[][] 
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 473--476
+[][] 
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 497--498
+[][] 
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 505--509
+[][] 
+ []
+
+./rapport_personnes_agees.tex:512: Extra alignment tab has been changed to \cr.
+<template> ...egin \relax \d@llarend \endtemplate 
+                                                  
+l.512 ...n (\%)} & \entete{2004} & \entete{2014} &
+                                                  
+You have given more \span or & marks than there were
+in the preamble to the \halign or \valign now in progress.
+So I'll assume that you meant to type \cr instead.
 
  
 Here is how much of TeX's memory you used:
- 14813 strings out of 469485
- 240962 string characters out of 5468802
- 720023 words of memory out of 5000000
- 43177 multiletter control sequences out of 15000+600000
- 687486 words of font info for 129 fonts, out of 8000000 for 9000
+ 14873 strings out of 469485
+ 241634 string characters out of 5468802
+ 731023 words of memory out of 5000000
+ 43180 multiletter control sequences out of 15000+600000
+ 693872 words of font info for 150 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,11n,79p,1020b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
-./rapport_personnes_agees.tex:279:  ==> Fatal error occurred, no output PDF fil
+ 75i,12n,79p,1020b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
+./rapport_personnes_agees.tex:512:  ==> Fatal error occurred, no output PDF fil
 e produced!
