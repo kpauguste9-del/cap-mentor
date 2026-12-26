@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1152,23 +1152,56 @@ Overfull \hbox (64.91922pt too wide) in paragraph at lines 907--911
 gence-[]d % C3 % A9mographique-[]et-[]politiques-[]publiques-[]b %
  []
 
-./rapport_personnes_agees.tex:917: Extra }, or forgotten \endgroup.
-l.917   la population dans les pays du Sud)}
-                                            
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
 
- 
+LaTeX Warning: Reference `LastPage' on page 13 undefined on input line 928.
+
+[13] 
+enddocument/afterlastpage (AED): lastpage setting LastPage.
+(./rapport_personnes_agees.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `rapport_personnes_agees.out' has changed.
+
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `rapport_personnes_agees.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  FE1544086568606B2C5E22CF916420B0;9874.
+
+Package lastpage Warning: Rerun to get the references right on input line 928.
+
+ ) 
 Here is how much of TeX's memory you used:
- 15033 strings out of 469485
- 243876 string characters out of 5468802
+ 15053 strings out of 469485
+ 244235 string characters out of 5468802
  734023 words of memory out of 5000000
- 43256 multiletter control sequences out of 15000+600000
- 713167 words of font info for 186 fonts, out of 8000000 for 9000
+ 43263 multiletter control sequences out of 15000+600000
+ 718048 words of font info for 192 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,12n,79p,1020b,654s stack positions out of 10000i,1000n,20000p,200000b,200000s
-./rapport_personnes_agees.tex:917:  ==> Fatal error occurred, no output PDF fil
-e produced!
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/font
+s/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri7.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
+Output written on rapport_personnes_agees.pdf (14 pages, 347047 bytes).
+PDF statistics:
+ 210 PDF objects out of 1000 (max. 8388607)
+ 166 compressed objects within 2 object streams
+ 46 named destinations out of 1000 (max. 500000)
+ 49665 words of extra memory for PDF output out of 51595 (max. 10000000)
+
