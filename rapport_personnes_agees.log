@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 12:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -466,11 +466,11 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 Package french3.ldf Info: Setting StandardItemizeEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 84.
+(french3.ldf)             reported on input line 85.
 Package french3.ldf Info: Setting StandardEnumerateEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 84.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 84
+(french3.ldf)             reported on input line 85.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 85
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -483,34 +483,34 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 No file rapport_personnes_agees.aux.
 \openout1 = `rapport_personnes_agees.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 84.
-LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
 Package babel Info: 'french' activates 'french' shorthands.
-(babel)             Reported on input line 84.
-LaTeX Info: Redefining \degres on input line 84.
-LaTeX Info: Redefining \microtypecontext on input line 84.
-Package microtype Info: Applying patch `item' on input line 84.
-Package microtype Info: Applying patch `toc' on input line 84.
-Package microtype Info: Applying patch `eqnum' on input line 84.
-Package microtype Info: Applying patch `footnote' on input line 84.
-Package microtype Info: Applying patch `verbatim' on input line 84.
-LaTeX Info: Redefining \microtypesetup on input line 84.
+(babel)             Reported on input line 85.
+LaTeX Info: Redefining \degres on input line 85.
+LaTeX Info: Redefining \microtypecontext on input line 85.
+Package microtype Info: Applying patch `item' on input line 85.
+Package microtype Info: Applying patch `toc' on input line 85.
+Package microtype Info: Applying patch `eqnum' on input line 85.
+Package microtype Info: Applying patch `footnote' on input line 85.
+Package microtype Info: Applying patch `verbatim' on input line 85.
+LaTeX Info: Redefining \microtypesetup on input line 85.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -573,12 +573,12 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 \makeMPintoPDFobject=\count330
 \everyMPtoPDFconversion=\toks32
 )
-Package hyperref Info: Link coloring ON on input line 84.
+Package hyperref Info: Link coloring ON on input line 85.
 \@outlinefile=\write3
 \openout3 = `rapport_personnes_agees.out'.
 
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 9
-9.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+00.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -593,22 +593,71 @@ No file rapport_personnes_agees.toc.
 \tf@toc=\write4
 \openout4 = `rapport_personnes_agees.toc'.
 
-./rapport_personnes_agees.tex:178: Misplaced \noalign.
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 179--181
+[][] 
+ []
+
+
+LaTeX Warning: Reference `LastPage' on page 1 undefined on input line 210.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.210 \end{itemize}
+                    [1]
+Overfull \hbox (17.0pt too wide) in paragraph at lines 228--230
+[][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 4366) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Pays les moins avan-cés
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+ []
+
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 253--255
+[][] 
+ []
+
+./rapport_personnes_agees.tex:279: Misplaced \noalign.
 <recently read> \noalign 
                          
-l.178 \end{tabularx}
+l.279 \end{tabularx}
                     
 I expect to see \noalign only after the \cr of
 an alignment. Proceed, and I'll ignore this case.
 
  
 Here is how much of TeX's memory you used:
- 14708 strings out of 469485
- 239404 string characters out of 5468802
- 714035 words of memory out of 5000000
- 43143 multiletter control sequences out of 15000+600000
- 666862 words of font info for 92 fonts, out of 8000000 for 9000
+ 14813 strings out of 469485
+ 240962 string characters out of 5468802
+ 720023 words of memory out of 5000000
+ 43177 multiletter control sequences out of 15000+600000
+ 687486 words of font info for 129 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,11n,79p,1020b,513s stack positions out of 10000i,1000n,20000p,200000b,200000s
-./rapport_personnes_agees.tex:178:  ==> Fatal error occurred, no output PDF fil
+ 75i,11n,79p,1020b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
+./rapport_personnes_agees.tex:279:  ==> Fatal error occurred, no output PDF fil
 e produced!

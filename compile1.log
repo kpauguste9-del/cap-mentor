@@ -78,11 +78,44 @@ No file rapport_personnes_agees.aux.
 pdmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/tex
 mf/fonts/enc/dvips/lm/lm-ts1.enc}]
 No file rapport_personnes_agees.toc.
-./rapport_personnes_agees.tex:178: Misplaced \noalign.
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 179--181
+[][] 
+
+LaTeX Warning: Reference `LastPage' on page 1 undefined on input line 210.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.210 \end{itemize}
+                    [1]
+Overfull \hbox (17.0pt too wide) in paragraph at lines 228--230
+[][] 
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+
+Underfull \hbox (badness 4366) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Pays les moins avan-cés
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/10.95 (+20) Nations Unies
+
+Overfull \hbox (17.0pt too wide) in paragraph at lines 253--255
+[][] 
+./rapport_personnes_agees.tex:279: Misplaced \noalign.
 <recently read> \noalign 
                          
-l.178 \end{tabularx}
+l.279 \end{tabularx}
                     
-./rapport_personnes_agees.tex:178:  ==> Fatal error occurred, no output PDF fil
+./rapport_personnes_agees.tex:279:  ==> Fatal error occurred, no output PDF fil
 e produced!
 Transcript written on rapport_personnes_agees.log.
