@@ -24,6 +24,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
+            lmodern \
             texlive-latex-base \
             texlive-latex-recommended \
             texlive-latex-extra \
