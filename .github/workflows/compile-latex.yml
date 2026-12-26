@@ -44,11 +44,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in rapport_personnes_agees.pdf rapport_personnes_agees.log \
+                   compile1.log compile2.log; do
+            git add "$f" 2>/dev/null || true
+          done
           if [ -f rapport_personnes_agees.pdf ]; then
-            git add rapport_personnes_agees.pdf
             git commit -m "ci: publication du PDF compile [skip ci]" || echo "Rien a committer"
           else
-            git add rapport_personnes_agees.log compile1.log compile2.log 2>/dev/null || true
             git commit -m "ci: journal de compilation (echec) [skip ci]" || echo "Rien a committer"
           fi
           git push
