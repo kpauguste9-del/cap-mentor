@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\definecolor{bleufonce}{RGB}{31,78,121}
+\definecolor{bleuclair}{RGB}{238,244,250}
+\newcommand{\entete}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\paire}{\rowcolor{bleuclair}}
+\begin{document}
+\section{Test}
+
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{3.1cm}X@{}}
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil utilisé} & \entete{Précision publiée par la source} \\
+\paire HCP (Maroc) & 60 ans et plus &
+  Retenu « afin de garantir la comparabilité et la cohérence avec les
+  analyses statistiques et sociodémographiques » antérieures
+  (RGPH 2004, 2014). Population « municipale » recensée au
+  1\up{er} septembre 2024. \\
+INStaD / INSAE (Bénin) & 60 ans et 65 ans et plus &
+  Le RGPH-4 publie les deux seuils (60 ans et plus : 4,4~\% ;
+  65~ans et plus : 2,8~\%). L'OMS définit la personne âgée comme quelqu'un
+  de plus de 60~ans ; selon le découpage des tranches d'âges admis au
+  Bénin, il s'agit d'une personne ayant 60~ans et plus. \\
+\paire OOAS / CEDEAO & 60 ans et plus &
+  OMS : 65~ans et plus ; définition sociale : 60~ans (âge de cessation
+  d'activité). L'étude OOAS retient 60~ans, « âge moyen de retraite
+  dans la région ». \\
+ONU (UN DESA) & 60 ans puis 65 ans &
+  Statistiquement, le seuil de 60~ans a prévalu jusqu'à la fin des
+  années~2010 ; plus récemment, le seuil utilisé est généralement celui
+  de 65~ans. \\
+\paire Banque mondiale & 65 ans et plus &
+  Population âgée de 65~ans et plus en pourcentage de la population
+  totale. \\
+\end{tabularx}
+
+\end{document}
