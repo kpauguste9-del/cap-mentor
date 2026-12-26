@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -900,23 +900,27 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 505--509
 [][] 
  []
 
-./rapport_personnes_agees.tex:512: Extra alignment tab has been changed to \cr.
-<template> ...egin \relax \d@llarend \endtemplate 
+
+./rapport_personnes_agees.tex:511: LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
                                                   
-l.512 ...n (\%)} & \entete{2004} & \entete{2014} &
-                                                  
-You have given more \span or & marks than there were
-in the preamble to the \halign or \valign now in progress.
-So I'll assume that you meant to type \cr instead.
+l.511 \\b
+         egin{tabularx}{\\textwidth}{@{}Xrrr@{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
 
  
 Here is how much of TeX's memory you used:
  14873 strings out of 469485
- 241634 string characters out of 5468802
+ 241766 string characters out of 5468802
  731023 words of memory out of 5000000
- 43180 multiletter control sequences out of 15000+600000
+ 43179 multiletter control sequences out of 15000+600000
  693872 words of font info for 150 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,12n,79p,1020b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
-./rapport_personnes_agees.tex:512:  ==> Fatal error occurred, no output PDF fil
+./rapport_personnes_agees.tex:511:  ==> Fatal error occurred, no output PDF fil
 e produced!

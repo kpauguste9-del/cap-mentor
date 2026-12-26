@@ -273,11 +273,15 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 497--498
 
 Overfull \hbox (17.0pt too wide) in paragraph at lines 505--509
 [][] 
-./rapport_personnes_agees.tex:512: Extra alignment tab has been changed to \cr.
-<template> ...egin \relax \d@llarend \endtemplate 
+
+./rapport_personnes_agees.tex:511: LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
                                                   
-l.512 ...n (\%)} & \entete{2004} & \entete{2014} &
-                                                  
-./rapport_personnes_agees.tex:512:  ==> Fatal error occurred, no output PDF fil
+l.511 \\b
+         egin{tabularx}{\\textwidth}{@{}Xrrr@{}}
+./rapport_personnes_agees.tex:511:  ==> Fatal error occurred, no output PDF fil
 e produced!
 Transcript written on rapport_personnes_agees.log.
