@@ -32,14 +32,23 @@ jobs:
 
       - name: Compiler le rapport (pdflatex x2 pour la table des matières)
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error rapport_personnes_agees.tex
-          pdflatex -interaction=nonstopmode -halt-on-error rapport_personnes_agees.tex
-          ls -lh rapport_personnes_agees.pdf
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error \
+            rapport_personnes_agees.tex 2>&1 | tee compile1.log
+          exit ${PIPESTATUS[0]}
+          pdflatex -interaction=nonstopmode -file-line-error \
+            rapport_personnes_agees.tex 2>&1 | tee compile2.log
+          exit ${PIPESTATUS[0]}
 
-      - name: Publier le PDF dans le dépôt
+      - name: Publier le PDF (ou le journal d'erreur)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rapport_personnes_agees.pdf
-          git commit -m "ci: publication du PDF compile [skip ci]" || echo "Rien a committer"
+          if [ -f rapport_personnes_agees.pdf ]; then
+            git add rapport_personnes_agees.pdf
+            git commit -m "ci: publication du PDF compile [skip ci]" || echo "Rien a committer"
+          else
+            git add rapport_personnes_agees.log compile1.log compile2.log 2>/dev/null || true
+            git commit -m "ci: journal de compilation (echec) [skip ci]" || echo "Rien a committer"
+          fi
           git push
