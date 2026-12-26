@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.26)  26 DEC 2026 13:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -748,94 +748,24 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 357--360
 [][] 
  []
 
-[4] [5]
-
-Package tabularx Warning: X Columns too narrow (table too wide)
-(tabularx)                 on input line 409.
-
-
-Overfull \hbox (14.16542pt too wide) in paragraph at lines 409--409
-[]|[]\T1/lmr/bx/n/10.95 (-20) Pays[]| 
+[4]
+Overfull \hbox (2.79115pt too wide) in paragraph at lines 384--384
+[]|[]\T1/lmr/bx/n/10.95 (-20) Rang[]| 
  []
 
 
-Overfull \hbox (13.19472pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Italie| 
+Overfull \hbox (17.0pt too wide) in paragraph at lines 384--387
+[][] 
+ []
+
+[5]
+Overfull \hbox (2.79115pt too wide) in paragraph at lines 409--409
+[]|[]\T1/lmr/bx/n/10.95 (-20) Rang[]| 
  []
 
 
-Overfull \hbox (29.46393pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Portugal| 
- []
-
-
-Overfull \hbox (15.98177pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Grèce| 
- []
-
-
-Overfull \hbox (30.03647pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Finlande| 
- []
-
-
-Overfull \hbox (38.23335pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Allemagne| 
- []
-
-
-Overfull \hbox (23.65736pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Croatie| 
- []
-
-
-Overfull \hbox (20.21153pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) France| 
- []
-
-
-Overfull \hbox (28.27731pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Bulgarie| 
- []
-
-
-Overfull \hbox (26.89453pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Slovénie| 
- []
-
-
-Overfull \hbox (27.9501pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Lettonie| 
- []
-
-
-Overfull \hbox (17.36774pt too wide) in paragraph at lines 409--409
-[]|\T1/lmr/m/n/10.95 (-20) Union
- []
-
-
-Overfull \hbox (1.52934pt too wide) in paragraph at lines 409--409
-\T1/lmr/m/n/10.95 (-20) eu-
- []
-
-
-Overfull \hbox (21.54713pt too wide) in paragraph at lines 409--409
-\T1/lmr/m/n/10.95 (-20) péenne
- []
-
-
-Overfull \hbox (9.04172pt too wide) in paragraph at lines 409--409
-\T1/lmr/m/n/10.95 (-20) (UE-
- []
-
-
-Overfull \hbox (3.68053pt too wide) in paragraph at lines 409--409
-\T1/lmr/m/n/10.95 (-20) 27)| 
- []
-
-
-Overfull \hbox (16.9629pt too wide) in alignment at lines 409--409
-[][][] 
+Overfull \hbox (17.0pt too wide) in paragraph at lines 409--412
+[][] 
  []
 
 
@@ -923,7 +853,7 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 713--717
 [][] 
  []
 
-[10]
+
 Underfull \hbox (badness 4673) in paragraph at lines 743--743
 []|\T1/lmr/m/n/10.95 (+20) Banque mon-diale
  []
@@ -958,7 +888,7 @@ Overfull \hbox (17.0pt too wide) in paragraph at lines 743--746
 [][] 
  []
 
-
+[10]
 Overfull \hbox (1.7161pt too wide) in paragraph at lines 762--766
 []\T1/lmr/m/n/10.95 (-20) Directives de prise en charge psy-cho-so-ciale des pe
 r-sonnes âgées au ni-veau com-mu-nau-taire (mars 2019) :
@@ -1135,11 +1065,11 @@ Package rerunfilecheck Info: File `rapport_personnes_agees.out' has not changed
 (rerunfilecheck)             Checksum: FE1544086568606B2C5E22CF916420B0;9874.
  ) 
 Here is how much of TeX's memory you used:
- 15093 strings out of 469485
- 244992 string characters out of 5468802
- 734186 words of memory out of 5000000
+ 15091 strings out of 469485
+ 244968 string characters out of 5468802
+ 735186 words of memory out of 5000000
  43297 multiletter control sequences out of 15000+600000
- 714963 words of font info for 190 fonts, out of 8000000 for 9000
+ 714869 words of font info for 189 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,12n,79p,1020b,654s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
@@ -1150,7 +1080,7 @@ texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
 r8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fon
 ts/type1/public/lm/lmri7.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb
 >
-Output written on rapport_personnes_agees.pdf (15 pages, 333360 bytes).
+Output written on rapport_personnes_agees.pdf (15 pages, 333253 bytes).
 PDF statistics:
  356 PDF objects out of 1000 (max. 8388607)
  311 compressed objects within 4 object streams
