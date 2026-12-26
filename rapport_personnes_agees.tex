@@ -63,8 +63,9 @@ Eurostat)}
 % Note de bas de bloc (avertissements, remarques)
 \newcommand{\note}[1]{\par\nopagebreak\vspace{2pt}
   {\small\itshape\color{gristexte}#1\par}\vspace{4pt}}
-% En-tête de tableau (ligne colorée, texte blanc)
-\newcommand{\entete}[1]{\rowcolor{bleufonce}\textcolor{white}{\textbf{#1}}}
+% En-tête de tableau (texte blanc ; la couleur de ligne est posée par
+% \rowcolor{bleufonce} en début de ligne dans chaque tableau)
+\newcommand{\entete}[1]{\textcolor{white}{\textbf{#1}}}
 % Ligne alternée
 \newcommand{\paire}{\rowcolor{bleuclair}}
 % Référence cliquable pour la bibliographie (\url gère les % et _)
