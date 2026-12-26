@@ -1,0 +1,6 @@
+# Artefacts de compilation LaTeX
+compile*.log
+rapport_personnes_agees.log
+rapport_personnes_agees.aux
+rapport_personnes_agees.out
+rapport_personnes_agees.toc
