@@ -33,8 +33,11 @@ jobs:
 
       - name: Compiler le rapport (pdflatex x2 pour la table des matières)
         run: |
-          pdflatex -interaction=nonstopmode test_tables.tex > test_out.txt 2>&1 || true
-          pdflatex -interaction=nonstopmode test_full.tex > testfull_out.txt 2>&1 || true
+          for v in test_tables test_full test_no_hyperref test_no_microtype \
+                   test_no_titlesec test_no_enumitem test_no_fancyhdr \
+                   test_no_lastpage test_no_ragged2e test_no_longtable; do
+            pdflatex -interaction=nonstopmode "$v.tex" > "out_$v.txt" 2>&1 || true
+          done
           pdflatex -interaction=nonstopmode -halt-on-error -file-line-error \
             rapport_personnes_agees.tex 2>&1 | tee compile1.log
           exit ${PIPESTATUS[0]}
@@ -47,6 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out_test_*.txt test_no_*.log 2>/dev/null || true
           for f in rapport_personnes_agees.pdf rapport_personnes_agees.log \
                    compile1.log compile2.log test_out.txt test_tables.pdf \
                    testfull_out.txt test_full.pdf; do
