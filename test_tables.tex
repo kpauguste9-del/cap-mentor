@@ -1,0 +1,66 @@
+% Fichier de diagnostic : identifier la variante de tableau qui provoque
+% "Misplaced \noalign" avec colortbl + tabularx + babel french.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\definecolor{bleufonce}{RGB}{31,78,121}
+\definecolor{bleuclair}{RGB}{238,244,250}
+\newcommand{\entete}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\paire}{\rowcolor{bleuclair}}
+\begin{document}
+
+\section*{A : tabularx + rowcolor en-tete + paire}
+\begin{tabularx}{\textwidth}{@{}p{3cm}p{3cm}X@{}}
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+\paire HCP & 60 ans & texte un peu long pour remplir la colonne X et voir
+si tout va bien dans ce cas de figure. \\
+INStaD & 60+65 & autre texte de taille moyenne pour la colonne X. \\
+\paire OOAS & 60 ans & encore du texte dans la colonne X pour remplir. \\
+\end{tabularx}
+
+\section*{B : tabular (sans X) + rowcolor + paire}
+\begin{tabular}{@{}p{3cm}p{3cm}p{6cm}@{}}
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+\paire HCP & 60 ans & texte un peu long pour remplir la colonne p. \\
+INStaD & 60+65 & autre texte de taille moyenne pour la colonne p. \\
+\end{tabular}
+
+\section*{C : tabularx + paire, sans rowcolor en-tete}
+\begin{tabularx}{\textwidth}{@{}p{3cm}p{3cm}X@{}}
+\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+\paire HCP & 60 ans & texte un peu long pour remplir la colonne X et voir. \\
+INStaD & 60+65 & autre texte. \\
+\end{tabularx}
+
+\section*{D : tabularx + rowcolor en-tete, sans paire}
+\begin{tabularx}{\textwidth}{@{}p{3cm}p{3cm}X@{}}
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+HCP & 60 ans & texte un peu long pour remplir la colonne X et voir. \\
+INStaD & 60+65 & autre texte. \\
+\end{tabularx}
+
+\section*{E : tabularx sans @{ } + rowcolor + paire}
+\begin{tabularx}{\textwidth}{p{3cm}p{3cm}X}
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+\paire HCP & 60 ans & texte un peu long pour remplir la colonne X et voir. \\
+INStaD & 60+65 & autre texte. \\
+\end{tabularx}
+
+\section*{F : tabularx + bottomrule + rowcolor + paire}
+\begin{tabularx}{\textwidth}{@{}p{3cm}p{3cm}X@{}}
+\toprule
+\rowcolor{bleufonce}\entete{Source} & \entete{Seuil} & \entete{Precisions} \\
+\midrule
+\paire HCP & 60 ans & texte un peu long pour remplir la colonne X et voir. \\
+INStaD & 60+65 & autre texte. \\
+\bottomrule
+\end{tabularx}
+
+\end{document}
