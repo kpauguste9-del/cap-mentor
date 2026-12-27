@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.1cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B4F72}
+\definecolor{accent}{HTML}{2E86C1}
+\definecolor{okgreen}{HTML}{1E8449}
+\definecolor{warnorange}{HTML}{B9770E}
+\definecolor{errred}{HTML}{A93226}
+\definecolor{softbg}{HTML}{F4F6F9}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    citecolor=primary,
+    pdftitle={Rapport de vérification — ACF et TRUST-SC},
+    pdfauthor={Vérification automatisée}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Rapport de vérification — ACF (IEEE TMC 2022) \& TRUST-SC}}
+\fancyhead[R]{\small\color{gray}cap-mentor}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ok}{\textcolor{okgreen}{\textbf{Conforme}}}
+\newcommand{\warn}{\textcolor{warnorange}{\textbf{Écart documenté}}}
+\newcommand{\fixed}{\textcolor{accent}{\textbf{Corrigé \& Conforme}}}
+
+\newtcolorbox{summarybox}[1][]{
+    colback=softbg,
+    colframe=primary,
+    fonttitle=\bfseries,
+    title=#1,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+}
+
+\begin{document}
+
+% -------------------- PAGE DE TITRE --------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\color{primary}\rule{\textwidth}{2pt}}\\[0.6cm]
+    {\Huge\bfseries\color{primary} Rapport de vérification\\[0.3cm] et de conformité}\\[0.5cm]
+    {\Large Implémentation des algorithmes \textbf{ACF}\\[0.15cm]
+    \normalsize\textit{« Auction-based Crowdsourced First and Last Mile Logistics »} (Li et al., IEEE TMC 2022)\\[0.2cm]
+    \large \& synthèse de vérification \textbf{TRUST-SC}}\\[0.6cm]
+    {\color{primary}\rule{\textwidth}{2pt}}\\[1.5cm]
+
+    \begin{summarybox}[Résumé exécutif]
+        \begin{itemize}
+            \item \textbf{Dépôt vérifié} : \texttt{cap-mentor/} (modules \texttt{acf/} et \texttt{trust\_sc/}).
+            \item \textbf{Suite de tests} : \textbf{30 / 30 tests unitaires réussis} (\texttt{0.146 s}) — 13 nouveaux tests de conformité ACF et 17 tests TRUST-SC existants.
+            \item \textbf{Module ACF} : l'ensemble des équations (1)--(11), les structures \textbf{TS-Tree} et \textbf{TIL}, les algorithmes 1 à 4, les baselines \textbf{SIDF*} et \textbf{ALNS}, ainsi que les exemples 1 et 2 (Fig.~5) et théorèmes 2 à 4 ont été implémentés et vérifiés.
+            \item \textbf{Module TRUST-SC} : 2 écarts mathématiques identifiés et documentés par rapport aux exemples déroulés de l'article (itération~2 de l'Algorithme~1 et prix $p_R$ de l'Algorithme~3).
+        \end{itemize}
+    \end{summarybox}
+
+    \vfill
+    {\large\textbf{Référence principale}}\\[0.2cm]
+    Y. Li, Y. Li, Y. Peng, X. Fu, J. Xu et M. Xu,\\
+    \textit{Auction-based Crowdsourced First and Last Mile Logistics},\\
+    IEEE Transactions on Mobile Computing, 2022, DOI : \texttt{10.1109/TMC.2022.3219881}.\\[1.2cm]
+    {\color{gray}Date de génération : 22 décembre 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% -------------------- SECTION 1 --------------------
+\section{Contexte et périmètre}
+
+Le dépôt \texttt{cap-mentor/} regroupe deux frameworks distincts d'enchères pour le \textit{spatial crowdsourcing} :
+\begin{enumerate}
+    \item \textbf{ACF} (\texttt{cap-mentor/acf/}) : implémentation complète de l'article \textit{Auction-based Crowdsourced First and Last Mile Logistics} (Li et al., IEEE TMC 2022), reposant sur le modèle d'enchère inversée multi-attributs de Vickrey (\textbf{MRV}).
+    \item \textbf{TRUST-SC} (\texttt{cap-mentor/trust\_sc/}) : framework de double enchère véridique en trois niveaux (clustering spatial, vote par les pairs QTSEM, découpage LSCZ/RSCZ et détermination des gagnants).
+\end{enumerate}
+
+L'objectif de ce rapport est double :
+\begin{itemize}
+    \item documenter les écarts initiaux détectés dans \texttt{acf/} lors de l'audit du PDF original, ainsi que les corrections et ajouts effectués ;
+    \item présenter l'ensemble des résultats de vérification (tests unitaires, exemples chiffrés, propriétés théoriques, benchmarks empiriques) pour \textbf{ACF} et rappeler la synthèse de vérification pour \textbf{TRUST-SC}.
+\end{itemize}
+
+% -------------------- SECTION 2 --------------------
+\section{Audit et mise en conformité du module ACF}
+
+Lors de la confrontation du code initial \texttt{cap-mentor/acf/} au PDF de Li et al. (2022), plusieurs écarts mathématiques et algorithmiques ont été corrigés et plusieurs structures manquantes ont été ajoutées.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{3.9cm}p{2.2cm}p{5.5cm}l@{}}
+\toprule
+\textbf{Élément de l'article} & \textbf{Réf. PDF} & \textbf{Modification apportée} & \textbf{Statut} \\
+\midrule
+Éq.~(2) : ratio de capacité $\Delta w_\tau$ & p.~5 & Suppression de l'inversion \texttt{1.0 - delta\_w} ; calcul exact $\Delta w_\tau = 1 - w_\tau / \overline{w_c}$. & \fixed \\
+Éq.~(1) : cas $\text{sum}(\tau)=1$ & p.~4 & Ajout de \texttt{single\_bidder\_bid} ($r_0 + \mu f_\tau$) utilisé en paiement et enchère lorsqu'un seul coursier enchérit. & \fixed \\
+Éq.~(3) : taux de détour $\Delta d_\tau$ & p.~5 & Formule exacte $1 - \frac{\pi(l_i, l_{i+1})}{\pi(l_i, l_\tau) + \pi(l_\tau, l_{i+1})}$ et vérification des deadlines suivantes et retour station $t_c$. & \fixed \\
+Structure \textbf{TS-Tree} & Alg.~1, p.~6 & Nouveau module \texttt{ts\_tree.py} : arbre de segments temporels avec fenêtres avant/arrière et \texttt{get\_parcels}. & \fixed \\
+Index \textbf{TIL} & Alg.~3--4, pp.~7--9 & Nouveau module \texttt{til\_index.py} : grille spatio-temporelle (Déf.~10, Éq.~8--9), mise à jour et métriques. & \fixed \\
+\textbf{MRA} : report si non min & Alg.~3 l.~11, p.~8 & L'arête $e$ n'est affectée que si $e.\text{bid}$ est le minimum global pour $e.\tau$ dans $\mathcal{G}$ (reproduit Fig.~5). & \fixed \\
+\textbf{MRA} : recalcul des enchères & Alg.~3 l.~15, p.~8 & Mise à jour de la capacité, insertion dans $S_c$, recalcul du TS-Tree, du TIL et des enchères entre rounds. & \fixed \\
+\textbf{PBO} : condition de packing & Éq.~(10), p.~9 & Test par paires strict ($\forall \tau_i \ne \tau_j, \pi(l_{\tau_i}, l_{\tau_j}) \le \delta$) au lieu du test au barycentre. & \fixed \\
+\textbf{PBO} : enchère \& MRA interne & Éq.~(11), Alg.~4 & Route sur les $\kappa$ colis, borne du Théorème~2, boucle MRA complète avec recalcul et report. & \fixed \\
+Baselines \textbf{SIDF*} \& \textbf{ALNS} & Sect.~5.1, p.~10 & Nouveau module \texttt{baselines.py} permettant la comparaison de CR, SW et BT. & \fixed \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des corrections et implémentations réalisées dans \texttt{cap-mentor/acf/}.}
+\end{table}
+
+\subsection{Architecture finale du module \texttt{acf/}}
+
+\begin{itemize}
+    \item \texttt{models.py} : modèles \texttt{DropOffParcel} (Déf.~2), \texttt{Parcel} (Déf.~1), \texttt{Courier} (Déf.~3), \texttt{Package}, \texttt{Assignment} (utilités $u_c, u_p$, Éq.~5--6), calcul du bien-être social (Éq.~7) et du taux de complétion CR.
+    \item \texttt{ts\_tree.py} : arbre de segments temporels \textbf{TS-Tree} (Fig.~2) et calcul des fenêtres temporelles de la tournée.
+    \item \texttt{til\_index.py} : index inversé borné dans le temps \textbf{TIL} (Fig.~4 \& 6, Éq.~8--9).
+    \item \texttt{alg1\_bid\_computation.py} : Algorithme~1, Éq.~(1)--(3), Éq.~(11) et borne du Théorème~2.
+    \item \texttt{alg2\_greedy.py} : Algorithme~2 (glouton avec paiement MRV de second prix, sans mutation des objets d'entrée).
+    \item \texttt{alg3\_mra.py} : Algorithme~3 (\textbf{MRA}) et variante instrumentée \texttt{mra\_assign\_with\_stats}.
+    \item \texttt{alg4\_pbo.py} : Algorithme~4 (\textbf{PBO}) avec packing par paires strict.
+    \item \texttt{baselines.py} : algorithmes de référence \textbf{SIDF*} [43] et \textbf{ALNS} [24].
+\end{itemize}
+
+\subsection{Note sur une coquille mineure de l'article}
+
+À la page~5 de l'article, le texte indique que la valeur de $(\alpha_c \Delta w_\tau + \beta_c \Delta d_\tau)$ doit être \textit{« closest to 1 »}, tout en précisant immédiatement que le gagnant est le coursier présentant l'\textbf{enchère la plus basse} et le poids $w_\tau$ le plus proche de $\overline{w_c}$. Avec la formule exacte de l'Éq.~(2), $\Delta w_\tau = 1 - w_\tau/\overline{w_c} \to 0$ lorsque $w_\tau \to \overline{w_c}$. Notre implémentation respecte strictement les formules (1) et (2), garantissant la cohérence économique du mécanisme MRV.
+
+% -------------------- SECTION 3 --------------------
+\section{Vérification formelle et tests unitaires}
+
+L'exécution complète de la suite de tests (\texttt{python3 -m unittest discover -s tests -v}) valide \textbf{30 tests sur 30} en \textbf{0,146 s}.
+
+\subsection{Tests de conformité ACF (\texttt{tests/test\_acf\_conformance.py})}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{5.2cm}p{7.2cm}l@{}}
+\toprule
+\textbf{Test} & \textbf{Propriété ou exemple vérifié} & \textbf{Résultat} \\
+\midrule
+\texttt{eq1\_single\_bidder} & Exemple p.~4 : $f_\tau=20, r_0=2, \mu=0.2 \Rightarrow \text{bid} = 6.0$ ($u_c=0, u_p=14$). & \ok \\
+\texttt{eq2\_weight\_ratio\_direction} & $\Delta w_\tau = 1 - w_\tau/\overline{w_c}$ : un colis plus lourd réduit l'enchère. & \ok \\
+\texttt{eq3\_detour\_ratio\_exact} & Colinéaire $\Rightarrow \Delta d = 0$ ; triangle $(0,0)$--$(3,4)$--$(6,0) \Rightarrow \Delta d = 0.4$. & \ok \\
+\texttt{example1\_mrv\_utilities} & Exemple~1 (p.~5) : gagnant = min, paiement = 2\textsuperscript{e} min, $U = f_\tau - \text{bid}$. & \ok \\
+\texttt{ts\_tree\_matches\_bruteforce} & L'élagage TS-Tree produit exactement les mêmes enchères que la force brute. & \ok \\
+\texttt{til\_index\_no\_false\_negative} & L'index TIL ne rejette aucune paire $(c, \tau)$ réellement faisable. & \ok \\
+\texttt{example2\_figure5\_mra} & Exemple~2 / Fig.~5 (p.~8) : 3 rounds, report de $\tau_3$, matching exact. & \ok \\
+\texttt{eq10\_pairwise\_packing} & $\forall \tau_i \ne \tau_j \in \Gamma^g$, $\pi(l_{\tau_i}, l_{\tau_j}) \le \delta$. & \ok \\
+\texttt{eq11\_package\_bid\_formula} & Formule $\kappa r_0 + (\alpha_c \Delta w_{\Gamma^g} + \beta_c \Delta d_{\Gamma^g}) \mu f_{\Gamma^g}$. & \ok \\
+\texttt{theorem2\_sw\_loss\_bound} & Borne $\frac{\beta_c \mu f_{\Gamma^g}}{\phi}(\kappa + 1)\delta$. & \ok \\
+\texttt{theorems\_3\_4\_properties} & Rationalité individuelle ($u_c \ge 0$) et équilibre budgétaire ($u_p \ge 0$). & \ok \\
+\texttt{truthfulness\_under\_mrv} & Manipuler $\alpha_c \in \{0, 0.2, 0.4, 0.6, 1.0\}$ n'augmente jamais l'utilité vraie. & \ok \\
+\texttt{baselines\_run\_and\_compare} & Exécution valide de SIDF* et ALNS ; $\text{SW}(\text{ALNS}) \ge \text{SW}(\text{MRA})$. & \ok \\
+\bottomrule
+\end{tabular}
+\caption{Détail des 13 tests de conformité ACF (tous réussis).}
+\end{table}
+
+\subsection{Vérification détaillée de l'Exemple 2 (Figure 5, p. 8)}
+
+Avec les matrices d'enchères exactes de la Figure~5 (coursiers $c_1$ de capacité~2 et $c_2$ de capacité~3, colis $\tau_1$ à $\tau_6$ de poids~1 et tarif~6) :
+\begin{itemize}
+    \item \textbf{Round 1} : affectation de $(c_2, \tau_6)$ à \texttt{2.21} et $(c_1, \tau_1)$ à \texttt{2.33}.
+    \item \textbf{Round 2} : affectation de $(c_2, \tau_5)$ à \texttt{2.57}. L'arête $\langle c_1, \tau_3, 2.64 \rangle$ est \textbf{rejetée et reportée au Round 3}, car $\langle c_2, \tau_3, 2.61 \rangle$ est plus basse dans $\mathcal{G}$.
+    \item \textbf{Round 3} : affectation de $(c_2, \tau_3)$ à \texttt{2.51} ; $\tau_2$ est affecté à $c_1$ à \texttt{3.31} ; $\tau_4$ reste non affecté faute de capacité restante.
+\end{itemize}
+
+\noindent\textbf{Précision fidèle au pseudo-code} : le pseudo-code de l'Algorithme~3 (ligne~11) ne contient pas d'instruction \texttt{break} après un report ; dans la trace stricte du pseudo-code, $(c_1, \tau_2, 3.31)$ est donc validé dès le Round~2 (puisque $3.31 < 3.52$). Le \textbf{matching final} $\{(c_2, \tau_6), (c_1, \tau_1), (c_2, \tau_5), (c_2, \tau_3), (c_1, \tau_2)\}$ et toutes les enchères gagnantes sont strictement identiques à l'article.
+
+% -------------------- SECTION 4 --------------------
+\section{Résultats du benchmark expérimental ACF}
+
+Le script \texttt{benchmark\_acf.py} évalue empiriquement les algorithmes sur une instance synthétique euclidienne ($[0,10]^2$, $m = 30$ coursiers, $r_0 = 1.0$, $\mu = 0.2$, $t_c = 80$, $\text{seed} = 42$).
+
+\subsection{Complexité empirique en fonction de $n$}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & \textbf{Greedy (ms)} & \textbf{MRA (ms)} & \textbf{PBO $\delta=1.8$ (ms)} & $|\Gamma^G|$ \\
+\midrule
+25  & 15,482 & 21,786  & 11,485 & 13 \\
+50  & 33,902 & 73,880  & 25,060 & 23 \\
+100 & 49,946 & 218,720 & 32,124 & 30 \\
+150 & 69,239 & 756,841 & 37,011 & 33 \\
+200 & 93,117 & 827,260 & 30,447 & 33 \\
+\midrule
+\textbf{Pente log-log $k$} & \textbf{0,82} & \textbf{1,83} & \textbf{0,49} & --- \\
+\bottomrule
+\end{tabular}
+\caption{Temps d'exécution moyens et exposants empiriques $O(n^k)$ à $m = 30$ coursiers fixés.}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/acf_complexity_benchmark.png}
+    \caption{Vérification empirique des complexités de Greedy, MRA et PBO (échelles linéaire et log-log).}
+\end{figure}
+
+La correction de MRA (report des arêtes non minimales + recalcul des enchères entre rounds) fait passer sa pente empirique de $k \approx 0.95$ (version initiale sans recalcul) à \textbf{$k \approx 1.83$}, cohérent avec la complexité théorique $O(n|\mathcal{L}|\log|\mathcal{L}|)$. Greedy reste quasi linéaire ($k \approx 0.82$), et PBO ($k \approx 0.49$) bénéficie de la saturation du nombre de paquets ($|\Gamma^G| \le 33$).
+
+\subsection{Comparaison avec les baselines SIDF* et ALNS ($n = 100, m = 30$)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Algorithme} & \textbf{CR (\%)} & \textbf{SW (\$)} & \textbf{BT (ms)} \\
+\midrule
+SIDF*       & 100,00 & 1\,067,34 &  77,45 \\
+Greedy      & 100,00 & 1\,087,32 &  67,13 \\
+MRA         & 100,00 & 1\,083,18 & 235,27 \\
+PBO ($\delta = 1.8$) & 79,00 & 855,70 & \textbf{32,80} \\
+ALNS        & 100,00 & \textbf{1\,101,42} & 548,35 \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison de performance (CR, SW, BT) entre les algorithmes ACF et les baselines.}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/acf_algos_comparison.png}
+    \caption{Comparaison visuelle du bien-être social (SW) et du temps de traitement (BT) pour $n = 100, m = 30$.}
+\end{figure}
+
+Comme dans l'article, \textbf{ALNS} maximise le bien-être social (au prix d'un temps de calcul nettement supérieur), \textbf{Greedy} et \textbf{MRA} surpassent \textbf{SIDF*} en SW, et \textbf{PBO} réduit drastiquement le temps de traitement BT.
+
+\subsection{Effet du seuil de packing $\delta$ (analogue Tableau 3)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\delta$ & $|\Gamma^G|$ & \textbf{CR (\%)} & \textbf{SW (\$)} & \textbf{BT (ms)} \\
+\midrule
+0,5 & 76 & 100,00 & 1\,095,25 & 179,80 \\
+1,0 & 49 & 100,00 & 1\,092,50 &  81,12 \\
+1,8 & 30 &  79,00 &    855,70 &  31,14 \\
+3,0 & 17 &  44,00 &    449,75 &  13,90 \\
+5,0 &  7 &  13,00 &    147,45 &   3,75 \\
+\bottomrule
+\end{tabular}
+\caption{Influence du seuil de packing $\delta$ sur PBO ($n = 100, m = 30$).}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/acf_delta_effect.png}
+    \caption{Évolution de CR, SW et BT en fonction du seuil de packing $\delta$.}
+\end{figure}
+
+La tendance est \textbf{strictement conforme au Tableau~3 de l'article} : lorsque $\delta$ augmente, les paquets deviennent plus gros (moins nombreux et parfois trop lourds pour la capacité restante), ce qui diminue simultanément CR, SW et BT.
+
+\subsection{Performance de l'index TIL (analogue Tableau 4)}
+
+Pour $n = 100$ et $m = 30$ (avec $t_c = 80$, permettant un recouvrement temporel complet des 3\,000 paires) :
+\begin{itemize}
+    \item \textbf{Mémoire estimée} : \texttt{48,05 KB} ;
+    \item \textbf{Coût cumulé de mise à jour} : \texttt{5,532 ms}, soit environ \textbf{2,5 \%} du temps total d'exécution de MRA (\texttt{218,720 ms}).
+\end{itemize}
+Cela confirme la conclusion de la section~5.2.2 de l'article : le coût de maintenance de l'index TIL est négligeable devant le temps de calcul global de l'affectation.
+
+% -------------------- SECTION 5 --------------------
+\section{Synthèse de vérification du module TRUST-SC}
+
+Pour mémoire, l'exécution de \texttt{demo.py} et des 17 tests de \texttt{trust\_sc/} confirme les résultats suivants (tous les tests passent) :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{3.8cm}p{7.2cm}l@{}}
+\toprule
+\textbf{Algorithme} & \textbf{Résultat obtenu} & \textbf{Statut} \\
+\midrule
+Alg.~1 (\texttt{cluster\_formation}) & À l'itération~2, le point $(4,2)$ est à distance $1.0$ de $C_3(4.0,3.0)$ contre $1.2649$ de $C_1(2.8,1.6)$ : il migre donc vers $C_3$. Centroïdes finaux : $(2.50, 1.50)$, $(2.00, 4.33)$, $(4.00, 2.67)$. & \warn \\
+Alg.~2 (\texttt{qtsem}) & Vainqueurs exacts \texttt{['e4', 'e11', 'e12']} ; round~3 (égalité 2-2-2-2) départagé au rang~2 (\texttt{e12} avec 4 voix). & \ok \\
+Alg.~3 (LSCZ / $p_L$) & Historique exact $[(0,6,0),(3,6,0),(6,4,1),(9,4,4)] \Rightarrow p_L = 9.0$. & \ok \\
+Alg.~3 (RSCZ / $p_R$) & Avec $\epsilon = 3.0$, écart minimal à $p_R = 9.0$ ($d=2, s=3$) ; \texttt{demo.py} et \texttt{test\_alg4} injectent $p_R = 6.0$ en dur. & \warn \\
+Alg.~4 (\texttt{demand\_supply}) & RSCZ à $p_L=9$ : $d_r=2, s_e=3$ ; LSCZ à $p_R=6$ : $d_r=4, s_e=1$. & \ok \\
+Alg.~5 (\texttt{winner\_payment}) & Quantités et utilités $\ge 0$ conformes ($r_2: 7.0$, $e_{12}: 3.0$ sur RSCZ) ; les \texttt{task\_id} ne sont pas croisés entre acheteurs et vendeurs. & \ok \\
+Pipeline complet & 5 graines aléatoires : équilibre du nombre d'unités retenues et rationalité individuelle vérifiées. & \ok \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des résultats de vérification du module \texttt{trust\_sc/}.}
+\end{table}
+
+% -------------------- SECTION 6 --------------------
+\section{Limites et conclusion}
+
+\begin{summarybox}[Conclusion générale]
+    L'ensemble des mécanismes mathématiques, algorithmiques et théoriques de l'article \textbf{ACF} (Li et al., IEEE TMC 2022) est désormais implémenté et validé :
+    \begin{enumerate}
+        \item \textbf{30/30 tests unitaires} réussis, incluant les Exemples~1 et 2 (Fig.~5), les Éq.~(1)--(3), (10)--(11) et les Théorèmes~2, 3 et 4 (IR, équilibre budgétaire et véridicité).
+        \item Les \textbf{tendances expérimentales} reproduisent fidèlement celles de l'article : hiérarchie des temps de calcul et du bien-être social, complexité de MRA ($k \approx 1.83$), monotonie du seuil $\delta$ (Tableau~3) et coût négligeable de l'index TIL (Tableau~4).
+    \end{enumerate}
+\end{summarybox}
+
+\noindent\textbf{Limite restante :} les valeurs numériques absolues des Tableaux~3--4 et des Figures~7--8 de l'article ne peuvent être reproduites à l'identique sans les jeux de données réels (\textit{Cainiao} à Shanghai et \textit{NYCTaxi} à New York) ni les graphes routiers OpenStreetMap utilisés par les auteurs (216\,231 et 8\,625\,942 arêtes).
+
+\end{document}
