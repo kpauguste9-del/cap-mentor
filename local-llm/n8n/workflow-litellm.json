@@ -1,0 +1,109 @@
+{
+  "name": "Local LLM - LiteLLM (Mistral / DeepSeek)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Passerelle locale (Ollama + LiteLLM)\n\n1. Cree une credential **Header Auth** :\n   - Name  = `Authorization`\n   - Value = `Bearer sk-...` (cle generee par `scripts/02-new-key.sh`)\n2. Ouvre le noeud **LiteLLM - Chat** et selectionne cette credential.\n\nURL : `http://litellm:4000/v1/chat/completions`\n- n8n en Docker -> `http://litellm:4000/...`\n- n8n en natif -> `http://localhost:4000/...`\n\nModeles : `mistral-small`, `mistral`, `mistral-nemo`,\n`deepseek-r1`, `deepseek-r1-32b`, `deepseek-coder`",
+        "height": 380,
+        "width": 400,
+        "color": 4
+      },
+      "id": "b1a1c001-0000-4000-8000-000000000001",
+      "name": "Mode d'emploi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-780, 0]
+    },
+    {
+      "parameters": {},
+      "id": "b1a1c002-0000-4000-8000-000000000002",
+      "name": "Demarrer",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-320, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://litellm:4000/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model || 'mistral-small', messages: [ { role: 'system', content: 'Tu es un mentor pedagogique pour enseignants. Reponds en francais, de facon concrete et actionnable.' }, { role: 'user', content: $json.prompt || 'Donne 3 idees pour rendre une classe de 30 eleves plus participative. Reponds en 5 lignes maximum.' } ], temperature: 0.3, max_tokens: 700, stream: false }) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000003",
+      "name": "LiteLLM - Chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c0000001-0000-4000-8000-000000000001",
+              "name": "answer",
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
+            },
+            {
+              "id": "c0000002-0000-4000-8000-000000000002",
+              "name": "modele",
+              "value": "={{ $json.model }}",
+              "type": "string"
+            },
+            {
+              "id": "c0000003-0000-4000-8000-000000000003",
+              "name": "tokens",
+              "value": "={{ $json.usage.total_tokens }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000004",
+      "name": "Reponse",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 0]
+    }
+  ],
+  "connections": {
+    "Demarrer": {
+      "main": [
+        [
+          {
+            "node": "LiteLLM - Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LiteLLM - Chat": {
+      "main": [
+        [
+          {
+            "node": "Reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "local-llm-cap-mentor"
+  }
+}

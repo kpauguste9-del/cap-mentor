@@ -1,0 +1,68 @@
+# ============================================================
+#  Variante "sans Docker" : Ollama installe nativement sur le PC
+#  Lancer avec :
+#    export LITELLM_MASTER_KEY=sk-master-...    (PowerShell : voir README)
+#    litellm --config litellm/config.natif.yaml --port 4000
+#
+#  Ici : une seule cle (la cle maitresse) sert d'API key a Flowise / n8n.
+#  Pour plusieurs cles revocables -> utilise la version Docker + Postgres.
+# ============================================================
+
+model_list:
+
+  - model_name: mistral-small
+    litellm_params:
+      model: ollama/mistral-small:24b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: mistral
+    litellm_params:
+      model: ollama/mistral:7b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: mistral-nemo
+    litellm_params:
+      model: ollama/mistral-nemo:12b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: deepseek-r1
+    litellm_params:
+      model: ollama/deepseek-r1:8b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: deepseek-r1-32b
+    litellm_params:
+      model: ollama/deepseek-r1:32b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: deepseek-coder
+    litellm_params:
+      model: ollama/deepseek-coder-v2:16b
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: chat
+
+  - model_name: embeddings
+    litellm_params:
+      model: ollama/nomic-embed-text
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: embedding
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+  num_retries: 2
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

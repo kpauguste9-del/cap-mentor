@@ -1,0 +1,15 @@
+# Secrets et artefacts locaux
+.env
+.env.natif
+.last-key
+api-keys.local.txt
+*.key
+
+# Python (mode natif)
+.venv/
+__pycache__/
+*.pyc
+
+# Données éventuelles
+data/
+logs/

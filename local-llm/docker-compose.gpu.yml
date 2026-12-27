@@ -1,0 +1,18 @@
+# ============================================================
+#  Override GPU NVIDIA — fusionne avec docker-compose.yml.
+#  Selectionne automatiquement par scripts/_common.sh quand
+#  nvidia-smi est present.
+#
+#  Pour l'utiliser a la main :
+#    docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# ============================================================
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

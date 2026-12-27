@@ -1,0 +1,156 @@
+# ============================================================
+#  Palette LLM locale
+#    ollama    -> moteur d'inference (Mistral, DeepSeek...)
+#    litellm   -> passerelle 100% compatible OpenAI + cles API "sk-..."
+#    postgres  -> stockage des cles virtuelles (quotas / revocation)
+#    flowise / n8n -> profil "ui" (optionnel)
+#
+#  Usage :
+#    docker compose up -d                  # moteur + passerelle
+#    docker compose --profile ui up -d     # + Flowise (3000) + n8n (5678)
+#    docker compose logs -f litellm
+# ============================================================
+
+name: local-llm
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+
+  # ---------------------------------------------------------- Ollama
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-1}
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      # 127.0.0.1 = accessible seulement depuis cette machine, jamais du LAN
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    # --- GPU NVIDIA : decommente ces 5 lignes (NVIDIA Container Toolkit requis) ---
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+    logging: *default-logging
+
+  # -------------------------------------------------------- Postgres
+  postgres:
+    image: postgres:16-alpine
+    container_name: llm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-llmproxy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-litellm}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-llmproxy} -d ${POSTGRES_DB:-litellm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *default-logging
+
+  # --------------------------------------------------------- LiteLLM
+  # Expose http://localhost:4000/v1  ->  utilisable par Flowise / n8n
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    container_name: litellm
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--num_workers", "1"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-llmproxy}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-litellm}
+      LITELLM_LOG: INFO
+      TZ: ${TZ:-Africa/Casablanca}
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:${LITELLM_PORT:-4000}:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4000/health/liveliness || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    logging: *default-logging
+
+  # ------------------------------------------- Flowise (profil "ui")
+  flowise:
+    image: flowiseai/flowise:latest
+    container_name: flowise
+    restart: unless-stopped
+    profiles: ["ui"]
+    environment:
+      PORT: 3000
+      FLOWISE_USERNAME: ${FLOWISE_USERNAME:-admin}
+      FLOWISE_PASSWORD: ${FLOWISE_PASSWORD}
+      DATABASE_PATH: /root/.flowise
+      APIKEY_PATH: /root/.flowise
+      SECRETKEY_PATH: /root/.flowise
+      LOG_PATH: /root/.flowise/logs
+      BLOB_STORAGE_PATH: /root/.flowise/storage
+      NUMBER_OF_PROXIES: 1
+      TZ: ${TZ:-Africa/Casablanca}
+    volumes:
+      - flowise_data:/root/.flowise
+    ports:
+      - "127.0.0.1:${FLOWISE_PORT:-3000}:3000"
+    depends_on:
+      - litellm
+    command: /bin/sh -c "sleep 3; flowise start"
+    logging: *default-logging
+
+  # ----------------------------------------------- n8n (profil "ui")
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    profiles: ["ui"]
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      GENERIC_TIMEZONE: ${TZ:-Africa/Casablanca}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_RUNNERS_ENABLED: "true"
+      TZ: ${TZ:-Africa/Casablanca}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    depends_on:
+      - litellm
+    logging: *default-logging
+
+volumes:
+  ollama_data:
+  pg_data:
+  flowise_data:
+  n8n_data:
