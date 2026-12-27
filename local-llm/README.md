@@ -134,6 +134,23 @@ Vérifier l'espace disque avant : un swapfile de 8 Go + ~7 Go de modèles ≈ 15
 
 ---
 
+## Si tu as déjà cloné cap-mentor (projet Laravel existant)
+
+Ne re-clone pas par-dessus : récupère seulement ce dossier depuis la branche.
+
+```bash
+cd ~/cap-mentor
+git fetch origin arena/69737e79-cap-mentor
+mkdir -p ~/cap-mentor-llm
+git archive origin/arena/69737e79-cap-mentor local-llm | tar -x -C ~/cap-mentor-llm
+cd ~/cap-mentor-llm/local-llm && chmod +x scripts/*.sh
+bash mini-gateway/install.sh
+```
+
+Résultat : `~/cap-mentor-llm/local-llm/` (≈100 Ko), et ton projet reste intact.
+
+---
+
 ## Voie A — Docker (recommandée)
 
 ### 1. Une seule commande
