@@ -84,8 +84,22 @@ fi
 bleu "3/5  Environnement Python (~50 Mo)"
 command -v python3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq python3 python3-venv; }
 mkdir -p "$DATA" "$CONF"
-[[ -d "$DATA/venv" ]] || python3 -m venv "$DATA/venv"
-"$DATA/venv/bin/pip" install -q --upgrade pip wheel
+
+# Avec conda/pyenv actifs, "python3" peut etre un interprete sans module venv.
+# On essaie dans l'ordre : python3, puis /usr/bin/python3, puis installation apt.
+if [[ ! -x "$DATA/venv/bin/pip" ]]; then
+  rm -rf "$DATA/venv"
+  if ! python3 -m venv "$DATA/venv" 2>/dev/null; then
+    jaune "   python3 ($(python3 -V 2>&1)) n'a pas pu creer le venv, essai avec /usr/bin/python3"
+    if ! /usr/bin/python3 -m venv "$DATA/venv" 2>/dev/null; then
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq python3-venv python3-pip
+      /usr/bin/python3 -m venv "$DATA/venv" || { ko "   impossible de creer le venv"; exit 1; }
+    fi
+  fi
+fi
+[[ -x "$DATA/venv/bin/pip" ]] || { ko "   venv invalide : $DATA/venv"; exit 1; }
+"$DATA/venv/bin/pip" install -q --upgrade pip wheel setuptools
 "$DATA/venv/bin/pip" install -q -r "$RACINE/mini-gateway/requirements.txt"
 ok "   venv : $DATA/venv"
 
