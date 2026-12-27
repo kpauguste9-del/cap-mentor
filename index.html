@@ -3,33 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACF Playground — Code un article scientifique en jouant</title>
+<title>ACF Playground — L'article chinois : enchères logistiques en jouant</title>
 <style>
   :root{
-    --violet:#6d28d9; --violet2:#8b5cf6; --teal:#0d9488; --orange:#f97316; --jaune:#facc15;
-    --fond:#0f0a24; --carte:#ffffff; --encre:#1e1b3a; --gris:#5b567a; --bord:#e7e2f5;
+    --violet:#6d28d9; --violet2:#8b5cf6; --teal:#0d9488; --orange:#f97316; --jaune:#facc15; --rouge:#e11d48;
+    --fond:#160b2e; --carte:#ffffff; --encre:#1e1b3a; --gris:#5b567a; --bord:#e7e2f5;
     --ok:#16a34a; --ko:#dc2626; --code:#17102e;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f0ff;color:var(--encre)}
-  header.hero{background:radial-gradient(900px 420px at 15% -10%,#8b5cf6 0%,transparent 60%),radial-gradient(800px 400px at 90% 0%,#0d9488 0%,transparent 55%),var(--fond);color:#fff;padding:56px 20px 44px;text-align:center}
+  header.hero{background:radial-gradient(900px 420px at 15% -10%,#f97316 0%,transparent 55%),radial-gradient(850px 420px at 90% 0%,#0d9488 0%,transparent 55%),var(--fond);color:#fff;padding:56px 20px 44px;text-align:center}
   .badge{display:inline-block;background:var(--jaune);color:#422006;font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
   header.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:16px 0 8px;line-height:1.1}
   header.hero h1 .sur{color:var(--jaune)}
-  header.hero p{max-width:780px;margin:10px auto;font-size:1.08rem;color:#d6d0f2}
-  .pipeline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:26px auto 4px}
-  .step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;min-width:140px}
-  .step b{display:block;font-size:1.3rem}
-  .step span{font-size:.82rem;color:#cfc8f5}
+  header.hero p{max-width:820px;margin:10px auto;font-size:1.06rem;color:#ddd6f5}
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:980px;margin:26px auto 4px}
+  .step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;min-width:150px}
+  .step b{display:block;font-size:1.15rem}
+  .step span{font-size:.82rem;color:#d6d0f2}
   .arrow{align-self:center;color:var(--jaune);font-weight:900;font-size:1.2rem}
   main{max-width:1120px;margin:0 auto;padding:26px 16px 60px}
   .carte{background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 10px 30px rgba(60,30,140,.07)}
   h2{margin:0 0 6px;font-size:1.45rem}
   h2 .num{background:var(--violet);color:#fff;border-radius:10px;padding:2px 10px;margin-right:8px}
   .sous{color:var(--gris);margin:0 0 18px}
-  /* progression */
   .xpbar{height:16px;background:#ece7fb;border-radius:999px;overflow:hidden;margin:8px 0 6px}
-  .xpfill{height:100%;width:0%;background:linear-gradient(90deg,var(--violet2),var(--teal),var(--jaune));transition:width .6s}
+  .xpfill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--violet2),var(--teal));transition:width .6s}
   .niveaux{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
   .niv{border:2px solid var(--bord);background:#faf8ff;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:.92rem;text-align:left}
   .niv.actif{border-color:var(--violet);background:#ede9fe}
@@ -39,8 +38,7 @@
   @media(max-width:900px){.grille{grid-template-columns:1fr}}
   table{width:100%;border-collapse:collapse;font-size:.93rem;margin:12px 0}
   th,td{border-bottom:1px solid var(--bord);padding:8px 10px;text-align:center}
-  th{background:#f5f1ff}
-  .foule{font-size:1.5rem;letter-spacing:4px}
+  th{background:#fff7ed}
   .panel{background:#faf8ff;border:1px dashed #c4b5fd;border-radius:14px;padding:14px 16px;margin:14px 0}
   .panel b.titre{color:var(--violet)}
   code.inline{background:#ede9fe;padding:1px 7px;border-radius:6px;font-size:.92em}
@@ -81,32 +79,44 @@
   footer{text-align:center;color:var(--gris);padding:10px 20px 40px;font-size:.9rem}
   .statutpy{font-size:.88rem;font-weight:700}
   .statutpy.ok{color:var(--ok)} .statutpy.attente{color:var(--orange)}
+  .correction{background:#ecfdf5;border:2px solid var(--teal);border-radius:14px;padding:14px 18px;margin-bottom:18px}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <span class="badge">🎮 Apprendre en jouant · Python réel dans ton navigateur</span>
-  <h1>ACF Playground<br><span class="sur">Code un article scientifique… en t'amusant !</span></h1>
-  <p>Tu y reproduis pas à pas l'algorithme d'un vrai papier de recherche :
-  <strong>Aggregative Crowdsourced Forecasting (ACF)</strong> — agréger les prévisions d'une foule
-  pour décider mieux que n'importe quel expert seul.
-  <br><em>Gurney et al., « Operational Collective Intelligence of Humans and Machines », HCII 2024 / arXiv:2402.13273.</em></p>
+  <span class="badge">🇨🇳 Article chinois · IEEE 2024 · Python réel dans ton navigateur</span>
+  <h1>ACF Playground<br><span class="sur">Le livreur qui ramasse un colis… au meilleur prix !</span></h1>
+  <p>Tu reproduis en jouant l'algorithme de l'article de <strong>Li, Li, Peng, Fu, Xu &amp; Xu</strong> —
+  <em>« Auction-Based Crowdsourced First and Last Mile Logistics »</em> (Zhengzhou University,
+  Guangzhou University, Hong Kong Baptist University), <strong>IEEE Transactions on Mobile Computing 2024</strong>.
+  <br>ACF = <strong>Auction-based Crowdsourced FLML</strong> : la plateforme affecte des colis à ramasser
+  à des livreurs déjà en tournée, via une enchère inversée multi-attributs (MRV), pour maximiser le bien-être social.</p>
   <div class="pipeline">
-    <div class="step"><b>👥 Éliciter</b><span>chacun prédit<br>indépendamment</span></div><div class="arrow">➜</div>
-    <div class="step"><b>💬 Rationales</b><span>pourquoi je crois<br>ce chiffre ?</span></div><div class="arrow">➜</div>
-    <div class="step"><b>🏅 Fiabilité</b><span>qui a bien prédit<br>par le passé ?</span></div><div class="arrow">➜</div>
-    <div class="step"><b>🧮 Agréger</b><span>moyenne pondérée<br>= TON CODE</span></div><div class="arrow">➜</div>
-    <div class="step"><b>🎯 Décider</b><span>une seule probabilité<br>actionnable</span></div>
+    <div class="step"><b>📦 Colis client</b><span>« first mile » : le client<br>veut expédier un colis</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🚚 Livreurs en tournée</b><span>déjà en livraison (« last mile »)<br>capacités, lieux, horaires</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🏷️ Enchères MRV</b><span>chaque livreur mise selon<br>ses préférences (prix, détour…)</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🎁 Vickrey inversé</b><span>le moins-disant gagne,<br>payé au 2ᵉ prix</span></div><div class="arrow">➜</div>
+    <div class="step"><b>✅ Affectation</b><span>bien-être social<br>plateforme + livreurs</span></div>
   </div>
 </header>
 
 <main>
 
+  <div class="correction">
+    <strong>🙏 Précision importante :</strong> la première version de ce site parlait d'un autre « ACF »
+    (prévision collective américaine). Celle-ci corrige le tir : <strong>ACF = Auction-based Crowdsourced FLML,
+    l'article des auteurs chinois Li et al.</strong> Les idées codées sont celles de l'article (détour minimal,
+    enchère multi-attributs MRV, paiement au deuxième prix, affectation efficace) dans une
+    <strong>version pédagogique simplifiée et lisible en Python</strong> — les coefficients chiffrés du jeu
+    sont un exemple pour rendre le mécanisme compréhensible ; l'article complet (IEEE, payant) détaille
+    trois algorithmes d'affectation efficaces et leurs preuves.
+  </div>
+
   <!-- ===== JEU ===== -->
   <section class="carte" id="jeu">
-    <h2><span class="num">1</span>La mission</h2>
-    <p class="sous">4 niveaux, du simple « wisdom of crowds » à l'agrégateur ACF complet. Tu écris du <strong>vrai Python</strong>, testé automatiquement sur des cas cachés. Réussir = débloquer le niveau suivant + gagner des XP.</p>
+    <h2><span class="num">1</span>La mission : deviens la plateforme ACF</h2>
+    <p class="sous">4 niveaux, du détour minimal sur une grille de la ville à l'affectation complète des colis. Tu écris du <strong>vrai Python</strong>, testé automatiquement sur des cas cachés. Réussir = débloquer la suite + gagner des XP.</p>
 
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <strong>⭐ <span id="xp">0</span> XP</strong>
@@ -121,7 +131,7 @@
         <p id="nivHistoire"></p>
         <div id="nivTableau"></div>
         <div class="panel"><b class="titre">🎯 Ta fonction à coder</b><div id="nivConsigne"></div></div>
-        <div class="panel" style="background:#f0fdfa;border-color:#5eead4"><b class="titre" style="color:var(--teal)">🧠 Le concept du papier</b><div id="nivConcept"></div></div>
+        <div class="panel" style="background:#f0fdfa;border-color:#5eead4"><b class="titre" style="color:var(--teal)">🧠 Le concept de l'article</b><div id="nivConcept"></div></div>
         <div class="badges" id="badges"></div>
       </div>
       <div>
@@ -142,8 +152,8 @@
 
     <div class="panel" id="tournoiPanel" style="display:none;background:#fffbeb;border-color:#fde68a">
       <b class="titre" style="color:#92400e">🏆 Tournoi final débloqué !</b>
-      <p style="margin:8px 0">Ton <code class="inline">agregation_acf</code> affronte la simple moyenne sur 5 événements générés au hasard. Qui prédit le mieux ?</p>
-      <button class="btn-teal" id="btnTournoi">🎲 Lancer le tournoi (5 manches)</button>
+      <p style="margin:8px 0">Ton <code class="inline">affectation_acf</code> affronte une affectation au hasard sur 5 villes générées au hasard. Qui obtient le meilleur bien-être social total ?</p>
+      <button class="btn-teal" id="btnTournoi">🎲 Lancer le tournoi (5 villes)</button>
       <pre id="tournoiResultat" style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace"></pre>
     </div>
   </section>
@@ -151,218 +161,239 @@
   <!-- ===== QUIZ ===== -->
   <section class="carte">
     <h2><span class="num">2</span>Le quiz du chercheur <span class="petit">(bonus +50 XP par bonne réponse)</span></h2>
-    <p class="sous">Comprendre l'article avant (et pendant) de le coder, comme dans une vraie revue de littérature… mais en mode jeu.</p>
+    <p class="sous">Comprendre l'article de Li et al. avant (et pendant) de coder son mécanisme, comme dans une vraie revue de littérature… mais en mode jeu.</p>
     <div id="quiz"></div>
   </section>
 
-  <!-- ===== COMPARATIF SITES EXISTANTS ===== -->
+  <!-- ===== L'ARTICLE EN UN COUP D'OEIL ===== -->
   <section class="carte">
-    <h2><span class="num">3</span>Alors, ce site existait-il déjà ?</h2>
-    <p class="sous">Réponse honnête : <strong>non, pas sous cette forme combinée</strong>. Chaque ingrédient existait séparément :</p>
+    <h2><span class="num">3</span>L'article, en un coup d'œil</h2>
     <div class="colonnes">
-      <div class="mini"><h3>🎮 Citizen Code Python</h3><p>Python en jouant : 100+ activités, ville virtuelle, badges certifiants. <strong>Mais aucun article scientifique.</strong><br><a href="https://www.citizencode.net/en/citizen-code-python-en" target="_blank" rel="noopener">citizencode.net</a></p></div>
-      <div class="mini"><h3>⚔️ CodeCombat</h3><p>Tu codes en Python pour combattre des ennemis. Excellent gameplay, <strong>zéro papier de recherche</strong>.<br><a href="https://codecombat.com/" target="_blank" rel="noopener">codecombat.com</a></p></div>
-      <div class="mini"><h3>📊 DataCamp</h3><p>Exercices interactifs courts — dont l'ACF <em>séries temporelles</em> (<code>plot_acf</code>). Ludique léger, <strong>pas de crowdsourcing ni de reproduction d'article</strong>.<br><a href="https://campus.datacamp.com/courses/time-series-analysis-in-python/some-simple-time-series?ex=2" target="_blank" rel="noopener">campus.datacamp.com</a></p></div>
-      <div class="mini"><h3>📄 Papers With Code / GitHub</h3><p>Là où vivent les codes des articles (ex. <em>crowdED</em> pour le crowdsourcing expérimental). Fidèle… mais <strong>aride pour un apprenant</strong>.<br><a href="https://github.com/MaastrichtU-IDS/crowdED" target="_blank" rel="noopener">github.com/MaastrichtU-IDS/crowdED</a></p></div>
+      <div class="mini"><h3>📦 Le problème FLML</h3><p>« First mile » : transporter un colis du client vers la station de transit. « Last mile » : de la station vers le destinataire. Classiquement, <strong>des livreurs différents</strong> font les deux trajets — inefficace !</p></div>
+      <div class="mini"><h3>🚚 L'idée ACF</h3><p>Un livreur <strong>déjà en tournée de livraison</strong> ramasse au passage le colis du client, selon son emplacement, sa capacité restante et son horaire — la plateforme optimise l'ensemble d'un coup.</p></div>
+      <div class="mini"><h3>🏷️ L'enchère MRV</h3><p><strong>Multi-attribute Reverse Vickrey</strong> : enchère « inversée » (la plateforme achète le service) et multi-attributs (les livreurs misent selon leurs préférences : prix demandé, détour, trajet…). Les auteurs la pensent pour <strong>inciter les livreurs à miser sincèrement</strong>.</p></div>
+      <div class="mini"><h3>🎯 L'objectif : bien-être social</h3><p>Maximiser l'utilité <strong>plateforme + livreurs</strong> — pas seulement le profit de la plateforme, comme les travaux précédents critiqués dans l'article. Trois algorithmes d'affectation efficaces sont proposés et analysés.</p></div>
     </div>
-    <p style="margin-top:16px">👉 <strong>ACF Playground (ce site)</strong> comble le trou : vrai Python exécuté en direct + l'algorithme d'un article réel décomposé en niveaux de jeu, avec indices, corrigés et tournoi.</p>
+    <p style="margin-top:16px">📄 <strong>Référence complète :</strong> Yafei Li, Yifei Li, Yun Peng, Xiaoyi Fu, Jianliang Xu &amp; Mingliang Xu,
+    « Auction-Based Crowdsourced First and Last Mile Logistics », <em>IEEE Transactions on Mobile Computing</em>, vol. 23, n° 1, p. 180–193, janvier 2024.
+    <a href="https://ieeexplore.ieee.org/document/9940583/" target="_blank" rel="noopener">Page IEEE (DOI 10.1109/TMC.2022.3219881)</a> ·
+    <a href="https://scholars.hkbu.edu.hk/en/publications/auction-based-crowdsourced-first-and-last-mile-logistics/" target="_blank" rel="noopener">Fiche Hong Kong Baptist University</a></p>
   </section>
 
-  <!-- ===== HOMONYMIE ACF ===== -->
+  <!-- ===== COMPARATIF ===== -->
   <section class="carte">
-    <h2><span class="num">4</span>⚠️ Attention : il y a plusieurs « ACF » !</h2>
-    <div class="note">
-      <p><strong>ACF = Aggregative Crowdsourced Forecasting</strong> (notre jeu) : agréger les prévisions probabilistes d'une foule diversifiée, avec leurs justifications, via un modèle qui pondère chaque contributeur selon ses biais passés — c'est la définition du papier Gurney et al. 2024 (<a href="https://arxiv.org/html/2402.13273v1" target="_blank" rel="noopener">arXiv:2402.13273</a>). Des systèmes comme <strong>SAGE</strong> (IARPA Hybrid Forecasting Competition) en sont l'exemple de référence.</p>
-      <p><strong>ACF = aussi</strong> <em>Auction-Based Crowdsourced First-and-Last-Mile logistics</em> (IEEE Trans. Mobile Computing, 2024) : un modèle d'enchères MRV qui affecte des colis à des livreurs occasionnels (<a href="https://ieeexplore.ieee.org/document/9940583/" target="_blank" rel="noopener">DOI 10.1109/TMC.2022.3219881</a>). Fascinant, mais beaucoup plus dur à « coder en s'amusant » en une séance !</p>
-      <p style="margin-bottom:6px"><strong>ACF = enfin</strong> <em>Autocorrelation Function</em> en séries temporelles. Petit bonus jouable ci-dessous (Python pur, aucun module externe) :</p>
-      <button class="btn-secondaire" id="btnBonus">📈 Essayer l'ACF « séries temporelles »</button>
-      <pre id="bonusResultat" style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;background:#faf8ff;border-radius:10px;padding:12px"></pre>
+    <h2><span class="num">4</span>Et les sites pour « coder en s'amusant » ?</h2>
+    <p class="sous">Il n'existe toujours pas de site unique dédié à reproduire le code Python d'articles comme ACF en mode jeu — chaque ingrédient existe séparément :</p>
+    <div class="colonnes">
+      <div class="mini"><h3>🎮 Citizen Code Python</h3><p>Python gamifié et certifiant (ville virtuelle, badges). Parfait pour les bases, <strong>mais aucun article scientifique</strong>.<br><a href="https://www.citizencode.net/en/citizen-code-python-en" target="_blank" rel="noopener">citizencode.net</a></p></div>
+      <div class="mini"><h3>⚔️ CodeCombat</h3><p>Tu codes en Python pour te battre et progresser. Excellent gameplay, <strong>zéro papier de recherche</strong>.<br><a href="https://codecombat.com/" target="_blank" rel="noopener">codecombat.com</a></p></div>
+      <div class="mini"><h3>📊 DataCamp</h3><p>Exercices interactifs courts avec feedback immédiat. Ludique léger, <strong>pas de reproduction d'article</strong>.<br><a href="https://campus.datacamp.com/" target="_blank" rel="noopener">campus.datacamp.com</a></p></div>
+      <div class="mini"><h3>📄 GitHub / Papers With Code</h3><p>Là où vivent les codes des articles crowdsourcing. Fidèle aux papiers, <strong>mais sans jeu ni progression guidée</strong>.<br><a href="https://github.com/MaastrichtU-IDS/crowdED" target="_blank" rel="noopener">github.com/MaastrichtU-IDS/crowdED</a></p></div>
     </div>
+    <p style="margin-top:16px">👉 <strong>Ce Playground</strong> comble le trou : vrai Python exécuté en direct + le mécanisme ACF de Li et al. décomposé en niveaux de jeu, avec indications, corrigés, score et tournoi.</p>
   </section>
 
   <section class="carte">
     <h2><span class="num">5</span>Et ensuite ?</h2>
-    <div class="colonnes">
-      <div class="mini"><h3>📄 Lire le papier</h3><p>Gurney et al. (2024), « Operational Collective Intelligence of Humans and Machines », HCII 2024 — <a href="https://arxiv.org/html/2402.13273v1" target="_blank" rel="noopener">lecture libre sur arXiv</a>.</p></div>
-      <div class="mini"><h3>🐍 Pratiquer le Python de recherche</h3><p>Statsmodels (<code>acf</code>, <code>plot_acf</code>), scikit-learn pour l'agrégation apprise, puis Kaggle / Papers With Code pour reproduire de vrais notebooks.</p></div>
-      <div class="mini"><h3>🧑‍🏫 Pour les enseignants (CAP Mentor)</h3><p>Chaque niveau de ce parcours est un modèle réutilisable : <strong>mission narrative → code réel → tests automatiques → indice → corrigé → badge</strong>.</p></div>
+    <div class="note">
+      <p><strong>Pour aller plus loin :</strong> lis le résumé et la page IEEE de l'article (lien section 3), puis explore les classiques du domaine — enchères de Vickrey (2ᵉ prix), appariement bipartite, greedy vs. optimal, et les travaux sur le *crowdshipping* qui citent ACF. En Python : commence par les bases (listes, dicts, `min`/`max`, tris), puis attaque `itertools` et les algorithmes d'affectation.</p>
+      <p style="margin-bottom:0"><strong>🧑‍🏫 Pour les enseignants (CAP Mentor) :</strong> chaque niveau suit le même modèle réutilisable — <em>mission narrative → code réel → tests automatiques → indice → corrigé → badge</em> — transposable à d'autres articles.</p>
     </div>
   </section>
 
 </main>
-<footer>ACF Playground — prototype éducatif « apprendre en jouant » · Python exécuté localement via Pyodide (aucun code envoyé sur un serveur) · Inspiré de Gurney et al. 2024, arXiv:2402.13273</footer>
+<footer>ACF Playground — prototype éducatif « apprendre en jouant » · Python exécuté localement via Pyodide (aucun code envoyé sur un serveur) · Inspiré de Li et al., IEEE Trans. Mobile Computing 2024 (DOI 10.1109/TMC.2022.3219881)</footer>
 
 <script>
 "use strict";
 /* ===================== DONNEES DES NIVEAUX ===================== */
 const LEVELS = [
 {
-  titre:"Niveau 1 — La sagesse des foules",
-  histoire:"🌧️ Demain, va-t-il pleuvoir ? Cinq personnes de la foule donnent leur probabilité. Le papier ACF part d'une idée simple : une foule <strong>diverse et indépendante</strong> bat souvent un expert seul.",
-  tableau:`<table><tr><th>Prévisionniste</th><th>Amina</th><th>Bruno</th><th>Chloé</th><th>Diego</th><th>Emma</th></tr>
-           <tr><td><strong>P(rain)</strong></td><td>0,8</td><td>0,6</td><td>0,9</td><td>0,4</td><td>0,7</td></tr></table>
-           <div class="foule">👩🏽👨🏻👩🏼👨🏾👩🏻‍🦰</div>`,
-  consigne:`Écris la fonction <code class="inline">agregation_simple(previsions)</code> qui renvoie la <strong>moyenne</strong> des prévisions.<br>Exemple attendu : <code class="inline">[0.8, 0.6, 0.9, 0.4, 0.7] → 0.68</code>`,
-  concept:"Dans ACF, chaque membre de la foule fournit une probabilité <em>et</em> sa justification (rationale), indépendamment des autres — c'est ce qui évite le biais de groupe.",
-  starter:`# Niveau 1 : la moyenne de la foule
-def agregation_simple(previsions):
-    # TODO : retourne la moyenne de la liste 'previsions'
-    pass
-`,
-  solution:`def agregation_simple(previsions):
-    return sum(previsions) / len(previsions)
-`,
-  hints:[
-    "💡 `sum(previsions)` additionne tous les nombres de la liste.",
-    "💡 La moyenne = somme ÷ nombre d'éléments : `len(previsions)`.",
-    "💡 Code final :  return sum(previsions) / len(previsions)"
-  ],
-  tests:`
-def _test():
-    cas = [([0.8,0.6,0.9,0.4,0.7], 0.68), ([0.2,0.4], 0.3), ([1.0,0.0], 0.5), ([0.9], 0.9)]
-    for prev, attendu in cas:
-        obtenu = agregation_simple(prev)
-        ok = abs(obtenu - attendu) < 1e-6
-        print(f"  previsions={prev} -> obtenu={obtenu:.4f} | attendu={attendu:.4f} | {'OK' if ok else 'NON'}")
-        assert ok, "Resultat incorrect"
-    print("PASS")
-_test()
-`
-},
-{
-  titre:"Niveau 2 — Pondérer : tous ne se valent pas",
-  histoire:"🏅 Certains prévisionnistes sont meilleurs que d'autres. ACF apprend une <strong>fiabilité</strong> pour chacun et pondère sa voix en conséquence.",
-  tableau:`<table><tr><th>Prévisionniste</th><th>Amina (experte météo ⭐⭐⭐⭐⭐)</th><th>Bruno (débutant ⭐)</th><th>Chloé (amateur ⭐⭐)</th></tr>
-           <tr><td><strong>P(rain)</strong></td><td>0,9</td><td>0,2</td><td>0,6</td></tr>
-           <tr><td><strong>Fiabilité (poids)</strong></td><td>5</td><td>1</td><td>2</td></tr></table>`,
-  consigne:`Écris <code class="inline">agregation_ponderee(previsions, fiabilites)</code> :<br>
-  <code class="inline">Σ(p × f) / Σ(f)</code><br>Exemple : <code class="inline">[0.9,0.2,0.6] pondéré par [5,1,2] → (4.5+0.2+1.2)/8 = 0.7375</code>`,
-  concept:"C'est le cœur du « clever aggregation » des papiers ACF : pondérer chaque prévision selon la connaissance/compétence démontrée de son auteur donne une foule <em>encore plus sage</em>.",
-  starter:`# Niveau 2 : moyenne ponderee
-def agregation_ponderee(previsions, fiabilites):
-    # TODO : somme(p_i * f_i) / somme(f_i)
-    pass
-`,
-  solution:`def agregation_ponderee(previsions, fiabilites):
-    total = sum(p * f for p, f in zip(previsions, fiabilites))
-    poids = sum(fiabilites)
-    return total / poids
-`,
-  hints:[
-    "💡 `zip(previsions, fiabilites)` apparie chaque prévision avec son poids.",
-    "💡 `sum(p * f for p, f in zip(previsions, fiabilites))` fait la somme pondérée en une ligne.",
-    "💡 N'oublie pas de diviser par la somme des poids, pas par le nombre de personnes !"
-  ],
-  tests:`
-def _test():
-    cas = [([0.9,0.2,0.6],[5,1,2],0.7375), ([0.5,0.5],[1,9],0.5), ([1.0,0.0],[3,1],0.75)]
-    for prev, fiab, attendu in cas:
-        obtenu = agregation_ponderee(prev, fiab)
-        ok = abs(obtenu - attendu) < 1e-6
-        print(f"  prev={prev} fiab={fiab} -> obtenu={obtenu:.4f} | attendu={attendu:.4f} | {'OK' if ok else 'NON'}")
-        assert ok, "Resultat incorrect"
-    print("PASS")
-_test()
-`
-},
-{
-  titre:"Niveau 3 — Apprendre la fiabilité depuis l'historique",
-  histoire:"📜 Mais d'où viennent les fiabilités ? Du <strong>passé</strong> ! On regarde les anciennes prévisions de chacun et on les compare à la réalité (1 = arrivé, 0 = pas arrivé).",
-  tableau:`<table><tr><th>Prévisionniste</th><th>Anciennes prévisions</th><th>Réel</th><th>Erreur moy.</th><th>Fiabilité = 1 − erreur</th></tr>
-           <tr><td>Amina</td><td>0,9 · 0,8 · 0,7</td><td>1 · 1 · 1</td><td>0,20</td><td><strong>0,80</strong></td></tr>
-           <tr><td>Bruno 😬</td><td>0,1 · 0,2 · 0,0</td><td>1 · 1 · 1</td><td>0,90</td><td><strong>0,10</strong></td></tr>
-           <tr><td>Chloé</td><td>0,5 · 0,6 · 0,4</td><td>1 · 1 · 1</td><td>0,50</td><td><strong>0,50</strong></td></tr></table>`,
-  consigne:`Écris <code class="inline">agregation_par_historique(previsions, hist_prev, hist_realite)</code> où <code class="inline">hist_prev</code> est une liste de listes (les anciennes prévisions de chaque personne) et <code class="inline">hist_realite</code> la liste des résultats passés (0/1).<br>
-  Pour chacun : <code class="inline">fiabilite = 1 − erreur absolue moyenne</code>, puis moyenne pondérée comme au niveau 2.`,
-  concept:"C'est exactement le mécanisme ACF décrit dans le papier : un modèle apprend les biais systématiques de chaque contributeur et <strong>re-pondère</strong> ses prévisions futures pour produire une estimation collective plus fiable.",
-  starter:`# Niveau 3 : fiabilite deduite de l'historique
-def agregation_par_historique(previsions, hist_prev, hist_realite):
+  titre:"Niveau 1 — Le détour minimal",
+  histoire:"🗺️ Un livreur est en tournée et doit finir à la <strong>station</strong>. Un client plus loin lui propose un colis à ramasser. S'il passe par le colis, combien de kilomètres <strong>en plus</strong> fait-il ? C'est le « minimum travel time » évoqué dans l'article — et le premier critère d'une bonne affectation.",
+  tableau:`<table><tr><th>Trajet (grille de rues, distance de Manhattan)</th><th>Calcul</th><th>Détour</th></tr>
+           <tr><td>Livreur (1,1) → Station (6,1)<br>avec colis en (3,2)</td><td>(3+4) − 5</td><td><strong>2</strong></td></tr>
+           <tr><td>Livreur (0,0) → Station (5,0)<br>colis en (2,0) : sur le chemin !</td><td>(2+3) − 5</td><td><strong>0</strong> 🎉</td></tr></table>
+           <p class="petit">Distance de Manhattan entre (x1,y1) et (x2,y2) : |x1−x2| + |y1−y2| (on roule en ligne droite le long des rues).</p>`,
+  consigne:`Écris <code class="inline">detour_supplementaire(position_livreur, position_colis, station)</code> :<br>
+  <code class="inline">dist(livreur, colis) + dist(colis, station) − dist(livreur, station)</code><br>
+  Les positions sont des tuples <code class="inline">(x, y)</code>. Exemple : <code class="inline">(1,1), (3,2), (6,1) → 2</code>`,
+  concept:"Dans ACF, la plateforme connaît en temps réel position, capacité et horaire de chaque livreur. Un colis <em>sur le trajet</em> (détour 0) est presque gratuit à servir : c'est ce que l'enchère cherchera à détecter.",
+  starter:`# Niveau 1 : le detour minimal sur une grille
+def detour_supplementaire(position_livreur, position_colis, station):
     # TODO :
-    # 1) pour chaque personne : erreur = moyenne des |ancienne_prev - realite|
-    # 2) fiabilite = 1 - erreur
-    # 3) retourne la moyenne ponderee des 'previsions' par ces fiabilites
+    # dist(a, b) = abs(a[0]-b[0]) + abs(a[1]-b[1])
+    # retourne dist(livreur,colis) + dist(colis,station) - dist(livreur,station)
     pass
 `,
-  solution:`def agregation_par_historique(previsions, hist_prev, hist_realite):
-    fiabilites = []
-    for anciennes in hist_prev:
-        erreurs = [abs(p - r) for p, r in zip(anciennes, hist_realite)]
-        fiabilites.append(1 - sum(erreurs) / len(erreurs))
-    total = sum(p * f for p, f in zip(previsions, fiabilites))
-    return total / sum(fiabilites)
+  solution:`def detour_supplementaire(position_livreur, position_colis, station):
+    def dist(a, b):
+        return abs(a[0]-b[0]) + abs(a[1]-b[1])
+    via_colis = dist(position_livreur, position_colis) + dist(position_colis, station)
+    direct = dist(position_livreur, station)
+    return via_colis - direct
 `,
   hints:[
-    "💡 `abs(p - r)` = l'erreur sur UNE ancienne prévision. `zip(anciennes, hist_realite)` les apparie.",
-    "💡 `erreur_moyenne = sum(erreurs) / len(erreurs)` puis `fiabilite = 1 - erreur_moyenne`.",
-    "💡 Réutilise ton idée du niveau 2 pour la dernière ligne : Σ(p×f)/Σ(f)."
+    "💡 Crée une petite fonction interne :  def dist(a, b): return abs(a[0]-b[0]) + abs(a[1]-b[1])",
+    "💡 Le trajet « via le colis » = dist(livreur, colis) + dist(colis, station).",
+    "💡 Le détour = trajet via le colis − trajet direct jusqu'à la station."
   ],
   tests:`
 def _test():
-    hist_prev = [[0.9,0.8,0.7],[0.1,0.2,0.0],[0.5,0.6,0.4]]
-    hist_real = [1,1,1]
-    prev = [0.85,0.15,0.55]
-    attendu = (0.85*0.8 + 0.15*0.1 + 0.55*0.5) / (0.8+0.1+0.5)
-    obtenu = agregation_par_historique(prev, hist_prev, hist_real)
-    print(f"  prev={prev} -> obtenu={obtenu:.6f} | attendu={attendu:.6f}")
-    assert abs(obtenu-attendu) < 1e-6, "Resultat incorrect"
-    # cas 2 : tout le monde parfait -> moyenne simple
-    obtenu2 = agregation_par_historique([0.6,0.4], [[1,0],[0,1]], [1,0])
-    print(f"  cas parfait -> obtenu={obtenu2:.4f} | attendu=0.5000")
-    assert abs(obtenu2-0.5) < 1e-6, "Cas parfait incorrect"
+    cas = [((1,1),(3,2),(6,1),2), ((0,0),(2,0),(5,0),0), ((0,0),(0,3),(4,0),6), ((2,2),(2,2),(2,2),0)]
+    for liv, col, sta, attendu in cas:
+        obtenu = detour_supplementaire(liv, col, sta)
+        ok = obtenu == attendu
+        print(f"  livreur={liv} colis={col} station={sta} -> detour={obtenu} | attendu={attendu} | {'OK' if ok else 'NON'}")
+        assert ok, "Detour incorrect"
     print("PASS")
 _test()
 `
 },
 {
-  titre:"Niveau 4 — Le défi ACF complet 🏆",
-  histoire:"🚀 Tu as tous les ingrédients du papier ! Les vrais systèmes ACF (comme SAGE) ajoutent une protection : on <strong>borne</strong> les probabilités extrêmes (jamais 0 ni 1 : un « 100 % sûr » qui se trompe coûte très cher) et on donne un bonus aux très fiables via le poids <code class="inline">1/(erreur + 0,10)</code>.",
-  tableau:`<table><tr><th>Étape</th><th>Formule du niveau final</th></tr>
-           <tr><td>1. Borner</td><td>chaque prévision p → min(max(p, 0.01), 0.99)</td></tr>
-           <tr><td>2. Erreur</td><td>MAE = moyenne des |ancienne − réel| par personne</td></tr>
-           <tr><td>3. Poids</td><td>poids = 1 / (MAE + 0.10)</td></tr>
-           <tr><td>4. Agréger</td><td>Σ(p_bornée × poids) / Σ(poids)</td></tr></table>`,
-  consigne:`Écris <code class="inline">agregation_acf(previsions, hist_prev, hist_realite)</code> en appliquant les 4 étapes du tableau, exactement dans cet ordre. C'est <strong>ton algorithme d'article</strong>, prêt pour le tournoi final !`,
-  concept:"Dans le papier, l'agrégation est réalisée par des modèles de machine learning qui détectent les biais et ajustent les poids individuels — ton niveau 4 en est la version lisible et codable à la main.",
-  starter:`# Niveau 4 : l'agregateur ACF complet
-def agregation_acf(previsions, hist_prev, hist_realite):
-    # TODO :
-    # 1) borne chaque prevision entre 0.01 et 0.99
-    # 2) MAE de chacun depuis l'historique
-    # 3) poids = 1 / (MAE + 0.10)
-    # 4) moyenne ponderee des previsions bornees
+  titre:"Niveau 2 — Le score MRV multi-attributs",
+  histoire:"🏷️ Plusieurs livreurs misent sur le même colis. Mais une mise n'est pas qu'un prix ! Le modèle <strong>MRV</strong> de l'article combine plusieurs attributs : le <strong>prix demandé</strong>, le <strong>détour</strong> sur le trajet, et la <strong>préférence</strong> du livreur pour ce colis.",
+  tableau:`<table><tr><th>Livreur</th><th>Prix demandé</th><th>Détour (min)</th><th>Préférence (0–10)</th><th>Score = prix + 3×détour − 2×préf.</th></tr>
+           <tr><td>Amina</td><td>18</td><td>4</td><td>2</td><td>18 + 12 − 4 = <strong>26</strong></td></tr>
+           <tr><td>Bruno</td><td>22</td><td>1</td><td>5</td><td>22 + 3 − 10 = <strong>15</strong> 🏆</td></tr></table>
+           <p class="petit">Bruno est plus cher… mais son détour minime et sa préférence forte font gagner son score. Le score le plus <strong>bas</strong> gagne l'enchère inversée.</p>`,
+  consigne:`Écris <code class="inline">score_mrv(prix, detour, preference)</code> qui renvoie :<br>
+  <code class="inline">prix + 3 * detour - 2 * preference</code><br>
+  <span class="petit">Coefficients pédagogiques : dans le jeu, 1 minute de détour « vaut » 3 unités monétaires, et 1 point de préférence en « rembourse » 2 — l'idée MRV est de convertit les attributs en une seule valeur comparable.</span>`,
+  concept:"MRV = <em>Multi-attribute Reverse Vickrey</em>. « Reverse » car la plateforme <strong>achète</strong> un service : les livreurs sont les vendeurs, le moins-disant (au sens du score) l'emporte. « Multi-attribute » car le prix seul ne suffit pas : détour et préférences comptent aussi.",
+  starter:`# Niveau 2 : le score de l'enchere MRV
+def score_mrv(prix, detour, preference):
+    # TODO : retourne prix + 3*detour - 2*preference
     pass
 `,
-  solution:`def agregation_acf(previsions, hist_prev, hist_realite):
-    prev_bornees = [min(max(p, 0.01), 0.99) for p in previsions]
-    poids = []
-    for anciennes in hist_prev:
-        mae = sum(abs(p - r) for p, r in zip(anciennes, hist_realite)) / len(anciennes)
-        poids.append(1 / (mae + 0.10))
-    return sum(p * w for p, w in zip(prev_bornees, poids)) / sum(poids)
+  solution:`def score_mrv(prix, detour, preference):
+    return prix + 3 * detour - 2 * preference
 `,
   hints:[
-    "💡 Borner : `min(max(p, 0.01), 0.99)` — d'abord on relève les trop petits, puis on plafonne.",
-    "💡 La MAE du niveau 3, sans le « 1 − » cette fois : directement `sum(abs(p-r) ...)/len(...)`.",
-    "💡 Poids = `1 / (mae + 0.10)`. Plus l'erreur est petite, plus le poids grandit… sans exploser."
+    "💡 Aucune boucle ici : une seule formule à écrire.",
+    "💡 Attention aux signes : le détour DÉGRADE le score (+), la préférence l'AMÉLIORE (−).",
+    "💡 Code final :  return prix + 3 * detour - 2 * preference"
   ],
   tests:`
 def _test():
-    hist_prev = [[0.9,0.8,0.7],[0.1,0.2,0.0],[0.5,0.6,0.4]]
-    hist_real = [1,1,1]
-    prev = [0.85,0.15,0.55]
-    def attendu_calc(prev, hp, hr):
-        pb = [min(max(p,0.01),0.99) for p in prev]
-        w = []
-        for a in hp:
-            mae = sum(abs(p-r) for p,r in zip(a,hr))/len(a)
-            w.append(1/(mae+0.10))
-        return sum(p*x for p,x in zip(pb,w))/sum(w)
-    for p in [prev, [1.0, 0.0, 0.5], [0.99, 0.01, 0.6]]:
-        attendu = attendu_calc(p, hist_prev, hist_real)
-        obtenu = agregation_acf(p, hist_prev, hist_real)
-        ok = abs(obtenu-attendu) < 1e-6
-        print(f"  prev={p} -> obtenu={obtenu:.6f} | attendu={attendu:.6f} | {'OK' if ok else 'NON'}")
+    cas = [((18,4,2),26), ((22,1,5),15), ((10,0,0),10), ((30,10,10),40), ((12,2,9),0)]
+    for (prix, det, pref), attendu in cas:
+        obtenu = score_mrv(prix, det, pref)
+        ok = obtenu == attendu
+        print(f"  prix={prix} detour={det} preference={pref} -> score={obtenu} | attendu={attendu} | {'OK' if ok else 'NON'}")
+        assert ok, "Score incorrect"
+    print("PASS")
+_test()
+`
+},
+{
+  titre:"Niveau 3 — Vickrey inversé : payer au 2ᵉ prix",
+  histoire:"🎁 Astuce géniale de Vickrey : dans une <strong>enchère inversée au deuxième prix</strong>, le gagnant (le moins-disant) est payé <strong>au prix du deuxième</strong> — pas à son propre prix ! Résultat : mentir sur son prix ne sert à rien, autant miser sincèrement. C'est l'incitation au cœur du modèle MRV de l'article.",
+  tableau:`<table><tr><th>Livreur</th><th>Prix demandé</th></tr>
+           <tr><td>Bruno 🥇</td><td>9 → <strong>gagne, mais payé 12</strong></td></tr>
+           <tr><td>Amina 🥈</td><td>12</td></tr>
+           <tr><td>Chloé 🥉</td><td>15</td></tr></table>`,
+  consigne:`Écris <code class="inline">gagnant_et_paiement(prix_offerts)</code> où <code class="inline">prix_offerts</code> est un dictionnaire <code class="inline">{"nom": prix}</code>.<br>
+  Renvoie le tuple <code class="inline">(gagnant, paiement)</code> : gagnant = prix le plus bas (égalité → ordre alphabétique) ; paiement = <strong>deuxième</strong> prix. Cas particuliers : un seul livreur → il est payé son propre prix ; aucun → <code class="inline">(None, 0)</code>.`,
+  concept:"C'est la propriété « vérité dominante » de Vickrey : miser son vrai coût est optimal, car ton paiement (en cas de victoire) ne dépend pas de ton offre mais de celle du concurrent suivant. Le papier ACF exploite cette propriété pour des mises sincères.",
+  starter:`# Niveau 3 : enchere inverse de Vickrey (2e prix)
+def gagnant_et_paiement(prix_offerts):
+    # TODO :
+    # 1) trie les offres par (prix, nom)
+    # 2) gagnant = premier ; paiement = prix du deuxieme (ou le sien si seul)
+    # 3) dictionnaire vide -> (None, 0)
+    pass
+`,
+  solution:`def gagnant_et_paiement(prix_offerts):
+    if not prix_offerts:
+        return (None, 0)
+    triees = sorted(prix_offerts.items(), key=lambda item: (item[1], item[0]))
+    gagnant, prix_gagnant = triees[0]
+    if len(triees) == 1:
+        return (gagnant, prix_gagnant)
+    return (gagnant, triees[1][1])
+`,
+  hints:[
+    "💡 `sorted(prix_offerts.items(), key=lambda x: (x[1], x[0]))` trie par prix croissant, puis par nom.",
+    "💡 Le paiement demandée n'est PAS triees[0][1] mais triees[1][1] — c'est tout le truc de Vickrey !",
+    "💡 N'oublie pas les cas limites : 0 offre → (None, 0) ; 1 offre → payée à son prix."
+  ],
+  tests:`
+def _test():
+    cas = [
+        ({"Amina":12, "Bruno":9, "Chloe":15}, ("Bruno", 12)),
+        ({"Solo":7}, ("Solo", 7)),
+        ({}, (None, 0)),
+        ({"Zoe":5, "Anna":5, "Max":9}, ("Anna", 5)),
+        ({"Lyb":20, "Kai":3, "Rex":4}, ("Kai", 4)),
+    ]
+    for offres, attendu in cas:
+        obtenu = gagnant_et_paiement(offres)
+        ok = obtenu == attendu
+        print(f"  offres={offres} -> obtenu={obtenu} | attendu={attendu} | {'OK' if ok else 'NON'}")
         assert ok, "Resultat incorrect"
+    print("PASS")
+_test()
+`
+},
+{
+  titre:"Niveau 4 — L'affectation ACF complète 🚚",
+  histoire:"✅ Dernier pas : la plateforme affecte chaque colis à son meilleur livreur <strong>disponible</strong>. Mais un livreur n'a qu'une capacité limitée (places restantes dans son sac/vélo !) — exactement la contrainte « capacity » de l'article. On utilise un algorithme <strong>glouton</strong> : colis après colis, le meilleur gain faisable.",
+  tableau:`<table><tr><th>Colis</th><th>Offres (livreur, gain social)</th><th>Décision</th></tr>
+           <tr><td>Colis 1</td><td>L1 : 10 · L2 : 7</td><td>→ <strong>L1</strong> (gain max, L1 devient plein)</td></tr>
+           <tr><td>Colis 2</td><td>L1 : 12 · L2 : 8</td><td>→ <strong>L2</strong> (L1 plein, on prend L2)</td></tr>
+           <tr><td>Colis 3</td><td>L1 : 20</td><td>→ <strong>non affecté</strong> (L1 plein) 😢</td></tr></table>`,
+  consigne:`Écris <code class="inline">affectation_acf(offres, capacites)</code> :<br>
+  • <code class="inline">offres</code> = liste de <code class="inline">(colis, [(livreur, gain), ...])</code> dans l'ordre à traiter<br>
+  • <code class="inline">capacites</code> = dictionnaire <code class="inline">{livreur: places_restantes}</code><br>
+  Pour chaque colis : choisis le gain <strong>maximal</strong> parmi les livreurs ayant encore de la capacité (égalité → premier de la liste), décrémente sa capacité, et note l'affectation. Si personne n'est disponible, le colis est <strong>omis</strong>. Renvoie un dictionnaire <code class="inline">{colis: livreur}</code>. Ne modifie pas le dictionnaire <code class="inline">capacites</code> d'origine !`,
+  concept:"C'est le principe des algorithmes d'affectation efficaces du papier (ici une version gloutonne pédagogique) : maximiser le <strong>bien-être social</strong> (plateforme + livreurs) sous contraintes de capacité, emplacement et horaire. Le tournoi final mesurera ton gain total face au hasard.",
+  starter:`# Niveau 4 : affectation gloutonne sous capacite
+def affectation_acf(offres, capacites):
+    # TODO :
+    # 1) copie les capacites (restantes = dict(capacites))
+    # 2) pour chaque colis : offres_disponibles = [(livreur, gain) si restantes > 0]
+    # 3) meilleur = max par gain ; memorise ; decrementee la capacite
+    resultats = {}
+    pass
+`,
+  solution:`def affectation_acf(offres, capacites):
+    restantes = dict(capacites)
+    resultats = {}
+    for colis, liste_offres in offres:
+        disponibles = [(l, g) for (l, g) in liste_offres if restantes.get(l, 0) > 0]
+        if not disponibles:
+            continue
+        livreur, gain = max(disponibles, key=lambda x: x[1])
+        resultats[colis] = livreur
+        restantes[livreur] -= 1
+    return resultats
+`,
+  hints:[
+    "💡 Commence par `restantes = dict(capacites)` pour ne pas modifier l'original (les tests réutilisent les données !).",
+    "💡 Filtre : `[(l, g) for (l, g) in liste if restantes.get(l, 0) > 0]`.",
+    "💡 `max(liste, key=lambda x: x[1])` donne l'offre de gain maximal ; puis `restantes[livreur] -= 1`."
+  ],
+  tests:`
+def _test():
+    offres1 = [("Colis1", [("L1",10),("L2",7)]), ("Colis2", [("L1",12),("L2",8)]), ("Colis3", [("L1",20)])]
+    cap1 = {"L1":1, "L2":1}
+    attendu1 = {"Colis1":"L1", "Colis2":"L2"}
+    obtenu1 = affectation_acf(offres1, cap1)
+    print(f"  cas1 -> obtenu={obtenu1} | attendu={attendu1} | capacites gardees={cap1}")
+    assert obtenu1 == attendu1, "Cas 1 incorrect"
+    assert cap1 == {"L1":1, "L2":1}, "Ne modifie pas le dictionnaire capacites !"
+    # cas 2 : capacite multiple et egalite (premier gagne)
+    offres2 = [("A", [("L1",5),("L2",5)]), ("B", [("L1",9)]), ("C", [("L1",1),("L2",1)])]
+    cap2 = {"L1":2, "L2":1}
+    attendu2 = {"A":"L1", "B":"L1", "C":"L2"}
+    obtenu2 = affectation_acf(offres2, cap2)
+    print(f"  cas2 -> obtenu={obtenu2} | attendu={attendu2}")
+    assert obtenu2 == attendu2, "Cas 2 incorrect"
+    # cas 3 : personne de disponible
+    obtenu3 = affectation_acf([("X",[("L1",3)])], {"L1":0})
+    print(f"  cas3 -> obtenu={obtenu3} | attendu={{}}")
+    assert obtenu3 == {}, "Cas 3 incorrect"
     print("PASS")
 _test()
 `
@@ -370,22 +401,22 @@ _test()
 ];
 
 const QUIZ = [
- {q:"Pourquoi le papier ACF exige-t-il des prévisions indépendantes (chacun sans voir les autres) ?",
-  choix:["Pour aller plus vite","Pour éviter le biais de groupe / d'influence sociale","Parce que c'est la règle du jeu à la télévision"],
-  bonne:1, expl:"✅ Exact ! L'indépendance évite que la foule se copie et amplifie les mêmes erreurs : la diversité des erreurs se compense dans l'agrégation."},
- {q:"Que signifie « rationale » dans ACF ?",
-  choix:["La justification du prévisionniste (« pourquoi je prédis ça »)","La moyenne des prévisions","Le nom du logiciel utilisé"],
-  bonne:0, expl:"✅ Oui : en ACF, on collecte la probabilité ET la raison derrière — ces justifications aident le modèle à détecter les biais."},
- {q:"Ton agrégateur pondéré donne-t-il toujours la même chose que la moyenne simple ?",
-  choix:["Oui, toujours","Non : les experts fiables y pèsent plus lourd, ce qui change le résultat","Seulement le week-end"],
-  bonne:1, expl:"✅ C'est tout l'intérêt : avec des poids inégaux, le résultat est déplacé vers les prévisionnistes les plus fiables par le passé."}
+ {q:"Que signifie « ACF » dans l'article de Li et al. (2024) ?",
+  choix:["Aggregative Crowdsourced Forecasting (prévision collective)","Auction-based Crowdsourced FLML (enchères logistiques first/last mile)","Autocorrelation Function (séries temporelles)"],
+  bonne:1, expl:"✅ Exact ! ACF = Auction-based Crowdsourced First and Last Mile Logistics, par Yafei Li, Yifei Li, Yun Peng, Xiaoyi Fu, Jianliang Xu et Mingliang Xu (Zhengzhou, Guangzhou, Hong Kong Baptist University), IEEE Trans. Mobile Computing 2024."},
+ {q:"Quelle est l'idée centrale du service FLML « crowdsourced » de l'article ?",
+  choix:["Faire livrer tous les colis par des drones","Affecter un colis client à ramasser à un livreur déjà en tournée de livraison, selon sa capacité, son emplacement et son horaire","Supprimer les stations de transit"],
+  bonne:1, expl:"✅ Oui : un même livreur livre (« last mile ») et ramasse au passage un colis client (« first mile ») — plus efficace que deux trajets séparés."},
+ {q:"Pourquoi le paiement « au deuxième prix » (Vickrey inversé) est-il malin ?",
+  choix:["Parce qu'il est toujours plus cher pour la plateforme","Parce qu'il incite les livreurs à miser sincèrement : leur paiement ne dépend pas de leur propre mise","Parce qu'il supprime les enchères"],
+  bonne:1, expl:"✅ C'est la propriété de vérité dominante de Vickrey : tricher sur son prix ne rapporte rien si on gagne, et fait perdre des courses rentables si on surmise."}
 ];
 
 const BADGES = [
- {icone:"🌧️", nom:"Météorologue"},
- {icone:"⚖️", nom:"Pondérateur"},
- {icone:"📜", nom:"Historien des erreurs"},
- {icone:"🚀", nom:"Chercheur ACF"},
+ {icone:"🗺️", nom:"Min-détour"},
+ {icone:"🏷️", nom:"Enchérisseur MRV"},
+ {icone:"🎁", nom:"2e prix Vickrey"},
+ {icone:"🚚", nom:"Dispatcheur ACF"},
  {icone:"🏆", nom:"Champion du tournoi"}
 ];
 
@@ -405,7 +436,7 @@ const editeur = $("editeur"), consoleEl = $("console"), feedback = $("feedback")
 function majXP(n){
   xp += n;
   $("xp").textContent = xp;
-  $("xpfill").style.width = Math.min(100, xp/6) + "%"; /* 600 XP max ≈ 100% */
+  $("xpfill").style.width = Math.min(100, xp/6) + "%";
 }
 
 /* ===================== RENDU NIVEAUX ===================== */
@@ -456,9 +487,7 @@ function chargerPyodide(){
       $("statutPy").className = "statutpy ok";
       $("btnRun").disabled = false;
       consoleEl.textContent = "✅ Python chargé (Pyodide). Clique sur « ▶ Exécuter & tester ».";
-    } catch(e){
-      echecPyodide();
-    }
+    } catch(e){ echecPyodide(); }
   };
   s.onerror = echecPyodide;
   document.head.appendChild(s);
@@ -498,8 +527,8 @@ $("btnRun").onclick = async () => {
       }
       feedback.className = "feedback ok";
       feedback.innerHTML = "🎉 PASS ! +100 XP — " + (niveauActuel === LEVELS.length-1
-        ? "Tu maîtrises l'algorithme ACF complet. Lance le tournoi final ! 🏆"
-        : "Niveau suivant débloqué ci-dessus. Continue, chercheur ! 🔬");
+        ? "Tu maîtrises le mécanisme ACF complet. Lance le tournoi final ! 🏆"
+        : "Niveau suivant débloqué ci-dessus. Continue, dispatcheur ! 🚚");
       rendreNiveaux();
     } else {
       feedback.className = "feedback ko";
@@ -523,7 +552,7 @@ $("btnIndice").onclick = () => {
     if(indicesVus === 1) majXP(5);
     zone.className = "indice visible";
   } else {
-    zone.textContent = "🤫 C'est le dernier indice… à toi de jouer, ou clique sur « Voir le corrigé » (sans XP pour ce niveau ensuite si tu le recopies ? Non — recopie-le et COMPRENDS-le, c'est le but !)";
+    zone.textContent = "🤫 C'est le dernier indice… à toi de jouer, ou clique sur « Voir le corrigé » (relis-le, comprends-le, puis réécris-le à ta façon : c'est là que l'apprentissage se joue !)";
     zone.className = "indice visible";
   }
 };
@@ -532,10 +561,9 @@ $("btnReset").onclick = () => { editeur.value = LEVELS[niveauActuel].starter; fe
 
 $("btnSolution").onclick = () => {
   editeur.value = LEVELS[niveauActuel].solution;
-  consoleEl.textContent = "👀 Corrigé affiché. Clique sur « Exécuter & tester » pour le voir passer les tests… puis réécris-le avec tes mots dans un nouveau fichier, c'est là que l'apprentissage se joue !";
+  consoleEl.textContent = "👀 Corrigé affiché. Clique sur « Exécuter & tester » pour le voir passer les tests… puis réécris-le avec tes propres mots dans un nouveau fichier, c'est là que l'apprentissage se joue !";
 };
 
-/* indentation tab dans le textarea */
 editeur.addEventListener("keydown", e => {
   if(e.key === "Tab"){
     e.preventDefault();
@@ -551,37 +579,41 @@ $("btnTournoi").onclick = async () => {
   $("tournoiResultat").textContent = "⏳ Tournoi en cours…";
   const code = `
 import random
-random.seed(42)
-# definitions de secours si le code de l'apprenant n'est pas la bonne fonction
+random.seed(2024)
 try:
-    agregation_acf
+    affectation_acf
 except NameError:
-    def agregation_acf(previsions, hist_prev, hist_realite):
-        return sum(previsions)/len(previsions)
+    def affectation_acf(offres, capacites):
+        return {}
 
-total_acf = 0.0
-total_moy = 0.0
+total_acf = 0
+total_alea = 0
 nb = 5
-for manche in range(1, nb+1):
-    reel = random.choice([0,1])
-    # 3 previsionnistes : une experte (proche du reel), un bruyant, un biaise severe
-    prev_experte = min(0.95, max(0.05, reel + random.uniform(-0.25,0.05) if reel==1 else reel + random.uniform(-0.05,0.25)))
-    prev_bruyante = random.random()
-    prev_biaise = 0.15 if reel==1 else 0.85
-    prevs = [prev_experte, prev_bruyante, prev_biaise]
-    # historique : 6 evenements passes, meme profils
-    hist_reel = [random.choice([0,1]) for _ in range(6)]
-    hist = [[],[],[]]
-    for r in hist_reel:
-        hist[0].append(min(0.95,max(0.05, r + random.uniform(-0.25,0.05) if r==1 else r + random.uniform(-0.05,0.25))))
-        hist[1].append(random.random())
-        hist[2].append(0.15 if r==1 else 0.85)
-    p_acf = agregation_acf(prevs, hist, hist_reel)
-    p_moy = sum(prevs)/len(prevs)
-    e_acf = (p_acf-reel)**2; e_moy = (p_moy-reel)**2
-    total_acf += e_acf; total_moy += e_moy
-    print(f"Manche {manche}: reel={reel} | foule={[round(p,2) for p in prevs]} | TON TEST ACF={p_acf:.3f} (erreur {e_acf:.3f}) | moyenne simple={p_moy:.3f} (erreur {e_moy:.3f})")
-print(f"Score Brier moyen — Ton ACF : {total_acf/nb:.4f} | Moyenne simple : {total_moy/nb:.4f}")
+for ville in range(1, nb+1):
+    livreurs = ["L1","L2","L3"]
+    capacites = {l: random.randint(1,2) for l in livreurs}
+    offres = []
+    gains = {}
+    for i in range(1, 6):
+        colis = "C" + str(i)
+        liste = []
+        for l in livreurs:
+            g = random.randint(1, 20)
+            liste.append((l, g)); gains[(colis,l)] = g
+        offres.append((colis, liste))
+    # ton algorithme
+    resultat = affectation_acf(offres, dict(capacites))
+    gain_acf = sum(gains[(c,l)] for c,l in resultat.items())
+    # affectation aleatoire (meme contraintes de capacite)
+    cap_rest = dict(capacites); gain_alea = 0
+    ordre = offres[:]; random.shuffle(ordre)
+    for colis, liste in ordre:
+        choix = [l for (l,g) in liste if cap_rest.get(l,0) > 0]
+        if choix:
+            l = random.choice(choix); cap_rest[l] -= 1; gain_alea += gains[(colis,l)]
+    total_acf += gain_acf; total_alea += gain_alea
+    print(f"Ville {ville}: capacites={capacites} | TON ACF: gain total={gain_acf} ({resultat}) | aleatoire: {gain_alea}")
+print(f"TOTAL — Ton ACF : {total_acf} | Aleatoire : {total_alea}")
 print("RESULTATS")
 `;
   try {
@@ -589,34 +621,11 @@ print("RESULTATS")
     $("tournoiResultat").textContent = sortie;
     if(sortie.includes("RESULTATS") && !tournoiFait){
       tournoiFait = true; majXP(150); confettis(); rendreNiveaux();
-      alert("🏆 Tournoi terminé ! +150 XP et badge « Champion du tournoi » débloqué.\nTu as codé, testé et fait jouer un vrai algorithme d'article scientifique.");
+      alert("🏆 Tournoi terminé ! +150 XP et badge « Champion du tournoi » débloqué.\nTu as codé, testé et fait jouer le mécanisme d'enchères ACF de Li et al. (IEEE 2024).");
     }
   } catch(e){
-    $("tournoiResultat").textContent = "💥 Erreur pendant le tournoi :\n" + e + "\n(define bien agregation_acf dans l'éditeur du niveau 4)";
+    $("tournoiResultat").textContent = "💥 Erreur pendant le tournoi :\n" + e + "\n(définis bien affectation_acf dans l'éditeur du niveau 4)";
   }
-};
-
-/* ===================== BONUS : ACF SERIES TEMPORELLES ===================== */
-$("btnBonus").onclick = async () => {
-  $("bonusResultat").textContent = "⏳ Calcul…";
-  if(!pyodide){ $("bonusResultat").textContent = "⚠️ Python non chargé pour le moment — réessaie dans quelques instants."; return; }
-  const code = `
-# ACF = Autocorrelation Function (series temporelles) — Python pur
-serie = [10, 12, 11, 13, 15, 14, 16, 15, 17, 19, 18, 20]
-moy = sum(serie)/len(serie)
-print(f"Serie : {serie}")
-print(f"Moyenne : {moy:.2f}")
-print("Lag | ACF   | barre")
-for lag in range(0, 7):
-    num = sum((serie[t]-moy)*(serie[t-lag]-moy) for t in range(lag, len(serie)))
-    den = sum((x-moy)**2 for x in serie)
-    acf = num/den if den else 0
-    barre = "#" * int(abs(acf)*30)
-    print(f"{lag:>3} | {acf:+.3f} | {'+' if acf>=0 else '-'}{barre}")
-print("Lecture : lag 0 vaut toujours 1 ; des lags suivants proches de 1 = serie lisse/tendancielle.")
-`;
-  try { $("bonusResultat").textContent = await executer(code); }
-  catch(e){ $("bonusResultat").textContent = "💥 Erreur :\n"+e; }
 };
 
 /* ===================== QUIZ ===================== */
@@ -654,7 +663,7 @@ function rendreQuiz(){
 
 /* ===================== CONFETTIS & INIT ===================== */
 function confettis(){
-  const couleurs = ["#6d28d9","#0d9488","#f97316","#facc15","#ec4899"];
+  const couleurs = ["#6d28d9","#0d9488","#f97316","#facc15","#e11d48"];
   for(let i=0;i<50;i++){
     const c = document.createElement("div");
     c.className = "confetti";
