@@ -41,6 +41,24 @@ else
   jaune "   installation (telechargement ~1,5 Go)..."
   curl -fsSL https://ollama.com/install.sh | sh
 fi
+# Sans GPU NVIDIA, l'installeur a quand meme pose ~2 Go de libs CUDA/ROCm
+# inutilisables : on les retire pour recuperer de la place.
+if ! command -v nvidia-smi >/dev/null 2>&1 || ! nvidia-smi -L >/dev/null 2>&1; then
+  LIB_OLLAMA=/usr/local/lib/ollama
+  if [[ -d "$LIB_OLLAMA" ]]; then
+    TAILLE_AVANT=$(sudo du -sm "$LIB_OLLAMA" 2>/dev/null | cut -f1)
+    for d in cuda_v11 cuda_v12 cuda_v13 cuda_v13_ggml rocm; do
+      if [[ -d "$LIB_OLLAMA/$d" ]]; then
+        sudo rm -rf "${LIB_OLLAMA:?}/$d"
+        echo "   libs GPU inutiles supprimees : $d"
+      fi
+    done
+    TAILLE_APRES=$(sudo du -sm "$LIB_OLLAMA" 2>/dev/null | cut -f1)
+    [[ -n "${TAILLE_AVANT:-}" && -n "${TAILLE_APRES:-}" ]] \
+      && ok "   /usr/local/lib/ollama : ${TAILLE_AVANT} Mo -> ${TAILLE_APRES} Mo"
+  fi
+fi
+
 if systemctl list-unit-files 2>/dev/null | grep -q '^ollama.service'; then
   sudo systemctl enable --now ollama >/dev/null 2>&1 || true
 else
@@ -138,4 +156,7 @@ echo
 echo "  Flowise : npx flowise start    (http://localhost:3000)"
 echo "  n8n     : npx n8n              (http://localhost:5678)"
 echo "  -> un seul a la fois sur 8 Go."
+echo
+echo "  Espace disque restant :"
+df -h / | sed 's/^/    /'
 echo "======================================="
