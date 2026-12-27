@@ -70,6 +70,57 @@ journalctl --user -u litellm -f
 
 ---
 
+## PC modeste : Core i3 / 8 Go / sans GPU
+
+Sur 8 Go, `Docker + Postgres + Flowise + n8n + un modèle 7B` dépassent la RAM :
+l'OOM killer tue le conteneur. La bonne route ici est **native + config allégée** :
+
+```bash
+cd local-llm
+chmod +x scripts/*.sh
+./scripts/ubuntu-8go.sh
+```
+
+Enchaînement : Ollama natif + modèles légers → swap 8 Go + réglages Ollama
+(1 seul modèle chargé, cache KV quantifié) → LiteLLM en **service systemd**
+avec `litellm/config.8go.yaml` → tests de bout en bout.
+
+Modèles de ce profil (les 24B/32B sont volontairement absents) :
+
+| Alias | Modèle réel | Poids | Débit attendu (i3, 8 Go, CPU) |
+|---|---|---|---|
+| `deepseek-r1` | `deepseek-r1:1.5b` | 1,1 Go | ~10-15 tok/s |
+| `deepseek-coder` | `deepseek-coder:1.3b` | 0,8 Go | ~10-15 tok/s |
+| `mistral` | `mistral:7b` | 4,4 Go | ~2-4 tok/s |
+| `deepseek-r1-7b` | `deepseek-r1:7b` | 4,7 Go | ~2-3 tok/s |
+| `embeddings` | `nomic-embed-text` | 0,3 Go | quasi instantané |
+
+Conséquence pratique : en 7B, une réponse de 300 mots prend **2 à 4 minutes**.
+Pour un chatbot Flowise ou un workflow n8n, utilise `deepseek-r1` (1.5B) et
+garde `mistral` pour les générations ponctuelles.
+
+Interfaces, une à la fois (nœud Node = ~400-800 Mo) :
+
+```bash
+npx flowise start     # http://localhost:3000
+npx n8n               # http://localhost:5678
+```
+
+Réglages appliqués par `scripts/tune-lowram.sh` :
+
+| Réglage | Effet |
+|---|---|
+| swapfile 8 Go | évite le `Killed` quand le modèle + le navigateur cohabitent |
+| `vm.swappiness=10` | garde le modèle en RAM au lieu de le swapper |
+| `OLLAMA_MAX_LOADED_MODELS=1` | jamais deux modèles en mémoire |
+| `OLLAMA_KEEP_ALIVE=5m` | libère la RAM 5 min après le dernier appel |
+| `OLLAMA_KV_CACHE_TYPE=q8_0` + `OLLAMA_FLASH_ATTENTION=1` | ~30-50 % de cache KV en moins |
+
+Vérifier l'espace disque avant : un swapfile de 8 Go + ~7 Go de modèles ≈ 15 Go.
+`df -h ~` doit montrer au moins 20 Go libres.
+
+---
+
 ## Voie A — Docker (recommandée)
 
 ### 1. Une seule commande
@@ -259,9 +310,12 @@ local-llm/
 ├── .env.example                # modèle de configuration
 ├── litellm/config.yaml         # mode Docker   (api_base = http://ollama:11434)
 ├── litellm/config.natif.yaml   # mode natif    (api_base = http://127.0.0.1:11434)
+├── litellm/config.8go.yaml     # profil 8 Go / i3 (modèles légers)
 ├── docker-compose.gpu.yml      # override GPU NVIDIA (auto-détecté)
 ├── n8n/workflow-litellm.json   # workflow importable
 └── scripts/
+    ├── ubuntu-8go.sh           # PC 8 Go / i3 : install native + réglages RAM
+    ├── tune-lowram.sh          # swap, cache KV, 1 seul modèle chargé
     ├── ubuntu-docker.sh        # Ubuntu : Docker + toolkit NVIDIA + bootstrap
     ├── ubuntu-native.sh        # Ubuntu : sans Docker, services systemd
     ├── detect-hardware.sh      # RAM/VRAM -> profil conseille

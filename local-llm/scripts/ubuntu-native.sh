@@ -8,7 +8,10 @@
 # ============================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# shellcheck source=_common.sh
+source scripts/_common.sh
 RACINE="$(pwd)"
+CONFIG="${LITELLM_CONFIG:-litellm/config.natif.yaml}"
 PROFIL="${1:-standard}"
 bleu() { printf '\033[1;34m%s\033[0m\n' "$*"; }
 ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
@@ -53,9 +56,9 @@ fi
 # ---------- 3. modeles ----------
 bleu "3/5  Modeles (profil: ${PROFIL})"
 case "$PROFIL" in
-  light)    LISTE="mistral:7b" ;;
-  standard) LISTE="mistral-small:24b deepseek-r1:8b nomic-embed-text" ;;
-  heavy)    LISTE="mistral-small:24b deepseek-r1:32b nomic-embed-text" ;;
+  light)    LISTE="${MODELES_LIGHT:-mistral:7b deepseek-r1:1.5b nomic-embed-text}" ;;
+  standard) LISTE="${MODELES_STANDARD:-mistral-small:24b deepseek-r1:8b nomic-embed-text}" ;;
+  heavy)    LISTE="${MODELES_HEAVY:-mistral-small:24b deepseek-r1:32b nomic-embed-text}" ;;
   *)        LISTE="$PROFIL" ;;
 esac
 for m in $LISTE; do echo "   -> $m"; ollama pull "$m"; done
@@ -95,7 +98,7 @@ After=network-online.target
 Type=simple
 WorkingDirectory=${RACINE}
 EnvironmentFile=${RACINE}/.env.natif
-ExecStart=${RACINE}/.venv/bin/litellm --config ${RACINE}/litellm/config.natif.yaml --port ${LITELLM_PORT:-4000}
+ExecStart=${RACINE}/.venv/bin/litellm --config ${RACINE}/${CONFIG} --port ${LITELLM_PORT:-4000}
 Restart=always
 RestartSec=3
 
@@ -119,8 +122,8 @@ echo
 ok "================= PRET ================="
 echo "  Base URL  : http://localhost:${LITELLM_PORT:-4000}/v1"
 echo "  API Key   : ${LITELLM_MASTER_KEY}"
-echo "  Modeles   : mistral-small | mistral | mistral-nemo |"
-echo "              deepseek-r1 | deepseek-r1-32b | deepseek-coder | embeddings"
+echo "  Config    : ${CONFIG}"
+echo "  Modeles   : voir /v1/models (./scripts/03-test.sh)"
 echo
 echo "  Commandes utiles :"
 echo "    systemctl --user status litellm"

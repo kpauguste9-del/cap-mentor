@@ -1,0 +1,70 @@
+# ============================================================
+#  Configuration "PC 8 Go / Core i3" (sans GPU)
+#
+#  Choisie pour tenir dans ~3,5 Go de RAM libre une fois
+#  Ubuntu + navigateur ouverts :
+#    mistral:7b           ~4,4 Go  -> qualite, LENT (2-4 tok/s)
+#    deepseek-r1:1.5b     ~1,1 Go  -> rapide, pour Flowise/n8n
+#    deepseek-r1:7b       ~4,7 Go  -> meilleure qualite, lent
+#    deepseek-coder:1.3b  ~0,8 Go  -> code, rapide
+#    nomic-embed-text     ~0,3 Go  -> RAG
+#
+#  A utiliser avec : litellm --config litellm/config.8go.yaml
+#  Les gros modeles (24B/32B) sont volontairement ABSENTS :
+#  ils ne rentrent pas dans 8 Go et seraient tués par l'OOM killer.
+# ============================================================
+
+model_list:
+
+  # ---------------- Mistral ----------------
+  - model_name: mistral
+    litellm_params:
+      model: ollama/mistral:7b
+      api_base: http://127.0.0.1:11434
+      num_ctx: 4096        # 2048 = plus econome, 4096 = bon compromis
+    model_info:
+      mode: chat
+
+  # ---------------- DeepSeek ----------------
+  # ATTENTION : ici "deepseek-r1" = le 1.5B (rapide).
+  # Le 8B/32B ne tournent pas confortablement sur 8 Go.
+  - model_name: deepseek-r1
+    litellm_params:
+      model: ollama/deepseek-r1:1.5b
+      api_base: http://127.0.0.1:11434
+      num_ctx: 8192
+    model_info:
+      mode: chat
+
+  - model_name: deepseek-r1-7b
+    litellm_params:
+      model: ollama/deepseek-r1:7b
+      api_base: http://127.0.0.1:11434
+      num_ctx: 4096
+    model_info:
+      mode: chat
+
+  - model_name: deepseek-coder
+    litellm_params:
+      model: ollama/deepseek-coder:1.3b
+      api_base: http://127.0.0.1:11434
+      num_ctx: 4096
+    model_info:
+      mode: chat
+
+  # ---------------- Embeddings (RAG Flowise) ----------------
+  - model_name: embeddings
+    litellm_params:
+      model: ollama/nomic-embed-text
+      api_base: http://127.0.0.1:11434
+    model_info:
+      mode: embedding
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 900        # 15 min : un 7B sur i3 peut etre tres lent
+  num_retries: 1              # inutile de reessayer 3x sur une machine lente
+  telemetry: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
