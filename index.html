@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACF Playground — Code un article scientifique en jouant</title>
+<style>
+  :root{
+    --violet:#6d28d9; --violet2:#8b5cf6; --teal:#0d9488; --orange:#f97316; --jaune:#facc15;
+    --fond:#0f0a24; --carte:#ffffff; --encre:#1e1b3a; --gris:#5b567a; --bord:#e7e2f5;
+    --ok:#16a34a; --ko:#dc2626; --code:#17102e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f0ff;color:var(--encre)}
+  header.hero{background:radial-gradient(900px 420px at 15% -10%,#8b5cf6 0%,transparent 60%),radial-gradient(800px 400px at 90% 0%,#0d9488 0%,transparent 55%),var(--fond);color:#fff;padding:56px 20px 44px;text-align:center}
+  .badge{display:inline-block;background:var(--jaune);color:#422006;font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+  header.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:16px 0 8px;line-height:1.1}
+  header.hero h1 .sur{color:var(--jaune)}
+  header.hero p{max-width:780px;margin:10px auto;font-size:1.08rem;color:#d6d0f2}
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:26px auto 4px}
+  .step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;min-width:140px}
+  .step b{display:block;font-size:1.3rem}
+  .step span{font-size:.82rem;color:#cfc8f5}
+  .arrow{align-self:center;color:var(--jaune);font-weight:900;font-size:1.2rem}
+  main{max-width:1120px;margin:0 auto;padding:26px 16px 60px}
+  .carte{background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 10px 30px rgba(60,30,140,.07)}
+  h2{margin:0 0 6px;font-size:1.45rem}
+  h2 .num{background:var(--violet);color:#fff;border-radius:10px;padding:2px 10px;margin-right:8px}
+  .sous{color:var(--gris);margin:0 0 18px}
+  /* progression */
+  .xpbar{height:16px;background:#ece7fb;border-radius:999px;overflow:hidden;margin:8px 0 6px}
+  .xpfill{height:100%;width:0%;background:linear-gradient(90deg,var(--violet2),var(--teal),var(--jaune));transition:width .6s}
+  .niveaux{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .niv{border:2px solid var(--bord);background:#faf8ff;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:.92rem;text-align:left}
+  .niv.actif{border-color:var(--violet);background:#ede9fe}
+  .niv.verrou{opacity:.45;cursor:not-allowed}
+  .niv.fait{border-color:var(--ok);background:#f0fdf4}
+  .grille{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+  @media(max-width:900px){.grille{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:.93rem;margin:12px 0}
+  th,td{border-bottom:1px solid var(--bord);padding:8px 10px;text-align:center}
+  th{background:#f5f1ff}
+  .foule{font-size:1.5rem;letter-spacing:4px}
+  .panel{background:#faf8ff;border:1px dashed #c4b5fd;border-radius:14px;padding:14px 16px;margin:14px 0}
+  .panel b.titre{color:var(--violet)}
+  code.inline{background:#ede9fe;padding:1px 7px;border-radius:6px;font-size:.92em}
+  textarea#editeur{width:100%;min-height:250px;background:var(--code);color:#e9e4ff;border:none;border-radius:14px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.95rem;line-height:1.55;resize:vertical;outline:2px solid transparent}
+  textarea#editeur:focus{outline-color:var(--violet2)}
+  pre#console{background:#0b071d;color:#a7f3d0;border-radius:14px;padding:16px;min-height:120px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;overflow:auto}
+  pre#console.erreur{color:#fecaca}
+  .boutons{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  button{border:none;border-radius:12px;padding:12px 20px;font-weight:800;font-size:.98rem;cursor:pointer;transition:transform .08s,opacity .2s}
+  button:active{transform:scale(.97)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-run{background:var(--violet);color:#fff;font-size:1.05rem}
+  .btn-run:not(:disabled):hover{background:var(--violet2)}
+  .btn-secondaire{background:#ede9fe;color:var(--violet)}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
+  .indice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin:12px 0;display:none}
+  .indice.visible{display:block}
+  .feedback{border-radius:12px;padding:14px 18px;font-weight:700;margin-top:12px;display:none}
+  .feedback.ok{display:block;background:#f0fdf4;border:2px solid var(--ok);color:#14532d}
+  .feedback.ko{display:block;background:#fef2f2;border:2px solid var(--ko);color:#7f1d1d}
+  .qcm button{display:block;width:100%;text-align:left;background:#faf8ff;border:2px solid var(--bord);margin:8px 0}
+  .qcm button.bon{border-color:var(--ok);background:#f0fdf4}
+  .qcm button.mauvais{border-color:var(--ko);background:#fef2f2}
+  .badges{display:flex;flex-wrap:wrap;gap:12px}
+  .badgejeu{background:#faf8ff;border:2px dashed #c4b5fd;border-radius:16px;padding:14px 18px;text-align:center;min-width:130px;opacity:.45}
+  .badgejeu.gagne{opacity:1;border-style:solid;border-color:var(--jaune);background:#fffbeb}
+  .badgejeu .icone{font-size:1.9rem;display:block}
+  .colonnes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .mini{background:#faf8ff;border:1px solid var(--bord);border-radius:16px;padding:16px}
+  .mini h3{margin:0 0 6px;font-size:1.05rem}
+  .mini p{margin:0;color:var(--gris);font-size:.93rem}
+  a{color:var(--violet)}
+  .note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px 18px}
+  .petit{font-size:.85rem;color:var(--gris)}
+  .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:99;pointer-events:none;animation:tombe 2.4s ease-in forwards}
+  @keyframes tombe{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  footer{text-align:center;color:var(--gris);padding:10px 20px 40px;font-size:.9rem}
+  .statutpy{font-size:.88rem;font-weight:700}
+  .statutpy.ok{color:var(--ok)} .statutpy.attente{color:var(--orange)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">🎮 Apprendre en jouant · Python réel dans ton navigateur</span>
+  <h1>ACF Playground<br><span class="sur">Code un article scientifique… en t'amusant !</span></h1>
+  <p>Tu y reproduis pas à pas l'algorithme d'un vrai papier de recherche :
+  <strong>Aggregative Crowdsourced Forecasting (ACF)</strong> — agréger les prévisions d'une foule
+  pour décider mieux que n'importe quel expert seul.
+  <br><em>Gurney et al., « Operational Collective Intelligence of Humans and Machines », HCII 2024 / arXiv:2402.13273.</em></p>
+  <div class="pipeline">
+    <div class="step"><b>👥 Éliciter</b><span>chacun prédit<br>indépendamment</span></div><div class="arrow">➜</div>
+    <div class="step"><b>💬 Rationales</b><span>pourquoi je crois<br>ce chiffre ?</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🏅 Fiabilité</b><span>qui a bien prédit<br>par le passé ?</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🧮 Agréger</b><span>moyenne pondérée<br>= TON CODE</span></div><div class="arrow">➜</div>
+    <div class="step"><b>🎯 Décider</b><span>une seule probabilité<br>actionnable</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== JEU ===== -->
+  <section class="carte" id="jeu">
+    <h2><span class="num">1</span>La mission</h2>
+    <p class="sous">4 niveaux, du simple « wisdom of crowds » à l'agrégateur ACF complet. Tu écris du <strong>vrai Python</strong>, testé automatiquement sur des cas cachés. Réussir = débloquer le niveau suivant + gagner des XP.</p>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <strong>⭐ <span id="xp">0</span> XP</strong>
+      <span class="statutpy attente" id="statutPy">⏳ Chargement de Python (Pyodide)…</span>
+    </div>
+    <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+    <div class="niveaux" id="niveaux"></div>
+
+    <div class="grille" style="margin-top:18px">
+      <div>
+        <h3 id="nivTitre" style="margin-top:0"></h3>
+        <p id="nivHistoire"></p>
+        <div id="nivTableau"></div>
+        <div class="panel"><b class="titre">🎯 Ta fonction à coder</b><div id="nivConsigne"></div></div>
+        <div class="panel" style="background:#f0fdfa;border-color:#5eead4"><b class="titre" style="color:var(--teal)">🧠 Le concept du papier</b><div id="nivConcept"></div></div>
+        <div class="badges" id="badges"></div>
+      </div>
+      <div>
+        <label for="editeur"><strong>🐍 Ton code Python</strong> <span class="petit">(onglet = indentation)</span></label>
+        <textarea id="editeur" spellcheck="false"></textarea>
+        <div class="boutons">
+          <button class="btn-run" id="btnRun" disabled>▶ Exécuter &amp; tester</button>
+          <button class="btn-secondaire" id="btnIndice">💡 Indice</button>
+          <button class="btn-secondaire" id="btnReset">↺ Réinitialiser</button>
+          <button class="btn-orange" id="btnSolution">👀 Voir le corrigé</button>
+        </div>
+        <div class="indice" id="indice"></div>
+        <label><strong>🖥️ Console</strong></label>
+        <pre id="console">En attente de Python… puis clique sur « Exécuter &amp; tester ».</pre>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="tournoiPanel" style="display:none;background:#fffbeb;border-color:#fde68a">
+      <b class="titre" style="color:#92400e">🏆 Tournoi final débloqué !</b>
+      <p style="margin:8px 0">Ton <code class="inline">agregation_acf</code> affronte la simple moyenne sur 5 événements générés au hasard. Qui prédit le mieux ?</p>
+      <button class="btn-teal" id="btnTournoi">🎲 Lancer le tournoi (5 manches)</button>
+      <pre id="tournoiResultat" style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace"></pre>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="carte">
+    <h2><span class="num">2</span>Le quiz du chercheur <span class="petit">(bonus +50 XP par bonne réponse)</span></h2>
+    <p class="sous">Comprendre l'article avant (et pendant) de le coder, comme dans une vraie revue de littérature… mais en mode jeu.</p>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- ===== COMPARATIF SITES EXISTANTS ===== -->
+  <section class="carte">
+    <h2><span class="num">3</span>Alors, ce site existait-il déjà ?</h2>
+    <p class="sous">Réponse honnête : <strong>non, pas sous cette forme combinée</strong>. Chaque ingrédient existait séparément :</p>
+    <div class="colonnes">
+      <div class="mini"><h3>🎮 Citizen Code Python</h3><p>Python en jouant : 100+ activités, ville virtuelle, badges certifiants. <strong>Mais aucun article scientifique.</strong><br><a href="https://www.citizencode.net/en/citizen-code-python-en" target="_blank" rel="noopener">citizencode.net</a></p></div>
+      <div class="mini"><h3>⚔️ CodeCombat</h3><p>Tu codes en Python pour combattre des ennemis. Excellent gameplay, <strong>zéro papier de recherche</strong>.<br><a href="https://codecombat.com/" target="_blank" rel="noopener">codecombat.com</a></p></div>
+      <div class="mini"><h3>📊 DataCamp</h3><p>Exercices interactifs courts — dont l'ACF <em>séries temporelles</em> (<code>plot_acf</code>). Ludique léger, <strong>pas de crowdsourcing ni de reproduction d'article</strong>.<br><a href="https://campus.datacamp.com/courses/time-series-analysis-in-python/some-simple-time-series?ex=2" target="_blank" rel="noopener">campus.datacamp.com</a></p></div>
+      <div class="mini"><h3>📄 Papers With Code / GitHub</h3><p>Là où vivent les codes des articles (ex. <em>crowdED</em> pour le crowdsourcing expérimental). Fidèle… mais <strong>aride pour un apprenant</strong>.<br><a href="https://github.com/MaastrichtU-IDS/crowdED" target="_blank" rel="noopener">github.com/MaastrichtU-IDS/crowdED</a></p></div>
+    </div>
+    <p style="margin-top:16px">👉 <strong>ACF Playground (ce site)</strong> comble le trou : vrai Python exécuté en direct + l'algorithme d'un article réel décomposé en niveaux de jeu, avec indices, corrigés et tournoi.</p>
+  </section>
+
+  <!-- ===== HOMONYMIE ACF ===== -->
+  <section class="carte">
+    <h2><span class="num">4</span>⚠️ Attention : il y a plusieurs « ACF » !</h2>
+    <div class="note">
+      <p><strong>ACF = Aggregative Crowdsourced Forecasting</strong> (notre jeu) : agréger les prévisions probabilistes d'une foule diversifiée, avec leurs justifications, via un modèle qui pondère chaque contributeur selon ses biais passés — c'est la définition du papier Gurney et al. 2024 (<a href="https://arxiv.org/html/2402.13273v1" target="_blank" rel="noopener">arXiv:2402.13273</a>). Des systèmes comme <strong>SAGE</strong> (IARPA Hybrid Forecasting Competition) en sont l'exemple de référence.</p>
+      <p><strong>ACF = aussi</strong> <em>Auction-Based Crowdsourced First-and-Last-Mile logistics</em> (IEEE Trans. Mobile Computing, 2024) : un modèle d'enchères MRV qui affecte des colis à des livreurs occasionnels (<a href="https://ieeexplore.ieee.org/document/9940583/" target="_blank" rel="noopener">DOI 10.1109/TMC.2022.3219881</a>). Fascinant, mais beaucoup plus dur à « coder en s'amusant » en une séance !</p>
+      <p style="margin-bottom:6px"><strong>ACF = enfin</strong> <em>Autocorrelation Function</em> en séries temporelles. Petit bonus jouable ci-dessous (Python pur, aucun module externe) :</p>
+      <button class="btn-secondaire" id="btnBonus">📈 Essayer l'ACF « séries temporelles »</button>
+      <pre id="bonusResultat" style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;background:#faf8ff;border-radius:10px;padding:12px"></pre>
+    </div>
+  </section>
+
+  <section class="carte">
+    <h2><span class="num">5</span>Et ensuite ?</h2>
+    <div class="colonnes">
+      <div class="mini"><h3>📄 Lire le papier</h3><p>Gurney et al. (2024), « Operational Collective Intelligence of Humans and Machines », HCII 2024 — <a href="https://arxiv.org/html/2402.13273v1" target="_blank" rel="noopener">lecture libre sur arXiv</a>.</p></div>
+      <div class="mini"><h3>🐍 Pratiquer le Python de recherche</h3><p>Statsmodels (<code>acf</code>, <code>plot_acf</code>), scikit-learn pour l'agrégation apprise, puis Kaggle / Papers With Code pour reproduire de vrais notebooks.</p></div>
+      <div class="mini"><h3>🧑‍🏫 Pour les enseignants (CAP Mentor)</h3><p>Chaque niveau de ce parcours est un modèle réutilisable : <strong>mission narrative → code réel → tests automatiques → indice → corrigé → badge</strong>.</p></div>
+    </div>
+  </section>
+
+</main>
+<footer>ACF Playground — prototype éducatif « apprendre en jouant » · Python exécuté localement via Pyodide (aucun code envoyé sur un serveur) · Inspiré de Gurney et al. 2024, arXiv:2402.13273</footer>
+
+<script>
+"use strict";
+/* ===================== DONNEES DES NIVEAUX ===================== */
+const LEVELS = [
+{
+  titre:"Niveau 1 — La sagesse des foules",
+  histoire:"🌧️ Demain, va-t-il pleuvoir ? Cinq personnes de la foule donnent leur probabilité. Le papier ACF part d'une idée simple : une foule <strong>diverse et indépendante</strong> bat souvent un expert seul.",
+  tableau:`<table><tr><th>Prévisionniste</th><th>Amina</th><th>Bruno</th><th>Chloé</th><th>Diego</th><th>Emma</th></tr>
+           <tr><td><strong>P(rain)</strong></td><td>0,8</td><td>0,6</td><td>0,9</td><td>0,4</td><td>0,7</td></tr></table>
+           <div class="foule">👩🏽👨🏻👩🏼👨🏾👩🏻‍🦰</div>`,
+  consigne:`Écris la fonction <code class="inline">agregation_simple(previsions)</code> qui renvoie la <strong>moyenne</strong> des prévisions.<br>Exemple attendu : <code class="inline">[0.8, 0.6, 0.9, 0.4, 0.7] → 0.68</code>`,
+  concept:"Dans ACF, chaque membre de la foule fournit une probabilité <em>et</em> sa justification (rationale), indépendamment des autres — c'est ce qui évite le biais de groupe.",
+  starter:`# Niveau 1 : la moyenne de la foule
+def agregation_simple(previsions):
+    # TODO : retourne la moyenne de la liste 'previsions'
+    pass
+`,
+  solution:`def agregation_simple(previsions):
+    return sum(previsions) / len(previsions)
+`,
+  hints:[
+    "💡 `sum(previsions)` additionne tous les nombres de la liste.",
+    "💡 La moyenne = somme ÷ nombre d'éléments : `len(previsions)`.",
+    "💡 Code final :  return sum(previsions) / len(previsions)"
+  ],
+  tests:`
+def _test():
+    cas = [([0.8,0.6,0.9,0.4,0.7], 0.68), ([0.2,0.4], 0.3), ([1.0,0.0], 0.5), ([0.9], 0.9)]
+    for prev, attendu in cas:
+        obtenu = agregation_simple(prev)
+        ok = abs(obtenu - attendu) < 1e-6
+        print(f"  previsions={prev} -> obtenu={obtenu:.4f} | attendu={attendu:.4f} | {'OK' if ok else 'NON'}")
+        assert ok, "Resultat incorrect"
+    print("PASS")
+_test()
+`
+},
+{
+  titre:"Niveau 2 — Pondérer : tous ne se valent pas",
+  histoire:"🏅 Certains prévisionnistes sont meilleurs que d'autres. ACF apprend une <strong>fiabilité</strong> pour chacun et pondère sa voix en conséquence.",
+  tableau:`<table><tr><th>Prévisionniste</th><th>Amina (experte météo ⭐⭐⭐⭐⭐)</th><th>Bruno (débutant ⭐)</th><th>Chloé (amateur ⭐⭐)</th></tr>
+           <tr><td><strong>P(rain)</strong></td><td>0,9</td><td>0,2</td><td>0,6</td></tr>
+           <tr><td><strong>Fiabilité (poids)</strong></td><td>5</td><td>1</td><td>2</td></tr></table>`,
+  consigne:`Écris <code class="inline">agregation_ponderee(previsions, fiabilites)</code> :<br>
+  <code class="inline">Σ(p × f) / Σ(f)</code><br>Exemple : <code class="inline">[0.9,0.2,0.6] pondéré par [5,1,2] → (4.5+0.2+1.2)/8 = 0.7375</code>`,
+  concept:"C'est le cœur du « clever aggregation » des papiers ACF : pondérer chaque prévision selon la connaissance/compétence démontrée de son auteur donne une foule <em>encore plus sage</em>.",
+  starter:`# Niveau 2 : moyenne ponderee
+def agregation_ponderee(previsions, fiabilites):
+    # TODO : somme(p_i * f_i) / somme(f_i)
+    pass
+`,
+  solution:`def agregation_ponderee(previsions, fiabilites):
+    total = sum(p * f for p, f in zip(previsions, fiabilites))
+    poids = sum(fiabilites)
+    return total / poids
+`,
+  hints:[
+    "💡 `zip(previsions, fiabilites)` apparie chaque prévision avec son poids.",
+    "💡 `sum(p * f for p, f in zip(previsions, fiabilites))` fait la somme pondérée en une ligne.",
+    "💡 N'oublie pas de diviser par la somme des poids, pas par le nombre de personnes !"
+  ],
+  tests:`
+def _test():
+    cas = [([0.9,0.2,0.6],[5,1,2],0.7375), ([0.5,0.5],[1,9],0.5), ([1.0,0.0],[3,1],0.75)]
+    for prev, fiab, attendu in cas:
+        obtenu = agregation_ponderee(prev, fiab)
+        ok = abs(obtenu - attendu) < 1e-6
+        print(f"  prev={prev} fiab={fiab} -> obtenu={obtenu:.4f} | attendu={attendu:.4f} | {'OK' if ok else 'NON'}")
+        assert ok, "Resultat incorrect"
+    print("PASS")
+_test()
+`
+},
+{
+  titre:"Niveau 3 — Apprendre la fiabilité depuis l'historique",
+  histoire:"📜 Mais d'où viennent les fiabilités ? Du <strong>passé</strong> ! On regarde les anciennes prévisions de chacun et on les compare à la réalité (1 = arrivé, 0 = pas arrivé).",
+  tableau:`<table><tr><th>Prévisionniste</th><th>Anciennes prévisions</th><th>Réel</th><th>Erreur moy.</th><th>Fiabilité = 1 − erreur</th></tr>
+           <tr><td>Amina</td><td>0,9 · 0,8 · 0,7</td><td>1 · 1 · 1</td><td>0,20</td><td><strong>0,80</strong></td></tr>
+           <tr><td>Bruno 😬</td><td>0,1 · 0,2 · 0,0</td><td>1 · 1 · 1</td><td>0,90</td><td><strong>0,10</strong></td></tr>
+           <tr><td>Chloé</td><td>0,5 · 0,6 · 0,4</td><td>1 · 1 · 1</td><td>0,50</td><td><strong>0,50</strong></td></tr></table>`,
+  consigne:`Écris <code class="inline">agregation_par_historique(previsions, hist_prev, hist_realite)</code> où <code class="inline">hist_prev</code> est une liste de listes (les anciennes prévisions de chaque personne) et <code class="inline">hist_realite</code> la liste des résultats passés (0/1).<br>
+  Pour chacun : <code class="inline">fiabilite = 1 − erreur absolue moyenne</code>, puis moyenne pondérée comme au niveau 2.`,
+  concept:"C'est exactement le mécanisme ACF décrit dans le papier : un modèle apprend les biais systématiques de chaque contributeur et <strong>re-pondère</strong> ses prévisions futures pour produire une estimation collective plus fiable.",
+  starter:`# Niveau 3 : fiabilite deduite de l'historique
+def agregation_par_historique(previsions, hist_prev, hist_realite):
+    # TODO :
+    # 1) pour chaque personne : erreur = moyenne des |ancienne_prev - realite|
+    # 2) fiabilite = 1 - erreur
+    # 3) retourne la moyenne ponderee des 'previsions' par ces fiabilites
+    pass
+`,
+  solution:`def agregation_par_historique(previsions, hist_prev, hist_realite):
+    fiabilites = []
+    for anciennes in hist_prev:
+        erreurs = [abs(p - r) for p, r in zip(anciennes, hist_realite)]
+        fiabilites.append(1 - sum(erreurs) / len(erreurs))
+    total = sum(p * f for p, f in zip(previsions, fiabilites))
+    return total / sum(fiabilites)
+`,
+  hints:[
+    "💡 `abs(p - r)` = l'erreur sur UNE ancienne prévision. `zip(anciennes, hist_realite)` les apparie.",
+    "💡 `erreur_moyenne = sum(erreurs) / len(erreurs)` puis `fiabilite = 1 - erreur_moyenne`.",
+    "💡 Réutilise ton idée du niveau 2 pour la dernière ligne : Σ(p×f)/Σ(f)."
+  ],
+  tests:`
+def _test():
+    hist_prev = [[0.9,0.8,0.7],[0.1,0.2,0.0],[0.5,0.6,0.4]]
+    hist_real = [1,1,1]
+    prev = [0.85,0.15,0.55]
+    attendu = (0.85*0.8 + 0.15*0.1 + 0.55*0.5) / (0.8+0.1+0.5)
+    obtenu = agregation_par_historique(prev, hist_prev, hist_real)
+    print(f"  prev={prev} -> obtenu={obtenu:.6f} | attendu={attendu:.6f}")
+    assert abs(obtenu-attendu) < 1e-6, "Resultat incorrect"
+    # cas 2 : tout le monde parfait -> moyenne simple
+    obtenu2 = agregation_par_historique([0.6,0.4], [[1,0],[0,1]], [1,0])
+    print(f"  cas parfait -> obtenu={obtenu2:.4f} | attendu=0.5000")
+    assert abs(obtenu2-0.5) < 1e-6, "Cas parfait incorrect"
+    print("PASS")
+_test()
+`
+},
+{
+  titre:"Niveau 4 — Le défi ACF complet 🏆",
+  histoire:"🚀 Tu as tous les ingrédients du papier ! Les vrais systèmes ACF (comme SAGE) ajoutent une protection : on <strong>borne</strong> les probabilités extrêmes (jamais 0 ni 1 : un « 100 % sûr » qui se trompe coûte très cher) et on donne un bonus aux très fiables via le poids <code class="inline">1/(erreur + 0,10)</code>.",
+  tableau:`<table><tr><th>Étape</th><th>Formule du niveau final</th></tr>
+           <tr><td>1. Borner</td><td>chaque prévision p → min(max(p, 0.01), 0.99)</td></tr>
+           <tr><td>2. Erreur</td><td>MAE = moyenne des |ancienne − réel| par personne</td></tr>
+           <tr><td>3. Poids</td><td>poids = 1 / (MAE + 0.10)</td></tr>
+           <tr><td>4. Agréger</td><td>Σ(p_bornée × poids) / Σ(poids)</td></tr></table>`,
+  consigne:`Écris <code class="inline">agregation_acf(previsions, hist_prev, hist_realite)</code> en appliquant les 4 étapes du tableau, exactement dans cet ordre. C'est <strong>ton algorithme d'article</strong>, prêt pour le tournoi final !`,
+  concept:"Dans le papier, l'agrégation est réalisée par des modèles de machine learning qui détectent les biais et ajustent les poids individuels — ton niveau 4 en est la version lisible et codable à la main.",
+  starter:`# Niveau 4 : l'agregateur ACF complet
+def agregation_acf(previsions, hist_prev, hist_realite):
+    # TODO :
+    # 1) borne chaque prevision entre 0.01 et 0.99
+    # 2) MAE de chacun depuis l'historique
+    # 3) poids = 1 / (MAE + 0.10)
+    # 4) moyenne ponderee des previsions bornees
+    pass
+`,
+  solution:`def agregation_acf(previsions, hist_prev, hist_realite):
+    prev_bornees = [min(max(p, 0.01), 0.99) for p in previsions]
+    poids = []
+    for anciennes in hist_prev:
+        mae = sum(abs(p - r) for p, r in zip(anciennes, hist_realite)) / len(anciennes)
+        poids.append(1 / (mae + 0.10))
+    return sum(p * w for p, w in zip(prev_bornees, poids)) / sum(poids)
+`,
+  hints:[
+    "💡 Borner : `min(max(p, 0.01), 0.99)` — d'abord on relève les trop petits, puis on plafonne.",
+    "💡 La MAE du niveau 3, sans le « 1 − » cette fois : directement `sum(abs(p-r) ...)/len(...)`.",
+    "💡 Poids = `1 / (mae + 0.10)`. Plus l'erreur est petite, plus le poids grandit… sans exploser."
+  ],
+  tests:`
+def _test():
+    hist_prev = [[0.9,0.8,0.7],[0.1,0.2,0.0],[0.5,0.6,0.4]]
+    hist_real = [1,1,1]
+    prev = [0.85,0.15,0.55]
+    def attendu_calc(prev, hp, hr):
+        pb = [min(max(p,0.01),0.99) for p in prev]
+        w = []
+        for a in hp:
+            mae = sum(abs(p-r) for p,r in zip(a,hr))/len(a)
+            w.append(1/(mae+0.10))
+        return sum(p*x for p,x in zip(pb,w))/sum(w)
+    for p in [prev, [1.0, 0.0, 0.5], [0.99, 0.01, 0.6]]:
+        attendu = attendu_calc(p, hist_prev, hist_real)
+        obtenu = agregation_acf(p, hist_prev, hist_real)
+        ok = abs(obtenu-attendu) < 1e-6
+        print(f"  prev={p} -> obtenu={obtenu:.6f} | attendu={attendu:.6f} | {'OK' if ok else 'NON'}")
+        assert ok, "Resultat incorrect"
+    print("PASS")
+_test()
+`
+}
+];
+
+const QUIZ = [
+ {q:"Pourquoi le papier ACF exige-t-il des prévisions indépendantes (chacun sans voir les autres) ?",
+  choix:["Pour aller plus vite","Pour éviter le biais de groupe / d'influence sociale","Parce que c'est la règle du jeu à la télévision"],
+  bonne:1, expl:"✅ Exact ! L'indépendance évite que la foule se copie et amplifie les mêmes erreurs : la diversité des erreurs se compense dans l'agrégation."},
+ {q:"Que signifie « rationale » dans ACF ?",
+  choix:["La justification du prévisionniste (« pourquoi je prédis ça »)","La moyenne des prévisions","Le nom du logiciel utilisé"],
+  bonne:0, expl:"✅ Oui : en ACF, on collecte la probabilité ET la raison derrière — ces justifications aident le modèle à détecter les biais."},
+ {q:"Ton agrégateur pondéré donne-t-il toujours la même chose que la moyenne simple ?",
+  choix:["Oui, toujours","Non : les experts fiables y pèsent plus lourd, ce qui change le résultat","Seulement le week-end"],
+  bonne:1, expl:"✅ C'est tout l'intérêt : avec des poids inégaux, le résultat est déplacé vers les prévisionnistes les plus fiables par le passé."}
+];
+
+const BADGES = [
+ {icone:"🌧️", nom:"Météorologue"},
+ {icone:"⚖️", nom:"Pondérateur"},
+ {icone:"📜", nom:"Historien des erreurs"},
+ {icone:"🚀", nom:"Chercheur ACF"},
+ {icone:"🏆", nom:"Champion du tournoi"}
+];
+
+/* ===================== ETAT ===================== */
+let niveauActuel = 0;
+let maxDebloque = 0;
+let reussis = new Set();
+let xp = 0;
+let indicesVus = 0;
+let pyodide = null;
+let quizFaits = new Set();
+let tournoiFait = false;
+
+const $ = id => document.getElementById(id);
+const editeur = $("editeur"), consoleEl = $("console"), feedback = $("feedback");
+
+function majXP(n){
+  xp += n;
+  $("xp").textContent = xp;
+  $("xpfill").style.width = Math.min(100, xp/6) + "%"; /* 600 XP max ≈ 100% */
+}
+
+/* ===================== RENDU NIVEAUX ===================== */
+function rendreNiveaux(){
+  const cont = $("niveaux"); cont.innerHTML = "";
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement("button");
+    b.className = "niv" + (i===niveauActuel ? " actif" : "") + (i>maxDebloque ? " verrou" : "") + (reussis.has(i) ? " fait" : "");
+    b.innerHTML = (reussis.has(i) ? "✅ " : (i>maxDebloque ? "🔒 " : "🎯 ")) + lv.titre.replace(/^Niveau \d+ — /,"");
+    b.disabled = i > maxDebloque;
+    b.onclick = () => { chargerNiveau(i); };
+    cont.appendChild(b);
+  });
+  const bd = $("badges"); bd.innerHTML = "";
+  BADGES.forEach((badge, i) => {
+    const d = document.createElement("div");
+    d.className = "badgejeu" + ((reussis.has(i) || (i===4 && tournoiFait)) ? " gagne" : "");
+    d.innerHTML = `<span class="icone">${badge.icone}</span><strong>${badge.nom}</strong>`;
+    bd.appendChild(d);
+  });
+}
+
+function chargerNiveau(i){
+  niveauActuel = i;
+  indicesVus = 0;
+  const lv = LEVELS[i];
+  $("nivTitre").textContent = lv.titre;
+  $("nivHistoire").innerHTML = lv.histoire;
+  $("nivTableau").innerHTML = lv.tableau;
+  $("nivConsigne").innerHTML = lv.consigne;
+  $("nivConcept").innerHTML = lv.concept;
+  editeur.value = lv.starter;
+  $("indice").className = "indice"; $("indice").textContent = "";
+  feedback.className = "feedback"; feedback.textContent = "";
+  consoleEl.className = "";
+  consoleEl.textContent = "Clique sur « ▶ Exécuter & tester » pour lancer ton code Python.";
+  rendreNiveaux();
+}
+
+/* ===================== PYODIDE ===================== */
+function chargerPyodide(){
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+  s.onload = async () => {
+    try {
+      pyodide = await loadPyodide();
+      $("statutPy").textContent = "✅ Python prêt — à toi de coder !";
+      $("statutPy").className = "statutpy ok";
+      $("btnRun").disabled = false;
+      consoleEl.textContent = "✅ Python chargé (Pyodide). Clique sur « ▶ Exécuter & tester ».";
+    } catch(e){
+      echecPyodide();
+    }
+  };
+  s.onerror = echecPyodide;
+  document.head.appendChild(s);
+}
+function echecPyodide(){
+  $("statutPy").textContent = "⚠️ Python en ligne indisponible (CDN bloqué ?) — utilise « Voir le corrigé » pour lire le code.";
+  $("statutPy").className = "statutpy attente";
+  consoleEl.textContent = "⚠️ Impossible de charger Pyodide depuis le CDN.\nVérifie ta connexion, puis recharge la page.\nEn attendant : le bouton « Voir le corrigé » affiche la solution (sans exécution).";
+}
+
+async function executer(code){
+  let sortie = "";
+  pyodide.setStdout({ batched: str => { sortie += str + "\n"; } });
+  pyodide.setStderr({ batched: str => { sortie += str + "\n"; } });
+  await pyodide.runPythonAsync(code);
+  return sortie;
+}
+
+/* ===================== ACTIONS JEU ===================== */
+$("btnRun").onclick = async () => {
+  if(!pyodide) return;
+  const lv = LEVELS[niveauActuel];
+  $("btnRun").disabled = true;
+  consoleEl.className = "";
+  consoleEl.textContent = "⏳ Exécution Python…";
+  feedback.className = "feedback";
+  try {
+    const sortie = await executer(editeur.value + "\n" + lv.tests);
+    consoleEl.textContent = sortie.trim() || "(aucune sortie)";
+    if(sortie.includes("PASS")){
+      const deja = reussis.has(niveauActuel);
+      reussis.add(niveauActuel);
+      if(!deja){
+        majXP(100); confettis();
+        if(niveauActuel === LEVELS.length-1){ $("tournoiPanel").style.display = "block"; }
+        else { maxDebloque = Math.max(maxDebloque, niveauActuel+1); }
+      }
+      feedback.className = "feedback ok";
+      feedback.innerHTML = "🎉 PASS ! +100 XP — " + (niveauActuel === LEVELS.length-1
+        ? "Tu maîtrises l'algorithme ACF complet. Lance le tournoi final ! 🏆"
+        : "Niveau suivant débloqué ci-dessus. Continue, chercheur ! 🔬");
+      rendreNiveaux();
+    } else {
+      feedback.className = "feedback ko";
+      feedback.textContent = "🤔 Le code tourne mais les tests ne passent pas encore. Regarde la console, puis demande un indice !";
+    }
+  } catch(e){
+    consoleEl.className = "erreur";
+    consoleEl.textContent = "💥 Erreur Python :\n" + e;
+    feedback.className = "feedback ko";
+    feedback.textContent = "💥 Ton code a planté — c'est normal et formateur ! Lis le message ci-dessus (dernière ligne = la cause), demande un indice, corrige et relance.";
+  }
+  $("btnRun").disabled = false;
+};
+
+$("btnIndice").onclick = () => {
+  const lv = LEVELS[niveauActuel];
+  const zone = $("indice");
+  if(indicesVus < lv.hints.length){
+    zone.textContent = lv.hints[indicesVus];
+    indicesVus++;
+    if(indicesVus === 1) majXP(5);
+    zone.className = "indice visible";
+  } else {
+    zone.textContent = "🤫 C'est le dernier indice… à toi de jouer, ou clique sur « Voir le corrigé » (sans XP pour ce niveau ensuite si tu le recopies ? Non — recopie-le et COMPRENDS-le, c'est le but !)";
+    zone.className = "indice visible";
+  }
+};
+
+$("btnReset").onclick = () => { editeur.value = LEVELS[niveauActuel].starter; feedback.className="feedback"; };
+
+$("btnSolution").onclick = () => {
+  editeur.value = LEVELS[niveauActuel].solution;
+  consoleEl.textContent = "👀 Corrigé affiché. Clique sur « Exécuter & tester » pour le voir passer les tests… puis réécris-le avec tes mots dans un nouveau fichier, c'est là que l'apprentissage se joue !";
+};
+
+/* indentation tab dans le textarea */
+editeur.addEventListener("keydown", e => {
+  if(e.key === "Tab"){
+    e.preventDefault();
+    const debut = editeur.selectionStart;
+    editeur.value = editeur.value.slice(0,debut) + "    " + editeur.value.slice(editeur.selectionEnd);
+    editeur.selectionStart = editeur.selectionEnd = debut + 4;
+  }
+});
+
+/* ===================== TOURNOI FINAL ===================== */
+$("btnTournoi").onclick = async () => {
+  if(!pyodide) return;
+  $("tournoiResultat").textContent = "⏳ Tournoi en cours…";
+  const code = `
+import random
+random.seed(42)
+# definitions de secours si le code de l'apprenant n'est pas la bonne fonction
+try:
+    agregation_acf
+except NameError:
+    def agregation_acf(previsions, hist_prev, hist_realite):
+        return sum(previsions)/len(previsions)
+
+total_acf = 0.0
+total_moy = 0.0
+nb = 5
+for manche in range(1, nb+1):
+    reel = random.choice([0,1])
+    # 3 previsionnistes : une experte (proche du reel), un bruyant, un biaise severe
+    prev_experte = min(0.95, max(0.05, reel + random.uniform(-0.25,0.05) if reel==1 else reel + random.uniform(-0.05,0.25)))
+    prev_bruyante = random.random()
+    prev_biaise = 0.15 if reel==1 else 0.85
+    prevs = [prev_experte, prev_bruyante, prev_biaise]
+    # historique : 6 evenements passes, meme profils
+    hist_reel = [random.choice([0,1]) for _ in range(6)]
+    hist = [[],[],[]]
+    for r in hist_reel:
+        hist[0].append(min(0.95,max(0.05, r + random.uniform(-0.25,0.05) if r==1 else r + random.uniform(-0.05,0.25))))
+        hist[1].append(random.random())
+        hist[2].append(0.15 if r==1 else 0.85)
+    p_acf = agregation_acf(prevs, hist, hist_reel)
+    p_moy = sum(prevs)/len(prevs)
+    e_acf = (p_acf-reel)**2; e_moy = (p_moy-reel)**2
+    total_acf += e_acf; total_moy += e_moy
+    print(f"Manche {manche}: reel={reel} | foule={[round(p,2) for p in prevs]} | TON TEST ACF={p_acf:.3f} (erreur {e_acf:.3f}) | moyenne simple={p_moy:.3f} (erreur {e_moy:.3f})")
+print(f"Score Brier moyen — Ton ACF : {total_acf/nb:.4f} | Moyenne simple : {total_moy/nb:.4f}")
+print("RESULTATS")
+`;
+  try {
+    const sortie = await executer(editeur.value + "\n" + code);
+    $("tournoiResultat").textContent = sortie;
+    if(sortie.includes("RESULTATS") && !tournoiFait){
+      tournoiFait = true; majXP(150); confettis(); rendreNiveaux();
+      alert("🏆 Tournoi terminé ! +150 XP et badge « Champion du tournoi » débloqué.\nTu as codé, testé et fait jouer un vrai algorithme d'article scientifique.");
+    }
+  } catch(e){
+    $("tournoiResultat").textContent = "💥 Erreur pendant le tournoi :\n" + e + "\n(define bien agregation_acf dans l'éditeur du niveau 4)";
+  }
+};
+
+/* ===================== BONUS : ACF SERIES TEMPORELLES ===================== */
+$("btnBonus").onclick = async () => {
+  $("bonusResultat").textContent = "⏳ Calcul…";
+  if(!pyodide){ $("bonusResultat").textContent = "⚠️ Python non chargé pour le moment — réessaie dans quelques instants."; return; }
+  const code = `
+# ACF = Autocorrelation Function (series temporelles) — Python pur
+serie = [10, 12, 11, 13, 15, 14, 16, 15, 17, 19, 18, 20]
+moy = sum(serie)/len(serie)
+print(f"Serie : {serie}")
+print(f"Moyenne : {moy:.2f}")
+print("Lag | ACF   | barre")
+for lag in range(0, 7):
+    num = sum((serie[t]-moy)*(serie[t-lag]-moy) for t in range(lag, len(serie)))
+    den = sum((x-moy)**2 for x in serie)
+    acf = num/den if den else 0
+    barre = "#" * int(abs(acf)*30)
+    print(f"{lag:>3} | {acf:+.3f} | {'+' if acf>=0 else '-'}{barre}")
+print("Lecture : lag 0 vaut toujours 1 ; des lags suivants proches de 1 = serie lisse/tendancielle.")
+`;
+  try { $("bonusResultat").textContent = await executer(code); }
+  catch(e){ $("bonusResultat").textContent = "💥 Erreur :\n"+e; }
+};
+
+/* ===================== QUIZ ===================== */
+function rendreQuiz(){
+  const cont = $("quiz"); cont.innerHTML = "";
+  QUIZ.forEach((q, qi) => {
+    const div = document.createElement("div");
+    div.className = "qcm";
+    div.innerHTML = `<p><strong>Question ${qi+1}.</strong> ${q.q}</p>`;
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    q.choix.forEach((choix, ci) => {
+      const b = document.createElement("button");
+      b.textContent = choix;
+      b.onclick = () => {
+        if(quizFaits.has(qi)) return;
+        if(ci === q.bonne){
+          b.classList.add("bon"); quizFaits.add(qi); majXP(50); confettis();
+          fb.className = "feedback ok"; fb.textContent = q.expl;
+        } else {
+          b.classList.add("mauvais");
+          fb.className = "feedback ko";
+          fb.textContent = "🤔 Pas tout à fait… relis la mission du jeu (et le concept du niveau correspondant), puis réessaie.";
+        }
+      };
+      div.appendChild(b);
+    });
+    div.appendChild(fb);
+    const hr = document.createElement("hr");
+    hr.style.cssText = "border:none;border-top:1px solid var(--bord);margin:22px 0";
+    div.appendChild(hr);
+    cont.appendChild(div);
+  });
+}
+
+/* ===================== CONFETTIS & INIT ===================== */
+function confettis(){
+  const couleurs = ["#6d28d9","#0d9488","#f97316","#facc15","#ec4899"];
+  for(let i=0;i<50;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = couleurs[i % couleurs.length];
+    c.style.animationDelay = (Math.random()*0.4) + "s";
+    c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3200);
+  }
+}
+
+chargerNiveau(0);
+rendreQuiz();
+chargerPyodide();
+</script>
+</body>
+</html>
