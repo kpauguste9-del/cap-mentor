@@ -69,9 +69,12 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   echo "   Conserve : conteneurs en cours d'execution, volumes, images qu'ils utilisent."
   [[ "$VOLUMES" -eq 1 ]] && jaune "   ATTENTION --volumes : les volumes (donnees de bases) seront aussi supprimes."
   if DEMANDER "   Continuer ?"; then
-    docker container prune -f 2>&1 | sed 's/^/   /'
-    docker image prune -a -f  2>&1 | tail -1 | sed 's/^/   /'
+    # ORDRE IMPORTANT : les images d'abord. Un conteneur arrete protege son
+    # image ; si on supprime les conteneurs avant, "image prune -a" emporte
+    # aussi les images de ton stack (sail, pgsql, flowise...).
     docker builder prune -a -f 2>&1 | tail -1 | sed 's/^/   /'
+    docker image prune -a -f  2>&1 | tail -1 | sed 's/^/   /'
+    docker container prune -f 2>&1 | tail -1 | sed 's/^/   /'
     [[ "$VOLUMES" -eq 1 ]] && docker volume prune -f 2>&1 | tail -1 | sed 's/^/   /'
     ok "   fait"
   else
