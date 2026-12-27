@@ -85,6 +85,19 @@ Enchaînement : Ollama natif + modèles légers → swap 8 Go + réglages Ollama
 (1 seul modèle chargé, cache KV quantifié) → LiteLLM en **service systemd**
 avec `litellm/config.8go.yaml` → tests de bout en bout.
 
+### Variante ultra-légère (disque/RAM très serrés) : `mini-gateway/`
+
+LiteLLM + Postgres coûtent ~500 Mo de disque et ~400 Mo de RAM. Sur un PC où il ne
+reste que quelques Go libres, utilise la passerelle maison (200 lignes de Python,
+~50 Mo de disque, ~80 Mo de RAM, mêmes endpoints OpenAI + clé `sk-...`) :
+
+```bash
+./scripts/disk-report.sh      # où est passé l'espace ? (lecture seule)
+./mini-gateway/install.sh     # Ollama + 2 petits modèles + clé + service systemd
+```
+
+Détails : [`mini-gateway/README.md`](mini-gateway/README.md).
+
 Modèles de ce profil (les 24B/32B sont volontairement absents) :
 
 | Alias | Modèle réel | Poids | Débit attendu (i3, 8 Go, CPU) |
