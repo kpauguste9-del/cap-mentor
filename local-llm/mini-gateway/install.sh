@@ -33,14 +33,86 @@ if [[ "$LIBRE_GO" -lt 3 ]]; then
   exit 1
 fi
 
+# >>> fonction installer_ollama (autonome : testable en isolation)
+installer_ollama() {
+  if command -v ollama >/dev/null 2>&1; then
+    ok "   deja installe : $(ollama --version 2>/dev/null | head -1)"
+    return 0
+  fi
+  local dest="${OLLAMA_INSTALL_DIR:-/usr/local}"
+  local arch
+  case "$(uname -m)" in
+    x86_64) arch=amd64 ;;
+    aarch64|arm64) arch=arm64 ;;
+    *) arch="$(uname -m)" ;;
+  esac
+  local url="${OLLAMA_TARBALL_URL:-https://ollama.com/download/ollama-linux-${arch}.tar.zst}"
+  local comp suf
+  case "$url" in
+    *.zst) comp="--zstd"; suf=".tar.zst" ;;
+    *)     comp="-z";     suf=".tar.gz" ;;
+  esac
+  local tmp="/tmp/ollama-download${suf}"
+
+  jaune "   installation (telechargement ~1,5 Go)..."
+  if curl -fsSL --retry 3 https://ollama.com/install.sh 2>/dev/null | sh; then
+    ok "   installeur officiel : OK"
+    return 0
+  fi
+
+  jaune "   installeur officiel en echec (typiquement 'curl: (92) HTTP/2' ou coupure reseau)"
+  jaune "   reprise manuelle en HTTP/1.1, avec reprise de telechargement..."
+  command -v zstd >/dev/null 2>&1 || sudo apt-get install -y -qq zstd || true
+
+  if ! curl -L --http1.1 --retry 8 --retry-delay 3 --retry-all-errors \
+        --continue-at - --progress-bar -o "$tmp" "$url"; then
+    ko "   telechargement interrompu. Relance simplement le script :"
+    ko "   le fichier partiel est conserve et la reprise continuera ou elle s'est arretee"
+    return 1
+  fi
+
+  sudo rm -rf "${dest}/lib/ollama" "${dest}/bin/ollama"
+  sudo mkdir -p "${dest}/bin" "${dest}/lib/ollama"
+  if ! sudo tar -C "$dest" $comp -xf "$tmp"; then
+    ko "   archive corrompue : supprime $tmp et relance"
+    rm -f "$tmp"
+    return 1
+  fi
+  rm -f "$tmp"
+
+  # service systemd + utilisateur dedie (comme l'installeur officiel)
+  if [[ "$dest" == "/usr/local" ]] && command -v systemctl >/dev/null 2>&1; then
+    id ollama >/dev/null 2>&1 || sudo useradd -r -s /bin/false -U -m -d /usr/share/ollama ollama
+    sudo usermod -a -G ollama "$USER" >/dev/null 2>&1 || true
+    if [[ ! -f /etc/systemd/system/ollama.service ]]; then
+      sudo tee /etc/systemd/system/ollama.service >/dev/null <<'UNIT'
+[Unit]
+Description=Ollama Service
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
+UNIT
+    fi
+    sudo systemctl daemon-reload
+    sudo systemctl enable ollama >/dev/null 2>&1 || true
+    sudo systemctl restart ollama >/dev/null 2>&1 || true
+  fi
+  ok "   Ollama installe manuellement dans ${dest}"
+  return 0
+}
+# <<< fin fonction installer_ollama
+
 # ---------- 1. Ollama ----------
 bleu "1/5  Ollama"
-if command -v ollama >/dev/null 2>&1; then
-  ok "   deja installe : $(ollama --version 2>/dev/null | head -1)"
-else
-  jaune "   installation (telechargement ~1,5 Go)..."
-  curl -fsSL https://ollama.com/install.sh | sh
-fi
+installer_ollama || { ko "   installation d'Ollama abandonnee"; exit 1; }
 # Sans GPU NVIDIA, l'installeur a quand meme pose ~2 Go de libs CUDA/ROCm
 # inutilisables : on les retire pour recuperer de la place.
 if ! command -v nvidia-smi >/dev/null 2>&1 || ! nvidia-smi -L >/dev/null 2>&1; then
