@@ -1,0 +1,164 @@
+[
+  {
+    "key": "bkam_helpdesk",
+    "url": "https://apihelpdesk.centralbankofmorocco.ma/",
+    "final_url": "https://apihelpdesk.centralbankofmorocco.ma/",
+    "status": 200,
+    "title": "Home - BANK AL-MAGHRIB : Portail API des développeurs",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "bkam_dev",
+    "url": "https://developers.centralbankofmorocco.ma/",
+    "final_url": "https://developers.centralbankofmorocco.ma/",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPSConnectionPool(host='developers.centralbankofmorocco.ma', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='developers.centralbankofmorocco.ma', po"
+  },
+  {
+    "key": "oc_db",
+    "url": "https://services.oc.gov.ma/DataBase/CommerceExterieur/",
+    "final_url": "https://services.oc.gov.ma/DataBase/CommerceExterieur/login",
+    "status": 200,
+    "title": "Accueil",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "oc_stats",
+    "url": "https://www.oc.gov.ma/fr/etudes-et-statistiques",
+    "final_url": "https://www.oc.gov.ma/fr/etudes-et-statistiques",
+    "status": 404,
+    "title": "Page non trouvée | Office des Changes",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "mtedd",
+    "url": "https://www.mtedd.gov.ma/",
+    "final_url": "https://mtedd.gov.ma/index.php?lang=en",
+    "status": 200,
+    "title": "MTEDD",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "ammc_stats",
+    "url": "https://www.ammc.ma/fr/publications/rapports-dactivite",
+    "final_url": "https://www.ammc.ma/fr/publications/rapports-dactivite",
+    "status": 404,
+    "title": "Page introuvable | AMMC",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "ammc_opcvm_2",
+    "url": "https://www.ammc.ma/fr/espace-emetteurs/opcvm",
+    "final_url": "https://www.ammc.ma/fr/espace-emetteurs/opcvm",
+    "status": 404,
+    "title": "Page introuvable | AMMC",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "onicl_http",
+    "url": "http://www.onicl.org.ma/",
+    "final_url": "http://www.onicl.org.ma/",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPConnectionPool(host='www.onicl.org.ma', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPConnection(host='www.onicl.org.ma', port=80) at 0x22997b1d340>, 'Connection t"
+  },
+  {
+    "key": "onhym_err",
+    "url": "https://www.onhym.com/",
+    "final_url": "https://www.onhym.com/",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPSConnectionPool(host='www.onhym.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl"
+  },
+  {
+    "key": "casabourse_err",
+    "url": "https://www.casablanca-bourse.com/",
+    "final_url": "https://www.casablanca-bourse.com/",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPSConnectionPool(host='www.casablanca-bourse.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify f"
+  },
+  {
+    "key": "cgem_err",
+    "url": "https://cgem.ma/",
+    "final_url": "https://cgem.ma/",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPSConnectionPool(host='cgem.ma', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='cgem.ma', port=443): Failed to establish a new connection: [WinErro"
+  },
+  {
+    "key": "fao_api_err",
+    "url": "https://fenixservices.fao.org/faostat/api/v1/en/definitions/domain",
+    "final_url": "https://fenixservices.fao.org/faostat/api/v1/en/definitions/domain",
+    "status": null,
+    "title": "",
+    "extra": "",
+    "error": "HTTPSConnectionPool(host='fenixservices.fao.org', port=443): Read timed out. (read timeout=12)"
+  },
+  {
+    "key": "oecd_sdmx_2",
+    "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES/",
+    "final_url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES/",
+    "status": 200,
+    "title": "",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "wb_api_sources",
+    "url": "https://api.worldbank.org/v2/sources?format=json&per_page=100",
+    "final_url": "https://api.worldbank.org/v2/sources?format=json&per_page=100",
+    "status": 200,
+    "title": "",
+    "extra": "sources_total=71",
+    "error": ""
+  },
+  {
+    "key": "un_comtrade_mar",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2023&cmdCode=TOTAL&maxRecords=3",
+    "final_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2023&cmdCode=TOTAL&maxRecords=3",
+    "status": 200,
+    "title": "",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "wb_cpi_mar",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5",
+    "final_url": "https://api.worldbank.org/v2/country/MAR/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5",
+    "status": 200,
+    "title": "",
+    "extra": "latest=2025:0.701902154839544",
+    "error": ""
+  },
+  {
+    "key": "mef_db",
+    "url": "https://www.finances.gov.ma/fr/Pages/statistiques-economiques-financieres.aspx",
+    "final_url": "https://www.finances.gov.ma/fr/Pages/statistiques-economiques-financieres.aspx",
+    "status": 200,
+    "title": "Statistiques économiques et financières - Ministère de l'Economie, des Finances et de la Performance",
+    "extra": "",
+    "error": ""
+  },
+  {
+    "key": "hcp_dl",
+    "url": "https://www.hcp.ma/downloads/",
+    "final_url": "https://www.hcp.ma/downloads/",
+    "status": 200,
+    "title": "Téléchargements | Site institutionnel du Haut-Commissariat au Plan du Royaume du Maroc",
+    "extra": "",
+    "error": ""
+  }
+]

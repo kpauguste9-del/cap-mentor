@@ -1,0 +1,16 @@
+{
+  "run_at_utc": "2026-12-30T18:02:17Z",
+  "stats": {
+    "total_raw": 449,
+    "total_unique_candidates": 424,
+    "excluded_already_in_registry": 0,
+    "excluded_before_min_year": 0,
+    "min_year_filter": null,
+    "official_domain_candidates": 424,
+    "excel_candidates": 421,
+    "recent_2023_plus": 312,
+    "pages_crawled": 15,
+    "error_count": 0
+  },
+  "errors": []
+}

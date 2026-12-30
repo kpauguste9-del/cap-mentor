@@ -1,0 +1,17 @@
+# Registre de source — Marchés financiers & observatoires sectoriels
+
+> **Producteurs** : Bourse de Casablanca, AMMC, ANRT, MATNUHPV, Observatoire du Tourisme, OMPIC / DirectInfo, ANP, Portail des Marchés Publics  
+> **Priorité** : **P2 (marchés d’actifs, immobilier, tourisme, télécoms, registre des entreprises)**
+
+## Points d’accès vérifiés
+
+| Nom | Producteur | URL | Domaine | Format | Licence | Couverture | Fréquence | Fraîcheur | Accès | Fiabilité justifiée |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **AMMC** (portail) | AMMC | [www.ammc.ma](https://www.ammc.ma/) | Marchés de capitaux / OPCVM | HTML, PDF, XLS | Publique institutionnelle | Maroc | Continue | Active | `HTTP 200` (sous-pages `/liste-etats-financiers-opcvm`, `/rapports-dactivite` → `404`) | **Élevée** — Mais **préférer les 11 jeux hebdomadaires OPCVM 2016–2026 sur `data.gov.ma`** (plus propres et fraîcheur `2026-12-22`). |
+| **Bourse de Casablanca** | Bourse de Casablanca | `https://www.casablanca-bourse.com/` | Marchés actions/indices (MASI, capitalisations) | Web | Conditions Bourse | Maroc | Quotidienne | Non vérifiable | **Erreur TLS (`SSLError`)** lors du contrôle | **Élevée (métier) / Bloquée (TLS ce jour)** — Ne pas désactiver TLS ; re-tester depuis navigateur ou autre réseau. |
+| **ANRT** (portail) | ANRT | [www.anrt.ma](https://www.anrt.ma/) | Marché télécoms / tarifs (ARPM, facture Internet) | HTML, PDF, XLSX | Publique institutionnelle | Maroc | Trimestrielle / annuelle | Active | `HTTP 200` (sous-page `/fr/indicateurs/observatoires` → `404`) | **Élevée** — **16 jeux XLSX déjà disponibles et actualisés en 2026 sur `data.gov.ma`**. |
+| **MATNUHPV** (portail) | MATNUHPV | [www.mhpv.gov.ma](https://www.mhpv.gov.ma/) | Immobilier, construction, loyers, matériaux | HTML, PDF | Publique institutionnelle | Maroc | Variable | Active | `HTTP 200` | **Élevée** — **112 jeux CSV/XLSX déjà publiés sur `data.gov.ma`** (maj `2026-12-07` pour les mises en chantier/ciment/coûts !). |
+| **Observatoire du Tourisme** | Observatoire du Tourisme | [observatoiredutourisme.ma](https://www.observatoiredutourisme.ma/) | Tourisme (nuitées, arrivées, recettes) | HTML, PDF | Publique institutionnelle | Maroc | Mensuelle / annuelle | Active | `HTTP 200` | **Élevée** — Plus frais que les séries `MTAESS 2012–2020` de `data.gov.ma`. |
+| **OMPIC** & **DirectInfo** | OMPIC | [www.ompic.ma](https://www.ompic.ma/) / [www.directinfo.ma](https://www.directinfo.ma/) | Registre du commerce, créations d’entreprises, défaillances | Web / services payants | Commerciale / publique partielle | Maroc | Continue | Active | `HTTP 200` (données financières détaillées payantes sur DirectInfo) | **Moyenne à élevée** — Baromètre des créations/défaillances pertinent mais accès massif restreint/payant. |
+| **ANP** (Agence Nationale des Ports) | ANP | [www.anp.org.ma](https://www.anp.org.ma/) | Logistique / trafic portuaire marchandises | HTML, PDF | Publique institutionnelle | Ports marocains | Mensuelle / annuelle | Active | `HTTP 200` | **Moyenne à élevée** — Indicateur avancé des flux d’import/export physiques. |
+| **Portail Marchés Publics** | TGR / État | [www.marchespublics.gov.ma](https://www.marchespublics.gov.ma/) | **Exclu** (commande publique / appels d’offres) | HTML, PDF | Publique | Maroc | Quotidienne | Active | `HTTP 200` | **Exclu du périmètre prix/marchés de consommation** (même distinction que IMANOR dans l’issue #1). |

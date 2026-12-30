@@ -1,0 +1,22 @@
+{
+  "run_id": "run_20261230T192356Z",
+  "selector": "hcp",
+  "dry_run": false,
+  "total_targets": 1,
+  "reussies": 1,
+  "echouees": 0,
+  "planifiees": 0,
+  "results": [
+    {
+      "run_id": "run_20261230T192356Z",
+      "source_id": "src_hcp",
+      "distribution_id": "dist_hcp_ipc_xlsx_0001",
+      "period": null,
+      "state": "réussie",
+      "version_id": "ver_hcp_ipc_xlsx_0001_20261230T192356Z_3151b0d2",
+      "previous_version_id": null,
+      "idempotent_hit": false,
+      "sha256": "3151b0d2c8526172e911b8c4817574753b0361c9c149c5cb9560c9bab31ada73"
+    }
+  ]
+}

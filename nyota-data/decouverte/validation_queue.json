@@ -1,0 +1,1464 @@
+﻿[
+    {
+        "fiche_id":  "e557e593-8a89-49b6-b8c4-10e0b4157727",
+        "title":  "Indice des prix à la production  (Mensuel) Base 100 2018",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/e557e593-8a89-49b6-b8c4-10e0b4157727/resource/2e2c10c2-f1a7-456b-b18c-08e87767b146/download/i_i4167_data.xlsx",
+                                  "distribution_id":  "2e2c10c2-f1a7-456b-b18c-08e87767b146",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4167_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/e557e593-8a89-49b6-b8c4-10e0b4157727/resource/2cfe93d5-8fc3-4889-8d16-3d8c2f6e51d2/download/i_i4167_metadata.xlsx",
+                                  "distribution_id":  "2cfe93d5-8fc3-4889-8d16-3d8c2f6e51d2",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4167_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "babbc90b-1391-42e1-a523-196c7671e25b",
+        "title":  "Indice des prix à la production (Base 100 2010)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/babbc90b-1391-42e1-a523-196c7671e25b/resource/ad7ecde3-affa-4922-ba10-c11309eea1d2/download/i_i3670_data.xlsx",
+                                  "distribution_id":  "ad7ecde3-affa-4922-ba10-c11309eea1d2",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3670_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/babbc90b-1391-42e1-a523-196c7671e25b/resource/fade074c-191a-42d9-9495-8e13d0b0896e/download/i_i3670_metadata.xlsx",
+                                  "distribution_id":  "fade074c-191a-42d9-9495-8e13d0b0896e",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3670_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "6ea1e331-dba6-417a-b70c-2daee1baa638",
+        "title":  "Prix et indices des matériaux de construction - région Darâa-Tafilalet 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/6ea1e331-dba6-417a-b70c-2daee1baa638/resource/8f65cf99-a979-4133-b7a7-982579fc8355/download/prix-et-indices-des-materiaux-construction-region-daraa-tafilalet.xlsx",
+                                  "distribution_id":  "8f65cf99-a979-4133-b7a7-982579fc8355",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Daraa-Tafilalet.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "dd9f3c89-d1bf-437a-992e-f84c8c2a8d65",
+        "title":  "Prix et indices des matériaux de construction - région Guelmim-Oued Noun 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/dd9f3c89-d1bf-437a-992e-f84c8c2a8d65/resource/33ba1736-de3a-433a-bd83-a2bad0b57d5f/download/prix-et-indices-des-materiaux-construction-region-guelmim-oued-noun.xlsx",
+                                  "distribution_id":  "33ba1736-de3a-433a-bd83-a2bad0b57d5f",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Guelmim-Oued Noun.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "1ec3e8a8-ef8b-4f32-a0e1-fcc2a33569bc",
+        "title":  "Prix et indices des matériaux de construction - région Marrakech-Safi 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/1ec3e8a8-ef8b-4f32-a0e1-fcc2a33569bc/resource/195fffda-33f7-4ee1-8a76-375522cfd8ec/download/prix-et-indices-des-materiaux-construction-region-marrakech-safi.xlsx",
+                                  "distribution_id":  "195fffda-33f7-4ee1-8a76-375522cfd8ec",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Marrakech-Safi.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "0054763b-135b-4966-ae3b-58025b30ba3c",
+        "title":  "Prix et indices des matériaux de construction - région de l\u0027Oriental 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/0054763b-135b-4966-ae3b-58025b30ba3c/resource/c48ae812-544b-4cf4-aeb4-45e476ed9738/download/prix-et-indices-des-materiaux-construction-region-oriental.xlsx",
+                                  "distribution_id":  "c48ae812-544b-4cf4-aeb4-45e476ed9738",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Oriental.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "4fcdc05e-9c30-40d0-8f00-ce20d45eed31",
+        "title":  "Prix et indices des matériaux de construction - région Rabat-Salé-Kenitra 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/4fcdc05e-9c30-40d0-8f00-ce20d45eed31/resource/960a5d9a-0df7-4c47-b39a-8e74ff03a141/download/prix-et-indices-des-materiaux-construction-region-rabat-sale-kenitra.xlsx",
+                                  "distribution_id":  "960a5d9a-0df7-4c47-b39a-8e74ff03a141",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Rabat-Sale-Kenitra.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "f8f0aef2-f271-4bd0-b1f2-c162feac367d",
+        "title":  "Prix et indices des matériaux de construction - région Souss-Massa 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/f8f0aef2-f271-4bd0-b1f2-c162feac367d/resource/b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b/download/prix-et-indices-des-materiaux-construction-region-souss-massa.xlsx",
+                                  "distribution_id":  "b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Souss-Massa.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "572e743a-9d8d-43ac-b1fa-a4cb0ed90ad5",
+        "title":  "Prix et indices des matériaux de construction - région Tanger-Tétouan-Al Hoceima 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/572e743a-9d8d-43ac-b1fa-a4cb0ed90ad5/resource/e1bb80d0-e3a9-4b57-833c-164f9986efd0/download/prix-et-indices-des-materiaux-construction-region-tanger-tetouan-al-hoceima.xlsx",
+                                  "distribution_id":  "e1bb80d0-e3a9-4b57-833c-164f9986efd0",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Tanger-Tetouan-Al Hoceima.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "bfb27f76-edab-4925-ac5c-175ee15682f7",
+        "title":  "Prix et indices des matériaux de construction - région Laâyoune-Sakia el Hamra 2005-2022",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat et urbanisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/bfb27f76-edab-4925-ac5c-175ee15682f7/resource/a4e9f090-7d14-4940-9ee6-3b6aac94e499/download/prix-et-indices-des-materiaux-construction-region-laayoune-sakia-el-hamra.xlsx",
+                                  "distribution_id":  "a4e9f090-7d14-4940-9ee6-3b6aac94e499",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Laayoune-Sakia el Hamra.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "45eb9946-af37-4406-9534-118f7155b54c",
+        "title":  "Prix et indices des matériaux de construction - région Fès-Meknès 2005-2019",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2022-01-03",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  52,
+        "score_pertinence":  24,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+10): donnée ancienne (2022 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/45eb9946-af37-4406-9534-118f7155b54c/resource/27ca322c-e71d-486f-aec0-e22851c959bb/download/prix-et-indices-des-materiaux-construction-region-fes-meknes.xlsx",
+                                  "distribution_id":  "27ca322c-e71d-486f-aec0-e22851c959bb",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction region Fes-Meknes.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2022-01-03",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "bc62cd98-ed62-4d52-a2ff-c0e553c1938d",
+        "title":  "Indice du cout de la vie (Base 100: 1972-73) (210 articles)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  56,
+        "score_pertinence":  12,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/bc62cd98-ed62-4d52-a2ff-c0e553c1938d/resource/1881ac1e-300d-41cf-a456-042614dce3d5/download/i_i2148_data.xlsx",
+                                  "distribution_id":  "1881ac1e-300d-41cf-a456-042614dce3d5",
+                                  "format":  "XLSX",
+                                  "name":  "I_I2148_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/bc62cd98-ed62-4d52-a2ff-c0e553c1938d/resource/7f37432b-058b-44c7-aaed-48b0ec36775e/download/i_i2148_metadata.xlsx",
+                                  "distribution_id":  "7f37432b-058b-44c7-aaed-48b0ec36775e",
+                                  "format":  "XLSX",
+                                  "name":  "I_I2148_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "006b4bee-1baf-4815-a77c-f78beb43e649",
+        "title":  "Importations à prix courants (Annuelle Base 2014)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, import]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/006b4bee-1baf-4815-a77c-f78beb43e649/resource/097ceda6-00a7-4e2c-a11f-27ae860b750e/download/i_i4270_data.xlsx",
+                                  "distribution_id":  "097ceda6-00a7-4e2c-a11f-27ae860b750e",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4270_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/006b4bee-1baf-4815-a77c-f78beb43e649/resource/75c8a6db-c6af-4a88-870e-b89f1db8f00d/download/i_i4270_metadata.xlsx",
+                                  "distribution_id":  "75c8a6db-c6af-4a88-870e-b89f1db8f00d",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4270_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "3140e6db-b238-47c0-81a7-19cfe3a7a13b",
+        "title":  "Exportations à prix courants (Annuelle Base 2014)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, export]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/3140e6db-b238-47c0-81a7-19cfe3a7a13b/resource/8608343a-21e0-4aec-9e92-f8c20a82b5eb/download/i_i4266_data.xlsx",
+                                  "distribution_id":  "8608343a-21e0-4aec-9e92-f8c20a82b5eb",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4266_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/3140e6db-b238-47c0-81a7-19cfe3a7a13b/resource/3f130f46-c11c-4d4e-9df2-ff4953c3201c/download/i_i4266_metadata.xlsx",
+                                  "distribution_id":  "3f130f46-c11c-4d4e-9df2-ff4953c3201c",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4266_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "56ef68c2-b5ec-4aa4-ad20-95aa000d035f",
+        "title":  "Importations aux prix constants (Annuelle Base 2007)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, import]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/56ef68c2-b5ec-4aa4-ad20-95aa000d035f/resource/3a767dd2-d6ef-4c52-9cc8-ae642300be29/download/i_i1441_data.xlsx",
+                                  "distribution_id":  "3a767dd2-d6ef-4c52-9cc8-ae642300be29",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1441_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/56ef68c2-b5ec-4aa4-ad20-95aa000d035f/resource/a1e1f6f0-9292-406b-aa94-a2adc02ede4d/download/i_i1441_metadata.xlsx",
+                                  "distribution_id":  "a1e1f6f0-9292-406b-aa94-a2adc02ede4d",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1441_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "7bb61846-4eec-492a-a463-5d7b7919f81c",
+        "title":  "Importations aux prix courants (Annuelle Base 2007)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, import]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/7bb61846-4eec-492a-a463-5d7b7919f81c/resource/d026d875-ddce-4783-a83c-cb500813470e/download/i_i1434_data.xlsx",
+                                  "distribution_id":  "d026d875-ddce-4783-a83c-cb500813470e",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1434_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/7bb61846-4eec-492a-a463-5d7b7919f81c/resource/ade869b3-8afe-4d2f-8583-43122ce89319/download/i_i1434_metadata.xlsx",
+                                  "distribution_id":  "ade869b3-8afe-4d2f-8583-43122ce89319",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1434_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "fd0c403b-6d8e-4057-bb07-8d7e0a23dad9",
+        "title":  "PIB en volume et aux prix courants 2010-2020",
+        "producteur":  "MEF",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2022-03-04",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  52,
+        "score_pertinence":  24,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, pib]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+10): donnée ancienne (2022 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/fd0c403b-6d8e-4057-bb07-8d7e0a23dad9/resource/591551dd-9be8-45ee-b303-f6443f006827/download/indicateurs-macroeconomiques_pib-2010-2020.xlsx",
+                                  "distribution_id":  "591551dd-9be8-45ee-b303-f6443f006827",
+                                  "format":  "XLSX",
+                                  "name":  "Indicateurs macroéconomiques_PIB 2010-2020.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2022-03-04",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "caf088a1-864a-4e44-a64c-c789601901b6",
+        "title":  "Prix et indices des matériaux de construction national 2005-2019",
+        "producteur":  "MATNUHPV",
+        "domaine":  "Habitat",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2022-01-03",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  52,
+        "score_pertinence":  24,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+10): donnée ancienne (2022 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/caf088a1-864a-4e44-a64c-c789601901b6/resource/943f6680-950a-47a3-abef-5c64e6e18fec/download/prix-et-indices-des-materiaux-construction-national.xlsx",
+                                  "distribution_id":  "943f6680-950a-47a3-abef-5c64e6e18fec",
+                                  "format":  "XLSX",
+                                  "name":  "Prix et indices des materiaux construction National.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2022-01-03",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "204bdf15-5673-471d-afc9-0f16a080ec23",
+        "title":  "Décomposition du PIB aux prix courants (Trimestrielle Base 2014)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  74,
+        "score_pertinence":  48,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+48): mots-clés détectés [prix, pib, export, import]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/204bdf15-5673-471d-afc9-0f16a080ec23/resource/a860a446-e6cb-4b8a-a402-4d421b74f34f/download/i_i4275_data.xlsx",
+                                  "distribution_id":  "a860a446-e6cb-4b8a-a402-4d421b74f34f",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4275_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/204bdf15-5673-471d-afc9-0f16a080ec23/resource/8c2d216f-2034-41b8-aa78-9298a3cf3936/download/i_i4275_metadata.xlsx",
+                                  "distribution_id":  "8c2d216f-2034-41b8-aa78-9298a3cf3936",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4275_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "89e501e7-8205-49ea-94e1-915be0105b29",
+        "title":  "Valeurs ajoutées à prix courants (Annuelle Base 2014)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  56,
+        "score_pertinence":  12,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [prix]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/89e501e7-8205-49ea-94e1-915be0105b29/resource/03c94f48-d698-4ee8-89cb-724c1b34b554/download/i_i4273_data.xlsx",
+                                  "distribution_id":  "03c94f48-d698-4ee8-89cb-724c1b34b554",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4273_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/89e501e7-8205-49ea-94e1-915be0105b29/resource/cb1253af-f144-4566-8935-6070cb9f679c/download/i_i4273_metadata.xlsx",
+                                  "distribution_id":  "cb1253af-f144-4566-8935-6070cb9f679c",
+                                  "format":  "XLSX",
+                                  "name":  "I_I4273_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "d310430d-c2df-44d0-a79b-31d8ef5e74b0",
+        "title":  "Valeur ajoutée aux prix constants (Annuelle Base 2007)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  56,
+        "score_pertinence":  12,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [prix]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/d310430d-c2df-44d0-a79b-31d8ef5e74b0/resource/8fe0a0b7-c852-4f29-ae57-ef7dca6841d1/download/i_i3162_data.xlsx",
+                                  "distribution_id":  "8fe0a0b7-c852-4f29-ae57-ef7dca6841d1",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3162_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/d310430d-c2df-44d0-a79b-31d8ef5e74b0/resource/56bb5842-5922-4c16-862e-5dd473d7128b/download/i_i3162_metadata.xlsx",
+                                  "distribution_id":  "56bb5842-5922-4c16-862e-5dd473d7128b",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3162_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "3af5d63a-9a30-448f-8d94-fb59e94b1bc8",
+        "title":  "Produit intérieur brut aux prix constants (Annuelle Base 2007)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  56,
+        "score_pertinence":  12,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [prix]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/3af5d63a-9a30-448f-8d94-fb59e94b1bc8/resource/8e7ea30b-2ee0-4835-88c9-77e3f35f022e/download/i_i3161_data.xlsx",
+                                  "distribution_id":  "8e7ea30b-2ee0-4835-88c9-77e3f35f022e",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3161_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/3af5d63a-9a30-448f-8d94-fb59e94b1bc8/resource/b15eb2df-2c7e-4d2f-be9c-202c2a0942d4/download/i_i3161_metadata.xlsx",
+                                  "distribution_id":  "b15eb2df-2c7e-4d2f-be9c-202c2a0942d4",
+                                  "format":  "XLSX",
+                                  "name":  "I_I3161_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "b56386ad-177b-4930-af06-9df4f18220ca",
+        "title":  "Guide de prescription d’exigences d’application des normes dans les marchés publics",
+        "producteur":  "Institut Marocain de Normalisation",
+        "domaine":  "Économie / Public",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-13",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  30,
+        "score_pertinence":  0,
+        "score_fiabilite":  60,
+        "score_reasons":  [
+                              "Pertinence (+0): aucun mot-clé économique/prix/marché détecté (risque de faux positif)",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format PDF (structuration limitée)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/b56386ad-177b-4930-af06-9df4f18220ca/resource/246527d5-608f-432b-8af5-07f61d78e1f3/download/guide-prescriptions-marches-publics-v5-2-2020.pdf",
+                                  "distribution_id":  "246527d5-608f-432b-8af5-07f61d78e1f3",
+                                  "format":  "PDF",
+                                  "name":  "Guide de prescription d’exigences d’application des normes dans les marchés publics",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2021-12-13",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "0a8f82c7-c5f1-435f-b07e-2f054552dbb3",
+        "title":  "Statistiques économiques et financières par secteur",
+        "producteur":  "Ministère de l\u0027Economie et des Finances",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  26,
+        "score_pertinence":  12,
+        "score_fiabilite":  40,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [finances]",
+                              "Fiabilité (+0): domaine non reconnu comme officiel (datagovma.webhi.net)",
+                              "Fiabilité (+30): format structuré exploitable (XLS)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/0a8f82c7-c5f1-435f-b07e-2f054552dbb3/resource/0bc731dd-2040-42cf-896a-5bc21e3e229e/download/statistiques-economiques-et-financieres-au-maroc-secteur-reel-mef-2015.xls",
+                                  "distribution_id":  "0bc731dd-2040-42cf-896a-5bc21e3e229e",
+                                  "format":  "XLS",
+                                  "name":  "Statistiques Economiques et Financières au MAROC",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "6cc79933-1720-43d1-b498-d04694ac1a03",
+        "title":  "Télécommunications",
+        "producteur":  "Ministère de l\u0027Economie et des Finances",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  26,
+        "score_pertinence":  12,
+        "score_fiabilite":  40,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [finances]",
+                              "Fiabilité (+0): domaine non reconnu comme officiel (datagovma.webhi.net)",
+                              "Fiabilité (+30): format structuré exploitable (XLS)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/6cc79933-1720-43d1-b498-d04694ac1a03/resource/4e1c7288-bb89-4784-9518-f64b800eceef/download/telecommunications-2012-mef.xls",
+                                  "distribution_id":  "4e1c7288-bb89-4784-9518-f64b800eceef",
+                                  "format":  "XLS",
+                                  "name":  "Activité sectorielle : Télécommunications",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "62d29df1-0a24-4791-994c-4699a0315d75",
+        "title":  "Activités sectorielles-Industries de transformation",
+        "producteur":  "Ministère de l\u0027Economie et des Finances",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  26,
+        "score_pertinence":  12,
+        "score_fiabilite":  40,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [finances]",
+                              "Fiabilité (+0): domaine non reconnu comme officiel (datagovma.webhi.net)",
+                              "Fiabilité (+30): format structuré exploitable (XLS)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/62bc41a4-e575-48d0-8783-499965eb26a7/download/industrie-transformation-2012-mef.xls",
+                                  "distribution_id":  "62bc41a4-e575-48d0-8783-499965eb26a7",
+                                  "format":  "XLS",
+                                  "name":  "Industrie transformation 2012",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              },
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/08c44f2e-c9a8-41ab-8c19-a9c421013d87/download/sectoriel-industries-transformation-mef-2014.xls",
+                                  "distribution_id":  "08c44f2e-c9a8-41ab-8c19-a9c421013d87",
+                                  "format":  "XLS",
+                                  "name":  "Industries de transformation 2014",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "a6d9a024-ee7e-4128-940e-9d15591ee7a2",
+        "title":  "Industrie de transformation 2011",
+        "producteur":  "Ministère de l\u0027Economie et des Finances",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  38,
+        "score_pertinence":  36,
+        "score_fiabilite":  40,
+        "score_reasons":  [
+                              "Pertinence (+36): mots-clés détectés [economie, export, finances]",
+                              "Fiabilité (+0): domaine non reconnu comme officiel (datagovma.webhi.net)",
+                              "Fiabilité (+30): format structuré exploitable (XLS)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/a6d9a024-ee7e-4128-940e-9d15591ee7a2/resource/69f24d44-e483-4c7c-ba41-6c5ced54e6ac/download/indicateurs-industrie-de-transformation-mef-2011.xls",
+                                  "distribution_id":  "69f24d44-e483-4c7c-ba41-6c5ced54e6ac",
+                                  "format":  "XLS",
+                                  "name":  "Indicateurs de l’industrie de transformation",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "2a8051b9-2146-4d51-8c11-062d999a88bf",
+        "title":  "Plaquette institutionnelle de la CCISMS",
+        "producteur":  "Chambre de Commerce, d’Industrie et de Services de la Région Marrakech – Safi (CCISRMS)",
+        "domaine":  "Économie / Public",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-01-23",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  46,
+        "score_pertinence":  12,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [commerce]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format PDF (structuration limitée)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/2a8051b9-2146-4d51-8c11-062d999a88bf/resource/10d33c23-691a-4db4-94f5-e3b6e5df2c47/download/panorama-region-marrakech-safi.pdf",
+                                  "distribution_id":  "10d33c23-691a-4db4-94f5-e3b6e5df2c47",
+                                  "format":  "PDF",
+                                  "name":  "Plaquette institutionnelle.pdf",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-01-23",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "79d59880-4d92-45f1-92b5-760c079fe0ce",
+        "title":  "Guide du ressortissant",
+        "producteur":  "Chambre de Commerce, d’Industrie et de Services de la Région Marrakech – Safi (CCISRMS)",
+        "domaine":  "Culture, Tourisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-01-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  46,
+        "score_pertinence":  12,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [commerce]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format PDF (structuration limitée)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/79d59880-4d92-45f1-92b5-760c079fe0ce/resource/7f2433ae-36d7-4abf-8d02-e0fcb69de3cf/download/guide-du-ressortissant.pdf",
+                                  "distribution_id":  "7f2433ae-36d7-4abf-8d02-e0fcb69de3cf",
+                                  "format":  "PDF",
+                                  "name":  "GUIDE DU RESSORTISSANT.pdf",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-01-10",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "165bad3e-1f4a-4ef8-872e-645efc204330",
+        "title":  "Panorama de la Région Marrakech Safi",
+        "producteur":  "Chambre de Commerce, d’Industrie et de Services de la Région Marrakech – Safi (CCISRMS)",
+        "domaine":  "Culture, Tourisme",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2024-01-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  52,
+        "score_pertinence":  24,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [commerce, agriculture]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format PDF (structuration limitée)",
+                              "Fraîcheur (+30): donnée récente (2024 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/165bad3e-1f4a-4ef8-872e-645efc204330/resource/a072485a-45bf-4e77-b891-afe6707af1f3/download/panorama-region-marrakech-safi.pdf",
+                                  "distribution_id":  "a072485a-45bf-4e77-b891-afe6707af1f3",
+                                  "format":  "PDF",
+                                  "name":  "Panorama Région Marrakech Safi.pdf",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2024-01-10",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "e6d7c260-dac1-47cc-b1c3-c01c57299ac7",
+        "title":  "Rapport sur le cadre juridique des documents commerciaux sur support électronique",
+        "producteur":  "Ministère de l’Industrie et du Commerce",
+        "domaine":  "Recherche et développement",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-10",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  16,
+        "score_pertinence":  12,
+        "score_fiabilite":  20,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [commerce]",
+                              "Fiabilité (+0): domaine non reconnu comme officiel (datagovma.webhi.net)",
+                              "Fiabilité (+10): format PDF (structuration limitée)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  null,
+                                  "url":  "http://datagovma.webhi.net/data/fr/dataset/e6d7c260-dac1-47cc-b1c3-c01c57299ac7/resource/8e3aa7ae-93b2-4cc1-924a-cfaa3ed16195/download/livrable-sous-commission-juridique-vf.pdf",
+                                  "distribution_id":  "8e3aa7ae-93b2-4cc1-924a-cfaa3ed16195",
+                                  "format":  "PDF",
+                                  "name":  "Rapport sur le cadre juridique des documents commerciaux sur support électronique",
+                                  "accessibility_reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                  "version":  "2021-12-10",
+                                  "accessible":  false
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "c9119ded-f06c-42f5-acb1-5703a69fa412",
+        "title":  "Liste des centres techniques au Maroc",
+        "producteur":  "Ministère de l’Industrie et du Commerce",
+        "domaine":  "Recherche et développement",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2021-12-04",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  30,
+        "score_pertinence":  0,
+        "score_fiabilite":  60,
+        "score_reasons":  [
+                              "Pertinence (+0): aucun mot-clé économique/prix/marché détecté (risque de faux positif)",
+                              "Fiabilité (+40): domaine officiel/institutionnel (www.data.gov.ma)",
+                              "Fiabilité (+10): format DOCX (structuration limitée)",
+                              "Fraîcheur (+10): donnée ancienne (2021 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "http://www.data.gov.ma/data/fr/dataset/c9119ded-f06c-42f5-acb1-5703a69fa412/resource/2b04eec2-9e31-4735-8fbf-0176c8b783e6/download/liste-cti.docx",
+                                  "distribution_id":  "2b04eec2-9e31-4735-8fbf-0176c8b783e6",
+                                  "format":  "DOCX",
+                                  "name":  "Liste des CTI",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2021-12-04",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "bc1cca2c-254d-4833-82f2-202b144f9981",
+        "title":  "Sites archéologiques et bâtiments historiques de la région Marrakech-Safi (décembre 2021)",
+        "producteur":  "MJCC",
+        "domaine":  "Culture",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2022-03-26",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  30,
+        "score_pertinence":  0,
+        "score_fiabilite":  60,
+        "score_reasons":  [
+                              "Pertinence (+0): aucun mot-clé économique/prix/marché détecté (risque de faux positif)",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format DOC (structuration limitée)",
+                              "Fraîcheur (+10): donnée ancienne (2022 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/bc1cca2c-254d-4833-82f2-202b144f9981/resource/4007f27e-9181-49ca-8831-7e38f06dab16/download/-.doc",
+                                  "distribution_id":  "4007f27e-9181-49ca-8831-7e38f06dab16",
+                                  "format":  "DOC",
+                                  "name":  "لائحة المواقع و المباني التاريخية-مراكش اسفي.doc",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2022-03-26",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "88d28afd-bf15-4c0e-a97e-25c050f6f256",
+        "title":  "Liste des barrages dans le bassin hydraulique de Souss Massa",
+        "producteur":  "Agence du Bassin Hydraulique de Souss Massa",
+        "domaine":  "Agriculture, Cartographie",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2023-06-20",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  40,
+        "score_pertinence":  0,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+0): aucun mot-clé économique/prix/marché détecté (risque de faux positif)",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+10): format QGIS (structuration limitée)",
+                              "Fraîcheur (+30): donnée récente (2023 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/88d28afd-bf15-4c0e-a97e-25c050f6f256/resource/a92dcd32-0cfc-45d4-a368-d4914254b61b/download/barrage_souss_massa.shp",
+                                  "distribution_id":  "a92dcd32-0cfc-45d4-a368-d4914254b61b",
+                                  "format":  "QGIS",
+                                  "name":  "BARRAGE_SOUSS_MASSA.shp.xml",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2023-06-20",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "eda379cf-2da9-4de3-b4a9-3a675da373c3",
+        "title":  "Indicateurs sectoriels - Energie et eau 2010-2020",
+        "producteur":  "MEF",
+        "domaine":  "Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2022-02-18",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  46,
+        "score_pertinence":  12,
+        "score_fiabilite":  80,
+        "score_reasons":  [
+                              "Pertinence (+12): mots-clés détectés [energie]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+10): donnée ancienne (2022 \u003c 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/fr/dataset/eda379cf-2da9-4de3-b4a9-3a675da373c3/resource/354ca9a3-04ad-45e8-97d4-9ff2ddab543b/download/indicateurs-sectoriels-energie-et-eau.xlsx",
+                                  "distribution_id":  "354ca9a3-04ad-45e8-97d4-9ff2ddab543b",
+                                  "format":  "XLSX",
+                                  "name":  "Indicateurs sectoriels- Energie et Eau.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2022-02-18",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    },
+    {
+        "fiche_id":  "04f4c363-19b5-48ca-a84a-a1d792b14349",
+        "title":  "Indice des prix à la production industrielle, énergétique et minière (IPP) (Base 100 :  2010)",
+        "producteur":  "HCP",
+        "domaine":  "Economie et Finance",
+        "couverture":  "Maroc (National)",
+        "licence":  "Open Data Commons Open Database License (ODbL)",
+        "fraicheur":  "2026-10-30",
+        "source_catalog":  "datagovma_ckan",
+        "score_global":  62,
+        "score_pertinence":  24,
+        "score_fiabilite":  100,
+        "score_reasons":  [
+                              "Pertinence (+24): mots-clés détectés [prix, indice]",
+                              "Fiabilité (+40): domaine officiel/institutionnel (data.gov.ma)",
+                              "Fiabilité (+30): format structuré exploitable (XLSX)",
+                              "Fraîcheur (+30): donnée récente (2026 \u003e= 2023)"
+                          ],
+        "distributions":  [
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/04f4c363-19b5-48ca-a84a-a1d792b14349/resource/2614b2a9-7ae8-4f11-bf85-13870c64ea1d/download/i_i1418_data.xlsx",
+                                  "distribution_id":  "2614b2a9-7ae8-4f11-bf85-13870c64ea1d",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1418_data.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              },
+                              {
+                                  "http_status":  200,
+                                  "url":  "https://data.gov.ma/data/dataset/04f4c363-19b5-48ca-a84a-a1d792b14349/resource/afca271f-512b-4d5e-a55b-ad2040b1dafd/download/i_i1418_metadata.xlsx",
+                                  "distribution_id":  "afca271f-512b-4d5e-a55b-ad2040b1dafd",
+                                  "format":  "XLSX",
+                                  "name":  "I_I1418_metadata.xlsx",
+                                  "accessibility_reason":  "HTTP 200 OK",
+                                  "version":  "2026-10-30",
+                                  "accessible":  true
+                              }
+                          ],
+        "validation_status":  "PENDING_HUMAN_VALIDATION",
+        "validated_by":  null,
+        "validated_at_utc":  null,
+        "rejection_reason":  null,
+        "discovered_at_utc":  "2026-12-30T19:00:11Z",
+        "run_id":  "20261230-190011Z"
+    }
+]

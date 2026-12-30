@@ -1,0 +1,96 @@
+﻿[
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=prix\u0026rows=25",
+        "results_count":  25,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "prix"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=marches\u0026rows=25",
+        "results_count":  3,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "marches"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=economie\u0026rows=25",
+        "results_count":  25,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "economie"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=commerce\u0026rows=25",
+        "results_count":  25,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "commerce"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=agriculture\u0026rows=25",
+        "results_count":  16,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "agriculture"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=energie\u0026rows=25",
+        "results_count":  5,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "energie"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=inflation\u0026rows=25",
+        "results_count":  3,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "inflation"
+    },
+    {
+        "status":  "OK",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "endpoint":  "https://data.gov.ma/data/api/3/action/package_search?q=finances\u0026rows=25",
+        "results_count":  25,
+        "catalog_id":  "datagovma_ckan",
+        "query":  "finances"
+    },
+    {
+        "status":  "ERROR",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "error":  "Le serveur distant a retourné une erreur : (404) Introuvable.",
+        "endpoint":  "https://api.worldbank.org/v2/country/MAR/indicator/=json\u0026per_page=5",
+        "catalog_id":  "worldbank_mar_api",
+        "query":  "FP.CPI.TOTL.ZG"
+    },
+    {
+        "status":  "ERROR",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "error":  "Le serveur distant a retourné une erreur : (404) Introuvable.",
+        "endpoint":  "https://api.worldbank.org/v2/country/MAR/indicator/=json\u0026per_page=5",
+        "catalog_id":  "worldbank_mar_api",
+        "query":  "NY.GDP.MKTP.CD"
+    },
+    {
+        "status":  "ERROR",
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "error":  "Le serveur distant a retourné une erreur : (404) Introuvable.",
+        "endpoint":  "https://api.worldbank.org/v2/country/MAR/indicator/=json\u0026per_page=5",
+        "catalog_id":  "worldbank_mar_api",
+        "query":  "NE.TRD.GNFS.ZS"
+    },
+    {
+        "checked_at_utc":  "2026-12-30T19:00:11Z",
+        "status":  "SKIPPED",
+        "reason":  "Catalogue désactivé dans la configuration",
+        "catalog_id":  "hcp_rss_or_catalog"
+    }
+]

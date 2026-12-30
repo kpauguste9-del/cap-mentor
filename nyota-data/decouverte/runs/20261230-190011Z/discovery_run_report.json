@@ -1,0 +1,1780 @@
+﻿{
+    "run_id":  "20261230-190011Z",
+    "inaccessible_explained":  [
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/0a8f82c7-c5f1-435f-b07e-2f054552dbb3/resource/0bc731dd-2040-42cf-896a-5bc21e3e229e/download/statistiques-economiques-et-financieres-au-maroc-secteur-reel-mef-2015.xls",
+                                       "fiche_title":  "Statistiques économiques et financières par secteur",
+                                       "http_status":  null
+                                   },
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/6cc79933-1720-43d1-b498-d04694ac1a03/resource/4e1c7288-bb89-4784-9518-f64b800eceef/download/telecommunications-2012-mef.xls",
+                                       "fiche_title":  "Télécommunications",
+                                       "http_status":  null
+                                   },
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/62bc41a4-e575-48d0-8783-499965eb26a7/download/industrie-transformation-2012-mef.xls",
+                                       "fiche_title":  "Activités sectorielles-Industries de transformation",
+                                       "http_status":  null
+                                   },
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/08c44f2e-c9a8-41ab-8c19-a9c421013d87/download/sectoriel-industries-transformation-mef-2014.xls",
+                                       "fiche_title":  "Activités sectorielles-Industries de transformation",
+                                       "http_status":  null
+                                   },
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/a6d9a024-ee7e-4128-940e-9d15591ee7a2/resource/69f24d44-e483-4c7c-ba41-6c5ced54e6ac/download/indicateurs-industrie-de-transformation-mef-2011.xls",
+                                       "fiche_title":  "Industrie de transformation 2011",
+                                       "http_status":  null
+                                   },
+                                   {
+                                       "reason":  "Erreur réseau/timeout : Le nom distant n\u0027a pas pu être résolu: \u0027datagovma.webhi.net\u0027",
+                                       "url":  "http://datagovma.webhi.net/data/fr/dataset/e6d7c260-dac1-47cc-b1c3-c01c57299ac7/resource/8e3aa7ae-93b2-4cc1-924a-cfaa3ed16195/download/livrable-sous-commission-juridique-vf.pdf",
+                                       "fiche_title":  "Rapport sur le cadre juridique des documents commerciaux sur support électronique",
+                                       "http_status":  null
+                                   }
+                               ],
+    "auto_validate":  false,
+    "config_version":  "1.0.0",
+    "duplicates_explained":  [
+                                 {
+                                     "fiche_id":  "7582f4fb-f157-414b-814a-4c1b474b8d87",
+                                     "url":  "https://data.gov.ma/data/dataset/7582f4fb-f157-414b-814a-4c1b474b8d87/resource/bd692621-d8ba-4463-8d43-e66c3313ae59/download/i_i4166_data.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7582f4fb-f157-414b-814a-4c1b474b8d87",
+                                     "url":  "https://data.gov.ma/data/dataset/7582f4fb-f157-414b-814a-4c1b474b8d87/resource/28d58149-01a1-4aaa-8886-e74ebe91d072/download/i_i4166_metadata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "130f6b55-586d-441d-b36e-7b598cf7d97d",
+                                     "url":  "https://data.gov.ma/data/dataset/130f6b55-586d-441d-b36e-7b598cf7d97d/resource/9bb854cc-f2c2-4839-8738-63eda65f08f0/download/i_i3981_data.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "130f6b55-586d-441d-b36e-7b598cf7d97d",
+                                     "url":  "https://data.gov.ma/data/dataset/130f6b55-586d-441d-b36e-7b598cf7d97d/resource/8641c2d7-3c5e-44c7-96d2-561f67e500aa/download/i_i3981_metadata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "efcda181-243f-43ad-bbd5-1fece71822e0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/efcda181-243f-43ad-bbd5-1fece71822e0/resource/ab8960c5-61e4-4b53-ab4c-95c4589598c2/download/pib-au-prix-courant-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/7367b600-15b3-4147-981a-98ad23540252/download/marche-monetaire-et-boursier-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/969e781d-ff79-442b-a401-4a18a707bea1/download/960-marche-boursier-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "e683644d-149e-4fa5-b0ca-37ad20761d88",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/e683644d-149e-4fa5-b0ca-37ad20761d88/resource/a249f19c-d068-479c-911c-ac4829db06b3/download/evolution-par-marche-nuitees-realisees-etablissements-hebergement-touristique.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "549632b1-8d5c-446f-b828-5f3dc49dec06",
+                                     "url":  "https://data.gov.ma/data/dataset/549632b1-8d5c-446f-b828-5f3dc49dec06/resource/2717f51d-3f5e-43df-8460-9573b7635510/download/11-creancessurleconomie-dec-2001-sept-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "549632b1-8d5c-446f-b828-5f3dc49dec06",
+                                     "url":  "https://data.gov.ma/data/dataset/549632b1-8d5c-446f-b828-5f3dc49dec06/resource/5f775f71-b46d-4430-974c-45c7cc925af7/download/creancessurleconomie_aout-2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0ab5b96c-6835-4b72-9bea-2e01acc58483",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0ab5b96c-6835-4b72-9bea-2e01acc58483/resource/f8dbf80e-872d-489f-9a4a-6d073e1c90fc/download/finances-publiques-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0ab5b96c-6835-4b72-9bea-2e01acc58483",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0ab5b96c-6835-4b72-9bea-2e01acc58483/resource/bd7ee6ca-a1de-47f6-8d86-8f7723c585d3/download/finances-publiques-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0f26a924-f833-4294-8ed6-519e2ba00716",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0f26a924-f833-4294-8ed6-519e2ba00716/resource/78bf5324-31fe-4249-8e6d-70dd378e80b4/download/indicateurs-btp-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b0ebcd9f-983c-436c-8785-7902f1123a58",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b0ebcd9f-983c-436c-8785-7902f1123a58/resource/783ce4b0-0f63-46d4-a593-1f517d9c5856/download/agriculture-et-peche-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7df05f5f-a7bb-43db-9d43-6ea7b0461cc1",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/7df05f5f-a7bb-43db-9d43-6ea7b0461cc1/resource/b2a15737-c3ed-4e81-906a-a1684b3023bd/download/indicateurs-sur-l-environnement-international-mef-maj-16-mai-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "35d23742-26a5-42ac-b9e1-41e7a0f9ae4f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/35d23742-26a5-42ac-b9e1-41e7a0f9ae4f/resource/6dab86cc-8cb3-4e22-8629-a024e8ed1b76/download/emploi-activites-taches-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0667a7a6-fa24-44e6-847d-e95c42da42c8",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0667a7a6-fa24-44e6-847d-e95c42da42c8/resource/1da4fe39-891d-4574-a52a-cbe1aca6247b/download/indicateurs-assurances-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "e0e62e95-7095-4cbb-9a8a-928e379f3f1a",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/e0e62e95-7095-4cbb-9a8a-928e379f3f1a/resource/4c999a49-667a-4ce7-acab-828a670ba154/download/dette-publique-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/7367b600-15b3-4147-981a-98ad23540252/download/marche-monetaire-et-boursier-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/969e781d-ff79-442b-a401-4a18a707bea1/download/960-marche-boursier-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cad1f05a-c115-4784-99e4-39195c1b3255",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cad1f05a-c115-4784-99e4-39195c1b3255/resource/8725bab4-0685-405d-8e49-923bc0b9db62/download/mines-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cad1f05a-c115-4784-99e4-39195c1b3255",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cad1f05a-c115-4784-99e4-39195c1b3255/resource/69e692de-6ddf-4bc4-ab88-0190cc1d8e9b/download/sectoriel-mines-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b60e53f7-9e8d-4b08-b33d-d0efd03c72d0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b60e53f7-9e8d-4b08-b33d-d0efd03c72d0/resource/e51dba97-0f53-4329-9e96-1abc85fac879/download/repartition-des-depenses-du-budget-general-par-region-2010-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "d3abca8b-dcab-48a0-aca5-396e0e4161dd",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/d3abca8b-dcab-48a0-aca5-396e0e4161dd/resource/59826e7c-0f17-4f90-9b7a-f3699bbd6aa2/download/indicateurs-telecom-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/687c1eaa-effd-43da-9abd-18c6c7562ada/download/energie-et-eau-2012-mef-1.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/ecd09913-94b6-49b0-9de1-895d767b70da/download/sectoriel-energie-eau-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "15d4322e-0579-4f05-aa7e-ee8d645c141a",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/15d4322e-0579-4f05-aa7e-ee8d645c141a/resource/c225be74-70c2-4abc-8bae-e65033508f11/download/indicateurs-transport-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "c4d9b436-87d0-44d9-80cd-0e94d32d55f1",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/c4d9b436-87d0-44d9-80cd-0e94d32d55f1/resource/9c189455-cdeb-485b-8b1e-acceda0baaec/download/indicateurs-energie-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "4fa9f08c-2778-4546-9806-ec3f62debf8b",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/4fa9f08c-2778-4546-9806-ec3f62debf8b/resource/824ab1dc-8bb6-4206-bbb4-39ef07399de7/download/comptes-nationaux-pib-en-volume-et-contribution-a-la-croissance-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b793ceba-6084-4421-8663-3c35865eaf34",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b793ceba-6084-4421-8663-3c35865eaf34/resource/337535fc-ddfb-47ee-b788-1735f1d92c4e/download/indicateurs-tourisme-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "f0db6977-908e-4087-ad84-1052fda9e066",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/f0db6977-908e-4087-ad84-1052fda9e066/resource/9520b66a-c57e-4211-862d-0c8e3beb42f1/download/depf-stat-mef-2013.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "56a01e8e-90e7-4eb1-8afd-ec8d5283f32f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/56a01e8e-90e7-4eb1-8afd-ec8d5283f32f/resource/6a901a75-28ce-4d87-bad7-cf79fef78e56/download/inflation-et-cours-internationaux-2013-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "56a01e8e-90e7-4eb1-8afd-ec8d5283f32f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/56a01e8e-90e7-4eb1-8afd-ec8d5283f32f/resource/2775e105-fb05-4972-890b-2d82b3c7db25/download/env-international-inflation-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "c1defeb5-c9bf-485b-aa28-306195de4b9b",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/c1defeb5-c9bf-485b-aa28-306195de4b9b/resource/c64aadc7-b399-4832-a9cd-808f01b0600c/download/echanges-exterieurs-et-balance-des-paiements-2013-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "c1defeb5-c9bf-485b-aa28-306195de4b9b",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/c1defeb5-c9bf-485b-aa28-306195de4b9b/resource/2bc9171d-8484-4d19-9fcb-cfe3383ba45c/download/env-international-echanges-exterieurs-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "efcda181-243f-43ad-bbd5-1fece71822e0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/efcda181-243f-43ad-bbd5-1fece71822e0/resource/ab8960c5-61e4-4b53-ab4c-95c4589598c2/download/pib-au-prix-courant-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8ed790ae-6088-415a-af64-038254f06816",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/8ed790ae-6088-415a-af64-038254f06816/resource/ca1b56c4-8e7f-42d9-b506-4efe5266eb51/download/-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8ed790ae-6088-415a-af64-038254f06816",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/8ed790ae-6088-415a-af64-038254f06816/resource/5a0c83d1-3115-4d58-8316-3db747b60d51/download/-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8ed790ae-6088-415a-af64-038254f06816",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/8ed790ae-6088-415a-af64-038254f06816/resource/5eb3e5d9-dfbb-41af-9f40-e36feac25d05/download/-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b564a95b-3461-478e-b0cb-1a0108c59b4d",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b564a95b-3461-478e-b0cb-1a0108c59b4d/resource/46b12f17-314c-4816-bd34-01098d79bd56/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "79490f0b-11ad-4692-933b-cbd3eeb1c56f",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/79490f0b-11ad-4692-933b-cbd3eeb1c56f/resource/0c9f12c7-f1a2-4345-88a4-ab9f8c77f54c/download/-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "79490f0b-11ad-4692-933b-cbd3eeb1c56f",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/79490f0b-11ad-4692-933b-cbd3eeb1c56f/resource/f4dd2725-6690-4c40-b786-2d1f2f94e4cd/download/-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "79490f0b-11ad-4692-933b-cbd3eeb1c56f",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/79490f0b-11ad-4692-933b-cbd3eeb1c56f/resource/1cea1e24-9d98-45df-933a-ac4cbb375ecd/download/-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "3d61b176-bb9b-49d7-8707-464058275ab3",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/3d61b176-bb9b-49d7-8707-464058275ab3/resource/4287cfcc-672c-441b-b7c5-161c66e080a7/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7b116913-383e-4b4f-9546-50ae07c70c57",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/7b116913-383e-4b4f-9546-50ae07c70c57/resource/2c9ff34b-5b87-40bc-9def-60502c47b5e7/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "10523db3-bc2d-49e7-bd5f-ab6a7b942391",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/10523db3-bc2d-49e7-bd5f-ab6a7b942391/resource/1e19d04b-3abe-43c8-b4f4-a3b6661ea958/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "81915597-77ff-410c-bdbd-0e70afde23b7",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/81915597-77ff-410c-bdbd-0e70afde23b7/resource/7d21f672-ea9d-42eb-98a7-31e1919d279a/download/-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "81915597-77ff-410c-bdbd-0e70afde23b7",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/81915597-77ff-410c-bdbd-0e70afde23b7/resource/0216ffbc-d7a8-40fb-9b3c-d3a72dca4337/download/-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "81915597-77ff-410c-bdbd-0e70afde23b7",
+                                     "url":  "https://data.gov.ma/data/ar/dataset/81915597-77ff-410c-bdbd-0e70afde23b7/resource/ee11c9eb-0ab3-423e-8c07-d49329fb1f6e/download/-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "9afa0bb4-9864-4484-8b75-65a6b7f7036e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/9afa0bb4-9864-4484-8b75-65a6b7f7036e/resource/5b1af1a5-d1f2-45ea-bd9c-9924e87bf239/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "20a6ac0a-bade-4752-94fd-7ceedc5b0ff6",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/20a6ac0a-bade-4752-94fd-7ceedc5b0ff6/resource/a177acff-95b8-4e95-bef3-5d33afd0cc6e/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8e0d63ce-b16c-4857-91ec-207ca34d78d5",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8e0d63ce-b16c-4857-91ec-207ca34d78d5/resource/012e0e77-67a6-4188-b5e2-31b5a6e0ee7e/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5d1cc4ca-b033-43d1-941e-b2b9731b8004",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5d1cc4ca-b033-43d1-941e-b2b9731b8004/resource/43d4b5f0-761b-4989-a710-d5f69fe1b734/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "f6b4fc34-af87-408d-9d7b-584e067f6696",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/f6b4fc34-af87-408d-9d7b-584e067f6696/resource/e86ebeed-654a-4815-8cb6-a153a14da8c4/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "99206ac5-b219-41bd-93d8-28018092eddf",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/99206ac5-b219-41bd-93d8-28018092eddf/resource/0883cf42-5647-4ae9-8605-819c69e3f6cd/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7d822e7c-6574-4f2d-a5fa-a332c775ee4d",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/7d822e7c-6574-4f2d-a5fa-a332c775ee4d/resource/132e912b-1a07-49ff-aed1-85de7b2ed209/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "41674953-10fc-4dd1-b545-68a69903f2f4",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/41674953-10fc-4dd1-b545-68a69903f2f4/resource/88ce34b2-9d2c-4831-9aca-fffca38cf7d1/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "54969e13-ecab-472f-9315-170316557da3",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/54969e13-ecab-472f-9315-170316557da3/resource/dc5eb297-ad62-4490-868d-6314000cea71/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "db00baff-04b5-4978-9ae9-a34d3707bc47",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/db00baff-04b5-4978-9ae9-a34d3707bc47/resource/e64d673e-87ea-43ce-9530-058cb4910ed6/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5bc0acbd-e6b4-48e5-be00-9e94a6e784da",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5bc0acbd-e6b4-48e5-be00-9e94a6e784da/resource/43da8655-f491-4d4c-af28-ae2a6c3269dc/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c799483-ab51-4a82-98ef-66dc7907d082",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c799483-ab51-4a82-98ef-66dc7907d082/resource/c1d23d45-4935-4f6b-aeda-181651646f89/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5decf412-b334-42ab-8b05-404bb7ab3369",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5decf412-b334-42ab-8b05-404bb7ab3369/resource/a5d2917e-bcce-4bc0-8051-0954f5424a15/download/-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b0ebcd9f-983c-436c-8785-7902f1123a58",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b0ebcd9f-983c-436c-8785-7902f1123a58/resource/783ce4b0-0f63-46d4-a593-1f517d9c5856/download/agriculture-et-peche-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6b165762-632d-40ff-a8da-66eec0bcba79",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6b165762-632d-40ff-a8da-66eec0bcba79/resource/c48a2803-52e4-4fde-890f-0f30cf5ad7ae/download/indicateurs-agricultures-et-peches-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6b165762-632d-40ff-a8da-66eec0bcba79",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6b165762-632d-40ff-a8da-66eec0bcba79/resource/f95f35fc-b6f4-405d-ad69-05e16ebd5aa3/download/sectoriel-agriculture-peche-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "40bd7745-124d-498e-bbf2-1281d26a4705",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/40bd7745-124d-498e-bbf2-1281d26a4705/resource/bd602705-8c7e-40f2-9a03-d306eb177c82/download/indicateurs-sectoriels-agriculture-peche.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "81c88230-2322-4c72-82f9-e0b369829ead",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/81c88230-2322-4c72-82f9-e0b369829ead/resource/102aec33-94b8-4161-b451-5b93a762ec52/download/20230714-cheptel-2010-2021.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "fb340a2e-7a78-4880-a7ff-d3eab72a4a60",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/fb340a2e-7a78-4880-a7ff-d3eab72a4a60/resource/8c15d785-b1e6-4f11-acf9-958d34877529/download/20230714-production-vegetale-2010-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "165bad3e-1f4a-4ef8-872e-645efc204330",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/165bad3e-1f4a-4ef8-872e-645efc204330/resource/a072485a-45bf-4e77-b891-afe6707af1f3/download/panorama-region-marrakech-safi.pdf",
+                                     "reason":  "Doublon intra-run : déjà découvert via datagovma_ckan:commerce"
+                                 },
+                                 {
+                                     "fiche_id":  "88d28afd-bf15-4c0e-a97e-25c050f6f256",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/88d28afd-bf15-4c0e-a97e-25c050f6f256/resource/9f82d649-ddd9-4f7e-8a09-70122c2ca1eb/download/barrage_souss_massa.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0aff0dd1-3c7e-4e14-9cbf-18782902a6e4",
+                                     "url":  "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/cb8d1d96-b3b6-4141-a8b5-c42e14a38304/download/data_barrages_tensift_nov_2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0aff0dd1-3c7e-4e14-9cbf-18782902a6e4",
+                                     "url":  "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/aae7d44c-6170-45cf-a21a-9a6fde498c3a/download/data_barrages_tensift_oct_2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0aff0dd1-3c7e-4e14-9cbf-18782902a6e4",
+                                     "url":  "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/57580e59-8b9c-4bde-bf9f-2a25107bbf6e/download/data_barrages_tensift_sept_2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0aff0dd1-3c7e-4e14-9cbf-18782902a6e4",
+                                     "url":  "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/0b69e96f-6c95-40ff-8c91-3721984b2613/download/data_barrages_tensift_aout_2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/dd813b06-8c31-4874-9f42-a75e2d8c9115/download/pj.-talaint-37591-_-talaint-2007.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/cfc351ce-b1a7-4887-ae71-a3272b7911da/download/pj.-talaint-37591-_-talaint-2008.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/d67421e8-642c-491d-8deb-d0bde6b0da69/download/pj.-talaint-37591-_-talaint-2009.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/c364dfc6-f1f0-444f-9040-dc143f0897ba/download/pj.-talaint-37591-_-talaint-2010.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/43cff503-d261-47c7-b333-bbeccfbad490/download/pj.-talaint-37591-_-talaint-2011.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/9f6f8d89-0ad8-448f-ba32-214a69bd41ef/download/pj.-talaint-37591-_-talaint-2012.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/2b60f810-a09a-4917-be2a-fd1834a2a72b/download/pj.-talaint-37591-_-talaint-2013.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/8818d0cd-0793-460a-8961-6e025c3d860c/download/pj.-talaint-37591-_-talaint-2014.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/ba8e8e43-cd00-4db5-b06a-e0df5711cd7a/download/pj.-talaint-37591-_-talaint-2015.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/8ca71132-0f15-4e9d-b42e-8876be94e550/download/pj.-talaint-37591-_-talaint-2016.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/fbbee228-9c21-4c7a-b1e5-cb633aa442e4/download/pj.-talaint-37591-_-talaint-2017.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/7ec0247b-f11b-4dab-9a83-6ae38e5a79df/download/pj.-talaint-37591-_-talaint-2018.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/1799ff48-cb70-479b-8786-73c3d7abee0f/download/pj.-talaint-37591-_-talaint-2019.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/8218b377-5b7b-4c62-b5f3-13154521a5a8/download/pj.-talaint-37591-_-talaint-2020.2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/033435b0-1098-4a65-8865-1ff12ee36ac2/download/pj.-talaint-37591-_-talaint-2021.2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/d5fe66bf-9af2-48b3-a4bc-852ba4740c84/download/pj.-talaint-37591-_-talaint-2022.2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/e05ba67b-656a-4d56-a5b6-b644f04f9e00/download/pj.-talaint-37591-_-talaint-2023.2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/1a49e85b-880a-459a-a72c-c8fa39305f93/download/pj.-talaint-37591-_-talaint-2024.2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/e35f17bf-8d78-4ccd-bf97-4db355434487/download/pj.-talaint-37591-_-sdata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "30eb7a67-ba14-4d16-a21a-58fed893b3ba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/30eb7a67-ba14-4d16-a21a-58fed893b3ba/resource/3579a297-f898-4d42-9938-2842a67bfe8f/download/pj.-talaint-37591-_-tabc.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/2b9d7db3-7295-482f-8733-e4bec0649d02/download/pj-ait-melloul-6235-_-aitmelloul-2011.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/6069996b-0503-4d4c-b220-62061fb140f5/download/pj-ait-melloul-6235-_-aitmelloul-2012.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/85f252a1-4cbd-4f96-bc4c-4e2e766df7a4/download/pj-ait-melloul-6235-_-aitmelloul-2013.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/b367af84-259c-4dcf-b59a-a22b0ae59b24/download/pj-ait-melloul-6235-_-aitmelloul-2014.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/7d7f13aa-89a9-414d-ae40-3086cb2b4498/download/pj-ait-melloul-6235-_-aitmelloul-2016-2017.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/972b7f4a-243a-44ac-b8d7-0684977be279/download/pj-ait-melloul-6235-_-aitmelloul-2018-2019.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/b374632c-f244-4be5-b810-3213fd7ee19c/download/pj-ait-melloul-6235-_-aitmelloul-2019-2020.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/96e0e4d3-1239-4f79-9f6d-840dbe0f394d/download/pj-ait-melloul-6235-_-aitmelloul-2020-2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/fdb2f037-f6e3-41d1-a12e-0a81442a91ef/download/pj-ait-melloul-6235-_-aitmelloul-2021-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/3778527f-8afa-4232-a78b-76ca91f0e7f3/download/pj-ait-melloul-6235-_-aitmelloul-2022-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/6e17d9cb-c30b-4637-a149-c9d12b7c28f2/download/pj-ait-melloul-6235-_-aitmelloul-2023-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/b836d5c9-790a-4f9c-94c3-d4b7744078fd/download/pj-ait-melloul-6235-_-aitmelloul-2024-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/2ead31c8-c0bb-49e5-a1f4-371dd8e396bb/download/pj-ait-melloul-6235-_-aitmelloulm-2015.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/2f3f3f15-4c13-48aa-ab08-e9084fb56473/download/pj-ait-melloul-6235-_-precip.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/eaa53ee5-15ce-4d49-aeac-eae4ca7127ff/download/pj-ait-melloul-6235-_-sdata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2ef881b4-6a4e-4ce9-9989-73cf8a00800e",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2ef881b4-6a4e-4ce9-9989-73cf8a00800e/resource/2e4b212e-3cfa-427c-81bd-44b4419390ad/download/pj-ait-melloul-6235-_-tabc.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/4f664279-9b84-49b6-9cd8-e802db8f5856/download/debits-moyens-journaliers_talaint-_-1993-1994.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/d13c32fc-9d60-4aed-ad48-379c7aef0272/download/debits-moyens-journaliers_talaint-_-1998-1999.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/d4f1d0b2-7636-4886-ab0e-fde659c29dd2/download/debits-moyens-journaliers_talaint-_-2003-2004.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/1c814761-5fef-4c6b-9414-17fa6117121d/download/debits-moyens-journaliers_talaint-_-2008-2009.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/e609defd-a1e8-46b3-9786-d188ef34100b/download/debits-moyens-journaliers_talaint-_-2019-2020.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/fbc87ff0-0559-48a8-a96b-5792d8877b33/download/debits-moyens-journaliers_talaint-_-1994-1995.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/61716876-d025-4bca-b8df-65f769f2fe9a/download/debits-moyens-journaliers_talaint-_-1999-2000.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/da38a264-1f9f-409c-b6e5-14c947685a29/download/debits-moyens-journaliers_talaint-_-2004-2005.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/387e468f-5d2d-4997-be80-33bd1ee81958/download/debits-moyens-journaliers_talaint-_-2009-2010.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/e04f3082-1eef-4397-8681-e065c1338873/download/debits-moyens-journaliers_talaint-_-2020-2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/1400e0ca-38f5-428b-b556-6ebe3440b363/download/debits-moyens-journaliers_talaint-_-1995-1996.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/0249ed50-a7f3-49fa-abd8-efcb0b587987/download/debits-moyens-journaliers_talaint-_-2000-2001.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/242be9fc-a289-4b11-8a1b-8e63de66c82b/download/debits-moyens-journaliers_talaint-_-2005-2006.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/f489f7cb-bf83-4611-8ee9-7439d7723aa4/download/debits-moyens-journaliers_talaint-_-2005-2006.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/c0e7cabd-a222-443b-aba7-46bffe73898b/download/debits-moyens-journaliers_talaint-_-2015-2016.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/1154f0bc-f4b6-4ca8-8cf0-6064c0557332/download/debits-moyens-journaliers_talaint-_-2021-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/b1bf2bfd-1447-47cc-bab6-59b11f7f7510/download/debits-moyens-journaliers_talaint-_-1996-1997.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/4f99f799-2099-4282-9971-2b6e9844984e/download/debits-moyens-journaliers_talaint-_-2001-2002.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/ee10acd1-adf7-4e6e-800d-004c0d48b2b0/download/debits-moyens-journaliers_talaint-_-2006-2007.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/00c08263-29e7-4497-b315-ba91a449369a/download/debits-moyens-journaliers_talaint-_-2016-2017.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/86cf144b-8164-4ea0-8d42-b99358a6c91e/download/debits-moyens-journaliers_talaint-_-2022-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/915b7532-b143-4976-b650-b47e73d002e5/download/debits-moyens-journaliers_talaint-_-1997-1998.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/44e31f2f-6fb1-4612-919f-9b27b02e48ff/download/debits-moyens-journaliers_talaint-_-2002-2003.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/ef3b3cb5-ec98-4ca1-9b6a-f07cbcceb3c2/download/debits-moyens-journaliers_talaint-_-2007-2008.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/e3eb0e5d-a075-4e37-9b2c-84b35c6d9571/download/debits-moyens-journaliers_talaint-_-2017-2018.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "5c355f1f-665d-4699-ada3-1af66a4fcb48",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/5c355f1f-665d-4699-ada3-1af66a4fcb48/resource/a22ca986-2e53-4682-b850-8fdcbc69933e/download/debits-moyens-journaliers_talaint-_-2023-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/bf0fe4ed-77d5-4618-82f4-e1f9a9ae1f8f/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1986.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/b95fd9a7-81ac-49f7-8580-3f1115d2a776/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1987.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/e108b908-bdc0-4596-870f-924cd2986b8f/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1988.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/3eb9a7f8-ea23-4994-beab-1554942f75df/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1989.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/2e719ca6-ffa3-4734-81aa-9801b1b9ceca/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1990.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/a43b3e3a-cfe2-4c7d-90ae-317561ae62c7/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1991.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/b3556dd1-7984-48cd-895f-7e81984291fa/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1992.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/56898b6a-241b-4dbe-832d-5cbd8bb7b796/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1993.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/77dbb0b7-da1e-4d20-8c14-365ca6f0cc7e/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1994.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/0f7f7ec2-e23b-47e6-86a7-52385a2f1bbd/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1995.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/4f25abad-974d-410a-90b6-75c66300ae0f/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1996.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/38784422-7566-4064-8199-813a032e4fef/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1997.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/4568a34f-71f9-41f0-9e4f-6323e81ab194/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1998.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/300fa879-782c-4531-86f8-224c1d8df40d/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-1999.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/640b6e23-9506-4fbf-a0c6-cebe9e91c304/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2000.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/c455a77b-ccfc-4dd1-898b-4007b4c00b86/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2001.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/b054b1a5-2dd1-4c55-8e12-aaa970a7cc41/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2002.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/54f9b688-f1c1-4abd-ab67-ef9ce00601c4/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2003.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/acf5a8f5-9724-464e-a4c2-eafd6da79d5c/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2004.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/f0ef8046-f204-4e58-a0e9-75e9029b3a95/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2005.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/0a1ba2ae-4da6-48e3-9044-7063478ed10d/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2006.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/298831ed-2173-4758-a929-5c292a824fe9/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2007.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/3fa9a20b-126e-4ff5-beca-075b0c067ad0/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2008.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/d22ef476-be0f-4c05-a4ac-20f82d266f39/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2009.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/3750f0cf-1003-4025-838c-13249599fe7d/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2010.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/87a0323d-5c42-45fe-ab15-b028cc1b96d2/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2011.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/79f79ff6-8593-4f9a-a18e-0d5aea08f8a6/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2012.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/3d264c18-5354-4fac-83fe-0f1f88848d1a/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2013.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/9454e9f3-4e2c-4ae1-9c81-6d9746d9b2f0/download/pj.abhsmd-_agadir-70131-_-abhsmd-ex-drh-agadir-2014.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/8243cc16-35e8-4df4-afc2-d8540fd1692d/download/pj.abhsmd-_agadir-70131-_-abhsm-2015-2016.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/6e20cd21-734c-4ee6-b786-f95b2ce867c0/download/pj.abhsmd-_agadir-70131-_-abhsm-2016-2017.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/93ac4fb0-f899-44f9-9add-30b076289c9e/download/pj.abhsmd-_agadir-70131-_-abhsm-2017-2018-.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/d7bde04a-a79d-4622-bfc3-be6277ecce84/download/pj.abhsmd-_agadir-70131-_-abhsm-2018-2019.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/122f5382-a370-4b44-a86a-c4f15e1e503d/download/pj.abhsmd-_agadir-70131-_-abhsm-2019-2020.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/feba0c05-c72e-45f0-bd49-a11cb3948623/download/pj.abhsmd-_agadir-70131-_-abhsm-2020-2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/26843759-bf20-42e1-b298-03ba6928603d/download/pj.abhsmd-_agadir-70131-_-abhsm-2021-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/75430683-f485-4d2b-a574-048176a4257d/download/pj.abhsmd-_agadir-70131-_-abhsm-2022-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/d7835ab9-808c-447b-9dc5-a0b4482bdb50/download/pj.abhsmd-_agadir-70131-_-abhsm-2023-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/244337f9-7d3c-4aca-8142-02a7c7bb1295/download/pj.abhsmd-_agadir-70131-_-abhsm-2024-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/136412aa-a7f6-4207-867f-5bb69c3907f4/download/pj.abhsmd-_agadir-70131-_-precip.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/8f5f3249-b932-4234-9d1f-b3f849d90c92/download/pj.abhsmd-_agadir-70131-_-sdata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2793f113-8435-4829-95ec-c29389bbf007",
+                                     "url":  "https://data.gov.ma/data/dataset/2793f113-8435-4829-95ec-c29389bbf007/resource/7aa5c18e-72da-4481-a706-c787b2367146/download/pj.abhsmd-_agadir-70131-_-tabc.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/578f7e30-b81b-4dbf-b9df-734de35afb2a/download/debits-moyens-journaliers_ait-melloul-_-1970-1971.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/53639a63-6c02-4b37-a500-ae4f204854e5/download/debits-moyens-journaliers_ait-melloul-_-1971-1972.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/0af40886-eb21-4157-a76f-6f8dc52e5124/download/debits-moyens-journaliers_ait-melloul-_-1972-1973.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/7d8b5632-f397-4c57-9d0b-0633817206f3/download/debits-moyens-journaliers_ait-melloul-_-1973-1974.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/a495ea64-d52f-4d68-b989-7d4782de7b6f/download/debits-moyens-journaliers_ait-melloul-_-1974-1975.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/ac52a69b-d8ec-4020-badb-76344f8c46dc/download/debits-moyens-journaliers_ait-melloul-_-1975-1976.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/936e3ab3-ce97-4a6f-8a44-69537693f628/download/debits-moyens-journaliers_ait-melloul-_-1976-1977.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/b4fb6003-0829-4497-8720-77f413a6b684/download/debits-moyens-journaliers_ait-melloul-_-1977-1978.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/2ae48edd-b970-441a-adf7-b00206046bc6/download/debits-moyens-journaliers_ait-melloul-_-1978-1979.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/a452c641-110d-4b8a-a99c-4a548b146e59/download/debits-moyens-journaliers_ait-melloul-_-1979-1980.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/df3b629e-dcbf-4c15-a7ff-7fb52751012c/download/debits-moyens-journaliers_ait-melloul-_-1980-1981.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/4ba6f430-120c-458c-991d-953db5d33a66/download/debits-moyens-journaliers_ait-melloul-_-1981-1982.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/27a9b25d-94dc-49ce-a84f-6beb2febfea9/download/debits-moyens-journaliers_ait-melloul-_-1982-1983.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/4d7655b3-a4eb-4db0-9a16-d6c75a0efdb6/download/debits-moyens-journaliers_ait-melloul-_-1983-1984.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/c8ad97eb-2a5e-4236-8d0e-50c499f63dd1/download/debits-moyens-journaliers_ait-melloul-_-1984-1985.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/8a673c7d-fe0f-46dc-b74c-af3a0d7c794c/download/debits-moyens-journaliers_ait-melloul-_-1985-1986.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/68f241ae-354f-49cb-9699-b60d16b53b41/download/debits-moyens-journaliers_ait-melloul-_-1986-1987.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/8d75e83f-5a5a-4f1c-b0ee-af3e48bdf20a/download/debits-moyens-journaliers_ait-melloul-_-1987-1988.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/5224fd16-3872-4fd0-8782-e04e55cfb7d5/download/debits-moyens-journaliers_ait-melloul-_-1988-1989.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/e049812f-a7c6-4e11-b0b5-369ee773d4ef/download/debits-moyens-journaliers_ait-melloul-_-1989-1990.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/92b63498-e135-4cc7-80d1-9b30123da1e0/download/debits-moyens-journaliers_ait-melloul-_-1990-1991.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/4bbf384d-2583-482d-8337-9b7e4be503bd/download/debits-moyens-journaliers_ait-melloul-_-1991-1992.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/860501e8-c794-43d1-809a-fc20d0f28dc1/download/debits-moyens-journaliers_ait-melloul-_-1992-1993.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/3ce0bc3c-70d3-4612-a4c3-f0638c3e83e1/download/debits-moyens-journaliers_ait-melloul-_-1993-1994.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/6565b50d-da87-4dff-8523-9e394da2f8bf/download/debits-moyens-journaliers_ait-melloul-_-1994-1995.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/9b503acf-21b3-4c11-ba58-562d4f16aac9/download/debits-moyens-journaliers_ait-melloul-_-1995-1996.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/40fe61af-9fc7-4d15-a31d-6a9043d912a6/download/debits-moyens-journaliers_ait-melloul-_-1996-1997.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/2b5902da-625b-48d4-b0b1-c7e83878fd03/download/debits-moyens-journaliers_ait-melloul-_-1997-1998.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/e7dda129-f6bd-4203-9c0d-82ce7f85c3d1/download/debits-moyens-journaliers_ait-melloul-_-1998-1999.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/6d89bc4e-8161-4703-8dc6-6068943d721d/download/debits-moyens-journaliers_ait-melloul-_-1999-2000.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/cfe0bd48-4a63-4e46-86ce-c24ca9c363ea/download/debits-moyens-journaliers_ait-melloul-_-2000-2001.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/25aecbea-dd34-4aa5-8c44-c70556994309/download/debits-moyens-journaliers_ait-melloul-_-2001-2002.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/55c9c2df-523c-4cbb-913a-b077a37342af/download/debits-moyens-journaliers_ait-melloul-_-2002-2003.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/1951fd0f-9c9f-460d-8a0f-e5f581d28ccd/download/debits-moyens-journaliers_ait-melloul-_-2003-2004.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/0336e5a2-ee0b-44b1-a8f5-2e958b462ede/download/debits-moyens-journaliers_ait-melloul-_-2004-2005.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/b0db12a1-ec18-4518-99cf-f58de7752224/download/debits-moyens-journaliers_ait-melloul-_-2005-2006.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/ed68bc30-1dc3-4ad8-af83-972f1e8b95b8/download/debits-moyens-journaliers_ait-melloul-_-2006-2007.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/65351d26-f2e3-4fd3-aa90-eb01fca99749/download/debits-moyens-journaliers_ait-melloul-_-2007-2008.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/b3b6ca43-b8b9-4485-bc53-7ed743f16378/download/debits-moyens-journaliers_ait-melloul-_-2008-2009.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/e9c0b5ab-de99-4483-9167-5db2daea9d50/download/debits-moyens-journaliers_ait-melloul-_-2009-2010.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/3040674b-4918-49b7-bd5e-b57bdb531b07/download/debits-moyens-journaliers_ait-melloul-_-2010-2011.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/b69b6d3a-0446-42e3-82cb-fd15b2839a46/download/debits-moyens-journaliers_ait-melloul-_-2011-2012.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/c99db65b-b24b-46e5-8f1e-84b5108c39ea/download/debits-moyens-journaliers_ait-melloul-_-2012-2013.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/748f1969-35d5-409a-a713-00d590841e1c/download/debits-moyens-journaliers_ait-melloul-_-2013-2014.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/73c8403f-1d3b-49a6-9236-322e2f384b79/download/debits-moyens-journaliers_ait-melloul-_-2014-2015.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/ea66b4e5-741f-446a-817c-ad89997b05c7/download/debits-moyens-journaliers_ait-melloul-_-2015-2016.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/2f074f56-79a1-4307-8153-b1b9aed19a32/download/debits-moyens-journaliers_ait-melloul-_-2016-2017.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/7c3bb829-2635-4935-8488-105c914acb7e/download/debits-moyens-journaliers_ait-melloul-_-2017-2018.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/51d7d5a5-0f44-49a9-965f-4629440ff56f/download/debits-moyens-journaliers_ait-melloul-_-2018-2019.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/41e606e7-7e35-4d81-af47-de63e938a984/download/debits-moyens-journaliers_ait-melloul-_-2019-2020.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/95d9a6f1-21b2-47cc-8d98-457d6d033b1d/download/debits-moyens-journaliers_ait-melloul-_-2020-2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/1473715a-4953-4f51-b7a4-355ad04ef32a/download/debits-moyens-journaliers_ait-melloul-_-2021-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/15d66997-ef1b-4465-a8d9-62082d0e6ea3/download/debits-moyens-journaliers_ait-melloul-_-2022-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6f837115-e9d7-498f-a1d6-1ec558d874f0",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6f837115-e9d7-498f-a1d6-1ec558d874f0/resource/5ee69c81-adfa-46c5-be47-3b8a0283e219/download/debits-moyens-journaliers_ait-melloul-_-2023-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/77c90213-49e7-427d-b73c-fad305321a0a/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1967.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/3a3bc880-46d8-4cee-ab5d-1a3000b580e1/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1968.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/11604f2d-16f8-4106-b357-1295917cc889/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1969.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/57fd9825-b056-43fe-986e-ae3ac77e507b/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1970.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/906de96c-d16d-41c8-912d-a1e0d5dcdb5b/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1971.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/2d2fd455-52f9-49eb-b345-52da4d1baff3/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1972.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/ca489cab-63b1-4632-b69e-3d2d7b66d289/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1973.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/d970d14c-a10c-4fd1-a411-e408402d548d/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1974.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/75c1a422-b397-4cfb-ae08-21e16c3a7465/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1975.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/7d107d27-c036-42f9-8368-d25148be5a30/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1976.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/e00e6890-1a1f-42ec-b63d-0f526995b36e/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1977.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/aabee4fc-c426-4502-ae6e-a40690f3373e/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1978.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/ff836898-094d-4b51-a466-34d18b91340d/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1979.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/e6674efc-831e-4e25-8a09-d9113f70cde5/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1980.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/c61c0c94-a279-44e2-b62a-c155b9951884/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1981.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/6cdd2927-674a-4d0b-8348-60455cd8365c/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1982.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/bc04eeee-30f5-40bc-a3d3-1bb1f010197f/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1983.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/7c3e110b-675a-4e05-89f4-7eb08a46f467/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1984.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/94dcd5d8-f7a2-4b28-b1ed-3feef62595da/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1985.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/341d9600-25c4-4aaf-815b-36ad8bbb0232/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1986.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/247d8d91-ba1f-4cb4-86fb-37575436b72c/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1987.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/f04658ad-ecf2-41ff-b306-a466ed1771a6/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1988.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/4308d4c0-bd1a-4e4f-a59c-b749bcc02152/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1989.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/d758c6e9-292a-4e03-9f89-0ce6d7f4edfd/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1990.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/8b6af2dd-0124-4d27-91d4-9aace3a1f116/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1991.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/b69f2c8e-6b01-4a43-a9b4-ed993533300b/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1992.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/796b56c5-1975-4782-816a-ecebf86e24ef/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1993.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/79e4aa1b-80e4-4e9b-bcfd-e1f80704eec2/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1994.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/9374a0ef-574a-4263-b3a1-316dc02d5418/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1995.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/d6341bb7-18b3-4052-9448-a4a0aed200c1/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1996.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/18387471-160f-4cb6-8056-b1be16342e4f/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1997.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/4348ff66-af58-434a-8f1d-712403131737/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1998.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/97053d8d-1ae6-4080-b598-53bf74f5faad/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-1999.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/65da73da-f94e-4c2f-81c1-42c4ae6b3b05/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2000.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/13966c73-4bcf-4c81-b66c-b1857370b6ee/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2001.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/56e4752e-15e9-4b07-a30b-67bcf2226fba/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2002.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/36452410-26e3-4676-b1b9-49b69ca7dc98/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2003.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/629146e0-68fc-4962-bcf8-6e2ed0ade5a3/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2004.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/0db6033d-5bab-4a4a-b787-2e10b53ba199/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2005.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/72b287cc-ad4f-4613-98ac-e5d03a63455d/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2006.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/c2171b45-c7e3-4263-9742-cf3bdca6df7c/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2007.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/74c61de6-1c66-4d9c-8de3-4a2d6eb17a66/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2008.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/1868fea4-208c-40c8-b629-7d5f57a518b3/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2009.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/362df96d-2571-4e62-b1b0-8416202fcec6/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2010.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/961586a6-d5bc-46fd-87bd-5cb069eb1eb8/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2011.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/63d60700-766b-4f8d-9b44-7ddf5a6a6117/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2012.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/912a50f7-34f0-4ecf-b092-46e7fca63940/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2013.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/7e7f9bde-1695-474e-bd88-02d8694a33b7/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2014.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/b2824941-aea3-4094-9090-cff279e8642f/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2015.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/d532d340-b5dd-4337-8e31-326403dcef10/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2016.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/216029bc-cc79-4016-83c2-0d067c299e13/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2017-2018.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/16c90ef5-41cf-4e44-8a43-883d6d40e267/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2018-2019.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/639fceda-bcf5-42df-a58a-cd03e6fe4c7d/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2019-2020.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/953a36b5-9bb6-4d24-83aa-8d2ca222e97e/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2020-2021.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/03523637-d27c-4176-bfa6-e2df23ca6bea/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2021-2022.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/b61df989-e461-4f49-b323-de357d65e948/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2022-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/43719a76-aa91-492a-9f1e-4ca554280df6/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2023-2024.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/117fa355-1d8f-498e-9d15-cead63cb6144/download/pj.barrage-y.b.tachfine.78900-_-b.y.t.tachfine-2024-2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/cb13142e-e5bc-4fed-bbe2-93d967db2e20/download/pj.barrage-y.b.tachfine.78900-_-precip.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/dac37c0c-6d5a-46c5-9819-c9df0d8c32bc/download/pj.barrage-y.b.tachfine.78900-_-sdata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "16a867e2-1b7f-4cd8-9322-24a11cbf7ddb",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/16a867e2-1b7f-4cd8-9322-24a11cbf7ddb/resource/5c68d60f-0d3d-41b4-ad27-3a32b0362128/download/pj.barrage-y.b.tachfine.78900-_-tabc.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/febeb4b2-c45b-4143-8e00-c9573996aaa4/download/indicateurs-sectoriels_fr.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/fc3c168f-5b67-4d05-92e5-22abe56854de/download/indicateurs-sectoriels_ar.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/e4aa6bd8-ebe5-4bde-8de0-5ff5efd1243a/download/indicateurs-sectoriels_ar_2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/22abbf92-d09a-4612-948e-7e48471f9643/download/indicateurs-sectoriels_fr_2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "c4d9b436-87d0-44d9-80cd-0e94d32d55f1",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/c4d9b436-87d0-44d9-80cd-0e94d32d55f1/resource/9c189455-cdeb-485b-8b1e-acceda0baaec/download/indicateurs-energie-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/687c1eaa-effd-43da-9abd-18c6c7562ada/download/energie-et-eau-2012-mef-1.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/ecd09913-94b6-49b0-9de1-895d767b70da/download/sectoriel-energie-eau-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/febeb4b2-c45b-4143-8e00-c9573996aaa4/download/indicateurs-sectoriels_fr.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/fc3c168f-5b67-4d05-92e5-22abe56854de/download/indicateurs-sectoriels_ar.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/e4aa6bd8-ebe5-4bde-8de0-5ff5efd1243a/download/indicateurs-sectoriels_ar_2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "2e75db6d-6a56-4652-8541-fe43ff32e854",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/2e75db6d-6a56-4652-8541-fe43ff32e854/resource/22abbf92-d09a-4612-948e-7e48471f9643/download/indicateurs-sectoriels_fr_2025.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "56a01e8e-90e7-4eb1-8afd-ec8d5283f32f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/56a01e8e-90e7-4eb1-8afd-ec8d5283f32f/resource/6a901a75-28ce-4d87-bad7-cf79fef78e56/download/inflation-et-cours-internationaux-2013-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "56a01e8e-90e7-4eb1-8afd-ec8d5283f32f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/56a01e8e-90e7-4eb1-8afd-ec8d5283f32f/resource/2775e105-fb05-4972-890b-2d82b3c7db25/download/env-international-inflation-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7582f4fb-f157-414b-814a-4c1b474b8d87",
+                                     "url":  "https://data.gov.ma/data/dataset/7582f4fb-f157-414b-814a-4c1b474b8d87/resource/bd692621-d8ba-4463-8d43-e66c3313ae59/download/i_i4166_data.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "7582f4fb-f157-414b-814a-4c1b474b8d87",
+                                     "url":  "https://data.gov.ma/data/dataset/7582f4fb-f157-414b-814a-4c1b474b8d87/resource/28d58149-01a1-4aaa-8886-e74ebe91d072/download/i_i4166_metadata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "130f6b55-586d-441d-b36e-7b598cf7d97d",
+                                     "url":  "https://data.gov.ma/data/dataset/130f6b55-586d-441d-b36e-7b598cf7d97d/resource/9bb854cc-f2c2-4839-8738-63eda65f08f0/download/i_i3981_data.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "130f6b55-586d-441d-b36e-7b598cf7d97d",
+                                     "url":  "https://data.gov.ma/data/dataset/130f6b55-586d-441d-b36e-7b598cf7d97d/resource/8641c2d7-3c5e-44c7-96d2-561f67e500aa/download/i_i3981_metadata.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0ab5b96c-6835-4b72-9bea-2e01acc58483",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0ab5b96c-6835-4b72-9bea-2e01acc58483/resource/f8dbf80e-872d-489f-9a4a-6d073e1c90fc/download/finances-publiques-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0ab5b96c-6835-4b72-9bea-2e01acc58483",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0ab5b96c-6835-4b72-9bea-2e01acc58483/resource/bd7ee6ca-a1de-47f6-8d86-8f7723c585d3/download/finances-publiques-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "a5644b52-91e1-4ddb-aa9c-4331a542641d",
+                                     "url":  "https://data.gov.ma/data/dataset/a5644b52-91e1-4ddb-aa9c-4331a542641d/resource/fdf2e9e4-9a74-4f18-86c3-df4da8a4f8a7/download/compte-de-patrimoine-des-societes-de-financement_juin-2026.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "a5644b52-91e1-4ddb-aa9c-4331a542641d",
+                                     "url":  "https://data.gov.ma/data/dataset/a5644b52-91e1-4ddb-aa9c-4331a542641d/resource/90a48123-74fb-460a-8bc3-5e0ac4f27f12/download/31-compte-de-patrimoine-des-societes-de-financement-dec-2005-sept-2023.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6ca04917-33fa-4f83-9723-98f2d740fecf",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/6ca04917-33fa-4f83-9723-98f2d740fecf/resource/685bf1e2-adbc-483b-b252-b53eea9f06f3/download/indicateurs-sectoriels-transport.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cd7e12a8-7a83-489f-9937-6672fc346ab9",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cd7e12a8-7a83-489f-9937-6672fc346ab9/resource/0b79a914-f31c-4d33-8cb2-6d95b4f35b66/download/indicateurs-sectoriels-telecommunications.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b357ebff-18bc-443e-b3de-a41fb5dbfcc5",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b357ebff-18bc-443e-b3de-a41fb5dbfcc5/resource/efee8ad8-1817-4c57-a7c6-21b2b3b394ab/download/indicateurs-sectoriels-tourisme.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "88466da0-eed3-495e-b879-1f48aa3a0dc3",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/88466da0-eed3-495e-b879-1f48aa3a0dc3/resource/4b5033c1-75ca-4c9a-a712-6de02bf522ca/download/indicateurs-sectoriels-mines.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "26d56c9c-df51-472b-bf8d-c9a246f3d8ca",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/26d56c9c-df51-472b-bf8d-c9a246f3d8ca/resource/5c22ab72-5622-4d04-8685-2e5169f2e6fe/download/statistiques-macroeconomiques-sectoriels-sociaux.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "d15fa0bc-5e64-4667-9515-e7e25fd80727",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/d15fa0bc-5e64-4667-9515-e7e25fd80727/resource/ffa87fc1-6b17-47fc-b90a-dd7a448bb7aa/download/indicateurs-sectoriels-industries-de-transformation.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cc7a400c-40df-4241-ae5d-29f4605a295b",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cc7a400c-40df-4241-ae5d-29f4605a295b/resource/c263b5e9-71f4-4ef8-9276-6a49bb63660e/download/indicateurs-macro-economiques.xlsx",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "6cc79933-1720-43d1-b498-d04694ac1a03",
+                                     "url":  "http://datagovma.webhi.net/data/fr/dataset/6cc79933-1720-43d1-b498-d04694ac1a03/resource/4e1c7288-bb89-4784-9518-f64b800eceef/download/telecommunications-2012-mef.xls",
+                                     "reason":  "Doublon intra-run : déjà découvert via datagovma_ckan:economie"
+                                 },
+                                 {
+                                     "fiche_id":  "0f26a924-f833-4294-8ed6-519e2ba00716",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0f26a924-f833-4294-8ed6-519e2ba00716/resource/78bf5324-31fe-4249-8e6d-70dd378e80b4/download/indicateurs-btp-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b0ebcd9f-983c-436c-8785-7902f1123a58",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b0ebcd9f-983c-436c-8785-7902f1123a58/resource/783ce4b0-0f63-46d4-a593-1f517d9c5856/download/agriculture-et-peche-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cad1f05a-c115-4784-99e4-39195c1b3255",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cad1f05a-c115-4784-99e4-39195c1b3255/resource/8725bab4-0685-405d-8e49-923bc0b9db62/download/mines-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "cad1f05a-c115-4784-99e4-39195c1b3255",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/cad1f05a-c115-4784-99e4-39195c1b3255/resource/69e692de-6ddf-4bc4-ab88-0190cc1d8e9b/download/sectoriel-mines-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/7367b600-15b3-4147-981a-98ad23540252/download/marche-monetaire-et-boursier-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "77adcb3f-ea0b-47b5-9f2f-01105780f327",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/77adcb3f-ea0b-47b5-9f2f-01105780f327/resource/969e781d-ff79-442b-a401-4a18a707bea1/download/960-marche-boursier-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "62d29df1-0a24-4791-994c-4699a0315d75",
+                                     "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/62bc41a4-e575-48d0-8783-499965eb26a7/download/industrie-transformation-2012-mef.xls",
+                                     "reason":  "Doublon intra-run : déjà découvert via datagovma_ckan:economie"
+                                 },
+                                 {
+                                     "fiche_id":  "62d29df1-0a24-4791-994c-4699a0315d75",
+                                     "url":  "http://datagovma.webhi.net/data/fr/dataset/62d29df1-0a24-4791-994c-4699a0315d75/resource/08c44f2e-c9a8-41ab-8c19-a9c421013d87/download/sectoriel-industries-transformation-mef-2014.xls",
+                                     "reason":  "Doublon intra-run : déjà découvert via datagovma_ckan:economie"
+                                 },
+                                 {
+                                     "fiche_id":  "7df05f5f-a7bb-43db-9d43-6ea7b0461cc1",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/7df05f5f-a7bb-43db-9d43-6ea7b0461cc1/resource/b2a15737-c3ed-4e81-906a-a1684b3023bd/download/indicateurs-sur-l-environnement-international-mef-maj-16-mai-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "35d23742-26a5-42ac-b9e1-41e7a0f9ae4f",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/35d23742-26a5-42ac-b9e1-41e7a0f9ae4f/resource/6dab86cc-8cb3-4e22-8629-a024e8ed1b76/download/emploi-activites-taches-2012-mef.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "d3abca8b-dcab-48a0-aca5-396e0e4161dd",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/d3abca8b-dcab-48a0-aca5-396e0e4161dd/resource/59826e7c-0f17-4f90-9b7a-f3699bbd6aa2/download/indicateurs-telecom-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "0667a7a6-fa24-44e6-847d-e95c42da42c8",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/0667a7a6-fa24-44e6-847d-e95c42da42c8/resource/1da4fe39-891d-4574-a52a-cbe1aca6247b/download/indicateurs-assurances-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "e0e62e95-7095-4cbb-9a8a-928e379f3f1a",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/e0e62e95-7095-4cbb-9a8a-928e379f3f1a/resource/4c999a49-667a-4ce7-acab-828a670ba154/download/dette-publique-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/687c1eaa-effd-43da-9abd-18c6c7562ada/download/energie-et-eau-2012-mef-1.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/ecd09913-94b6-49b0-9de1-895d767b70da/download/sectoriel-energie-eau-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "15d4322e-0579-4f05-aa7e-ee8d645c141a",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/15d4322e-0579-4f05-aa7e-ee8d645c141a/resource/c225be74-70c2-4abc-8bae-e65033508f11/download/indicateurs-transport-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "552b3cb4-f10e-4388-a3cb-b8c32688c859",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/552b3cb4-f10e-4388-a3cb-b8c32688c859/resource/98d63795-db21-4958-8f1d-a3493fad2a8e/download/monnaie-credit-mef-2014.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "c4d9b436-87d0-44d9-80cd-0e94d32d55f1",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/c4d9b436-87d0-44d9-80cd-0e94d32d55f1/resource/9c189455-cdeb-485b-8b1e-acceda0baaec/download/indicateurs-energie-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 },
+                                 {
+                                     "fiche_id":  "b793ceba-6084-4421-8663-3c35865eaf34",
+                                     "url":  "https://data.gov.ma/data/fr/dataset/b793ceba-6084-4421-8663-3c35865eaf34/resource/337535fc-ddfb-47ee-b788-1735f1d92c4e/download/indicateurs-tourisme-mef-2011.xls",
+                                     "reason":  "Déjà présent dans decouverte/candidates.json"
+                                 }
+                             ],
+    "run_at_utc":  "2026-12-30T19:00:11Z",
+    "stats":  {
+                  "new_fiches_discovered":  36,
+                  "duplicates_skipped":  341,
+                  "potential_false_positives":  4,
+                  "inaccessible_count":  6,
+                  "new_distributions_discovered":  49
+              },
+    "false_positives_explained":  [
+                                      {
+                                          "url":  "https://data.gov.ma/data/fr/dataset/b56386ad-177b-4930-af06-9df4f18220ca/resource/246527d5-608f-432b-8af5-07f61d78e1f3/download/guide-prescriptions-marches-publics-v5-2-2020.pdf",
+                                          "fiche_title":  "Guide de prescription d’exigences d’application des normes dans les marchés publics",
+                                          "reason":  "Aucun mot-clé pertinent (économie/prix/marché) trouvé dans le titre ou la description"
+                                      },
+                                      {
+                                          "url":  "http://www.data.gov.ma/data/fr/dataset/c9119ded-f06c-42f5-acb1-5703a69fa412/resource/2b04eec2-9e31-4735-8fbf-0176c8b783e6/download/liste-cti.docx",
+                                          "fiche_title":  "Liste des centres techniques au Maroc",
+                                          "reason":  "Aucun mot-clé pertinent (économie/prix/marché) trouvé dans le titre ou la description"
+                                      },
+                                      {
+                                          "url":  "https://data.gov.ma/data/fr/dataset/bc1cca2c-254d-4833-82f2-202b144f9981/resource/4007f27e-9181-49ca-8831-7e38f06dab16/download/-.doc",
+                                          "fiche_title":  "Sites archéologiques et bâtiments historiques de la région Marrakech-Safi (décembre 2021)",
+                                          "reason":  "Aucun mot-clé pertinent (économie/prix/marché) trouvé dans le titre ou la description"
+                                      },
+                                      {
+                                          "url":  "https://data.gov.ma/data/fr/dataset/88d28afd-bf15-4c0e-a97e-25c050f6f256/resource/a92dcd32-0cfc-45d4-a368-d4914254b61b/download/barrage_souss_massa.shp",
+                                          "fiche_title":  "Liste des barrages dans le bassin hydraulique de Souss Massa",
+                                          "reason":  "Aucun mot-clé pertinent (économie/prix/marché) trouvé dans le titre ou la description"
+                                      }
+                                  ]
+}

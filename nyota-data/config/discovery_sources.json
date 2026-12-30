@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "description": "Configuration des catalogues, moteurs et registres autorisés pour la découverte de sources publiques (Maroc - économie, prix, marchés).",
+  "authorized_catalogs": [
+    {
+      "id": "datagovma_ckan",
+      "name": "Portail Open Data Maroc (data.gov.ma)",
+      "type": "ckan_api",
+      "base_url": "https://data.gov.ma/data/api/3/action/package_search",
+      "queries": [
+        "prix",
+        "marches",
+        "economie",
+        "commerce",
+        "agriculture",
+        "energie",
+        "inflation",
+        "finances"
+      ],
+      "rows_per_query": 25,
+      "enabled": true
+    },
+    {
+      "id": "worldbank_mar_api",
+      "name": "Banque mondiale - Indicateurs Maroc",
+      "type": "worldbank_api",
+      "base_url": "https://api.worldbank.org/v2/country/MAR/indicator",
+      "queries": [
+        "FP.CPI.TOTL.ZG",
+        "NY.GDP.MKTP.CD",
+        "NE.TRD.GNFS.ZS"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "hcp_rss_or_catalog",
+      "name": "Haut-Commissariat au Plan (HCP)",
+      "type": "html_index",
+      "base_url": "https://www.hcp.ma",
+      "enabled": false,
+      "note": "Désactivé par défaut si blocage anti-bot ou structure HTML variable ; activer avec parseur dédié."
+    }
+  ],
+  "scoring_rules": {
+    "official_domains": [
+      ".gov.ma",
+      ".ma",
+      "worldbank.org",
+      "fao.org",
+      "un.org",
+      "imf.org",
+      "oecd.org"
+    ],
+    "relevant_keywords": [
+      "prix",
+      "indice",
+      "ipc",
+      "marche",
+      "economie",
+      "pib",
+      "commerce",
+      "export",
+      "import",
+      "inflation",
+      "agriculture",
+      "carburant",
+      "energie",
+      "finances",
+      "budget",
+      "douane"
+    ],
+    "preferred_formats": [
+      "CSV",
+      "JSON",
+      "XLSX",
+      "XLS",
+      "API",
+      "SDMX",
+      "XML"
+    ],
+    "min_year_fresh": 2023
+  },
+  "validation_policy": {
+    "auto_validate": false,
+    "require_human_approval": true,
+    "default_status": "PENDING_HUMAN_VALIDATION"
+  }
+}
