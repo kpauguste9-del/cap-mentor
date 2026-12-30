@@ -1,0 +1,18 @@
+# Local source archives and downloaded Drive exports (never commit source data)
+/google_drive/
+/data/
+/build/
+/run_output/
+/.env
+
+# Python
+__pycache__/
+.venv/
+*.egg-info/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Partial downloads / temporary artifacts
+*.part
+*.tmp
